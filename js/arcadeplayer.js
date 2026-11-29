@@ -91,11 +91,12 @@ export function createArcadePlayer({ onOpen, onClose, onScore } = {}) {
       if (my !== gen) return;
       game = mod.create(host); game.init(canvas);
       game.onScore?.(s => { best = Math.max(best, s.best || 0); onScore?.(g, s); });
+      // Games with their own stick (Honest Claw, Acorn Alley) hide the arcade D-pad so
+      // phones are not stuck with two control schemes. Do this before fit() so a 3D
+      // canvas is sized to the full stage, not the stage minus the hidden pad.
+      el.classList.toggle('own-pad', !!(game.hold && game.pointer));
       game.start(); loading.hidden = true; canvas.style.visibility = ''; fit(); canvas.focus({ preventScroll: true });
       btnPause.textContent = '⏸';
-      // Games with their own stick (Honest Claw) hide the arcade D-pad so
-      // phones are not stuck with two control schemes.
-      el.classList.toggle('own-pad', !!(game.hold && game.pointer));
     } catch (e) { console.error('arcade: game failed to load', g.module, e); loading.textContent = 'This game could not load. Try again later.'; }
   }
   function closeGame(silent = false) {
@@ -168,6 +169,8 @@ export function createArcadePlayer({ onOpen, onClose, onScore } = {}) {
     b.addEventListener('contextmenu', e => e.preventDefault());
   });
   addEventListener('resize', fit);
+  // the stage can change size without a window resize (help text, pad, orientation)
+  if (window.ResizeObserver) new ResizeObserver(() => { if (open) fit(); }).observe(stage);
   document.addEventListener('visibilitychange', () => { if (document.hidden && game && !game.paused) togglePause(); });
   return {
     open: openGame, close: () => closeGame(), get isOpen() { return open; }, get game() { return game; }, get def() { return def; }, sound, fit,
