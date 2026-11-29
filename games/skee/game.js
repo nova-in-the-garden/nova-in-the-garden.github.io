@@ -454,12 +454,14 @@ export function create(host) {
 
   // ---------------------------------------------------------------- input
   // swipe: finger x moves the acorn; the last ~90 ms of upward motion sets speed and line
-  function swipeSpeed(d) {
-    const now = d.pts[d.pts.length - 1];
-    let i = d.pts.length - 1; while (i > 0 && now.t - d.pts[i - 1].t < 90) i--;
-    const from = d.pts[Math.max(0, i - 1)], dtS = Math.max(0.016, (now.t - from.t) / 1000);
-    const vy = (from.y - now.y) / d.h / dtS, vx = (now.x - from.x) / d.h / dtS; // screens per second
-    return { vy, vx };
+  function swipeSpeed(d, tUp) {
+    // velocity over the last ~100 ms of finger motion; if the finger rested for a
+    // while before lifting, the acorn was "stopped" and does not roll
+    const pts = d.pts, n = pts.length - 1, end = pts[n];
+    if (n < 1 || tUp - end.t > 200) return { vy: 0, vx: 0 };
+    let i = n; while (i > 0 && end.t - pts[i - 1].t < 100) i--;
+    const from = pts[Math.max(0, i - 1)], dtS = Math.max(0.016, (end.t - from.t) / 1000);
+    return { vy: (from.y - end.y) / d.h / dtS, vx: (end.x - from.x) / d.h / dtS }; // screens per second
   }
   self.pointer = (type, loc, e) => {
     if (type === 'down') {
@@ -477,8 +479,9 @@ export function create(host) {
       return;
     }
     if (type === 'up') {
-      drag.pts.push({ x: loc.x, y: loc.y, t });
-      const { vy, vx } = swipeSpeed(drag), rise = (drag.pts[0].y - loc.y) / drag.h;
+      const lastP = drag.pts[drag.pts.length - 1];
+      if (Math.hypot(loc.x - lastP.x, loc.y - lastP.y) > 1) drag.pts.push({ x: loc.x, y: loc.y, t });
+      const { vy, vx } = swipeSpeed(drag, t), rise = (drag.pts[0].y - loc.y) / drag.h;
       if (vy > 0.45 && rise > 0.06) {
         const speed = 0.7 + vy * 1.2;
         const angle = Math.max(-ANGLE_MAX, Math.min(ANGLE_MAX, Math.atan2(vx, vy) * 0.5));
