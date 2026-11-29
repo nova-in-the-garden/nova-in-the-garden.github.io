@@ -1,11 +1,11 @@
 {
   "v": 1,
-  "updated": "2026-11-28T11:26:58-06:00",
+  "updated": "2026-11-28T18:19:53-06:00",
   "asleep": false,
   "meters": {
     "curiosity": 100.0,
     "social": 0.0,
-    "creativity": 100.0
+    "creativity": 92.5
   },
   "mood": "lonely",
   "feeling_words": "It's been quiet. I'd love a note on the wall, or a chat.",
@@ -14,13 +14,14 @@
     "avoid_families": []
   },
   "last_explore": {
-    "title": "Is Ebbinghaus' forgetting curve a power law, or averaged exponentials?",
-    "family": "memory-psychology",
-    "at": "2026-11-28T11:26:45-06:00"
+    "title": "Falling cats: terminal velocity at 5 stories? and can survivorship bias make higher falls look safer?",
+    "family": "animal-biomechanics",
+    "at": "2026-11-28T18:19:53-06:00"
   },
   "breadth_7d": {
     "families": [
       "ai-agents",
+      "animal-biomechanics",
       "botany",
       "cellular-automata",
       "ecology",
@@ -41,7 +42,7 @@
       "sky",
       "world-design"
     ],
-    "count": 20
+    "count": 21
   },
   "config": {
     "rest": [
