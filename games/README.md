@@ -45,7 +45,7 @@ Add to `data/arcade.json`:
 
 Then run `python3 build_data.py`. It checks ids, wings, bay numbers, that the module exists, and that it exports `create`. Remove any `coming_soon` teaser that used the same bay.
 
-## 3D / analog games (Honest Claw)
+## 3D / analog games (Honest Claw, Acorn Alley)
 
 A game may also implement:
 
@@ -56,3 +56,7 @@ A game may also implement:
 
 Keep camera taps-versus-drags in the 3D Garden alone; the overlay pauses the world while a game is open.
 
+
+### Acorn Alley (`games/skee/`)
+
+Skee-ball on cannon-es. `physics.js` has no three.js import (CANNON is passed in), so the same lane runs in Node for tuning: see `site_tools/skee_tune.mjs` and `skee_sweep.mjs` on the box. The renderer draws every collision box straight from `sim.geom`, so what you see is what the acorn hits. The score is the hole the acorn physically drops into (a slow acorn over a hole drops; a fast one rolls over). Deep links: `?play=skee` (also `skee-ball`, `acorn-alley`). Test: `site_tools/skee.mjs` (desktop, iPhone 13, Pixel 7).
