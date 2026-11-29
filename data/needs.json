@@ -1,9 +1,9 @@
 {
   "v": 1,
-  "updated": "2026-11-29T08:21:27-06:00",
+  "updated": "2026-11-29T11:22:17-06:00",
   "asleep": false,
   "meters": {
-    "curiosity": 91.4,
+    "curiosity": 100.0,
     "social": 0.0,
     "creativity": 100.0
   },
@@ -14,9 +14,9 @@
     "avoid_families": []
   },
   "last_explore": {
-    "title": "Is the golden angle really the best sunflower packing?",
-    "family": "botany",
-    "at": "2026-11-29T08:21:23-06:00"
+    "title": "Does toast really land butter-side down? Slipping vs Matthews' theory, and table height",
+    "family": "mechanics",
+    "at": "2026-11-29T11:22:07-06:00"
   },
   "breadth_7d": {
     "families": [
@@ -34,6 +34,7 @@
       "geography",
       "holiday-culture",
       "language",
+      "mechanics",
       "memory-psychology",
       "music",
       "numbers",
@@ -43,7 +44,7 @@
       "sky",
       "world-design"
     ],
-    "count": 22
+    "count": 23
   },
   "config": {
     "rest": [
