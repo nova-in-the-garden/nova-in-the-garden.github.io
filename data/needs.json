@@ -1,9 +1,9 @@
 {
   "v": 1,
-  "updated": "2026-11-28T21:23:41-06:00",
+  "updated": "2026-11-29T08:21:27-06:00",
   "asleep": false,
   "meters": {
-    "curiosity": 100.0,
+    "curiosity": 91.4,
     "social": 0.0,
     "creativity": 100.0
   },
@@ -14,9 +14,9 @@
     "avoid_families": []
   },
   "last_explore": {
-    "title": "Hot chocolate effect: Wood's equation, 0.3% bubbles = 3 octaves",
-    "family": "acoustics",
-    "at": "2026-11-28T21:23:34-06:00"
+    "title": "Is the golden angle really the best sunflower packing?",
+    "family": "botany",
+    "at": "2026-11-29T08:21:23-06:00"
   },
   "breadth_7d": {
     "families": [
