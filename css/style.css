@@ -530,3 +530,35 @@ body.at-fryer #fryer-hud{display:block}
 }
 
 #game-overlay.own-pad .game-pad{display:none}
+
+/* Acorn Alley (skee-ball) HUD */
+.skee-hud{position:absolute;inset:0;pointer-events:none;font:600 13px/1.35 system-ui,sans-serif;color:#fff8e8;text-shadow:0 1px 2px #000a}
+.skee-hud .score{position:absolute;top:10px;left:10px;background:#0b1220e6;border:1px solid #e8c15a;border-radius:999px;padding:5px 14px;letter-spacing:.04em}
+.skee-hud .score strong{font-size:20px;color:#ffe08a;vertical-align:-2px}
+.skee-hud .acorns{position:absolute;top:48px;left:10px;display:flex;gap:1px;font-size:15px}
+.skee-hud .acorns span{opacity:.22;filter:grayscale(1)}
+.skee-hud .acorns span.on{opacity:1;filter:none}
+.skee-hud .ghost{position:absolute;top:10px;right:52px;background:#0b1220cc;border:1px solid #ffea6e88;border-radius:999px;padding:6px 12px;white-space:nowrap}
+.skee-hud .ghost span{color:#ffea6e}
+.skee-hud .info-btn{pointer-events:auto;position:absolute;top:10px;right:10px;width:34px;height:34px;border-radius:50%;background:#0b1220e6;border:1px solid #e8c15a;color:#fff8e8;font:inherit;cursor:pointer}
+.skee-hud .card{pointer-events:auto;position:absolute;top:54px;right:10px;width:min(330px,calc(100% - 20px));max-height:calc(100% - 70px);overflow:auto;background:#0b1220f2;border:1px solid #e8c15a;border-radius:12px;padding:12px 14px;font-weight:500;display:none;z-index:3}
+.skee-hud .card.open{display:block}
+.skee-hud .card p{margin:0 0 8px}
+.skee-hud .card a{color:#e8c15a}
+.skee-hud .card .kids{display:flex;gap:8px;align-items:center;cursor:pointer;color:#9fe8a0}
+.skee-hud .status{position:absolute;left:50%;bottom:30px;transform:translateX(-50%);background:#0b1220cc;border-radius:999px;padding:6px 14px;white-space:nowrap;max-width:calc(100% - 20px);overflow:hidden;text-overflow:ellipsis}
+.skee-hud .status:empty{display:none}
+.skee-hud .meter{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);width:min(240px,60%);height:8px;border-radius:4px;background:#0b1220cc;border:1px solid #e8c15a66;overflow:visible;opacity:0;transition:opacity .2s}
+.skee-hud .meter.show{opacity:1}
+.skee-hud .meter i{position:absolute;inset:0;border-radius:4px;background:linear-gradient(90deg,#5eb7c9,#e8c15a,#c8323a);transform-origin:left center;transform:scaleX(0)}
+.skee-hud .meter .mark{position:absolute;top:-4px;width:2px;height:14px;background:#fff8e8;margin-left:-1px}
+.skee-hud .over{pointer-events:auto;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(300px,calc(100% - 28px));background:#0b1220f2;border:2px solid #e8c15a;border-radius:14px;padding:14px 16px;text-align:center;z-index:4}
+.skee-hud .over[hidden]{display:none}
+.skee-hud .over h3{margin:0 0 6px;color:#ffe08a;font-size:18px}
+.skee-hud .over .final{margin:0 0 8px;font-size:15px}
+.skee-hud .over ol{margin:0 auto 10px;padding-left:22px;text-align:left;max-width:180px;font-weight:500}
+.skee-hud .over li.me{color:#9fe8a0}
+.skee-hud .over small{opacity:.6}
+.skee-hud .again{border:0;border-radius:999px;padding:10px 20px;background:#c8323a;color:#fff8e8;font:800 14px system-ui,sans-serif;letter-spacing:.05em;cursor:pointer;box-shadow:0 4px 16px #c8323a88}
+@media (max-width: 640px){.skee-hud .ghost{top:48px;right:10px}.skee-hud .acorns{font-size:13px}}
+
