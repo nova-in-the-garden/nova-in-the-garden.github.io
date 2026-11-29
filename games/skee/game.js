@@ -188,8 +188,11 @@ export function create(host) {
       const c = document.createElement('canvas'); c.width = 512; c.height = 160; const g = c.getContext('2d');
       g.fillStyle = '#0b1220'; g.fillRect(0, 0, 512, 160);
       g.strokeStyle = s < 0 ? '#5eb7c9' : '#e8c15a'; g.lineWidth = 10; g.strokeRect(6, 6, 500, 148);
-      g.fillStyle = s < 0 ? '#9fe0ee' : '#ffe08a'; g.font = 'bold 54px system-ui,sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
-      g.fillText(s < 0 ? '← HONEST CLAW' : 'LORENZ CROSSING →', 256, 82);
+      const label = s < 0 ? '← HONEST CLAW' : 'LORENZ CROSSING →';
+      let fs = 60; g.font = `bold ${fs}px system-ui,sans-serif`;
+      while (g.measureText(label).width > 440 && fs > 20) { fs -= 2; g.font = `bold ${fs}px system-ui,sans-serif`; }
+      g.fillStyle = s < 0 ? '#9fe0ee' : '#ffe08a'; g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.fillText(label, 256, 82);
       const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
       const sign = new THREE.Mesh(new THREE.PlaneGeometry(0.8, 0.25), new THREE.MeshBasicMaterial({ map: t, fog: false }));
       sign.position.set(s * 1.15, 1.05, -3.6); sign.rotation.y = -s * 0.25; scene.add(sign);
@@ -323,7 +326,8 @@ export function create(host) {
     hud.acorns.innerHTML = s;
     hud.meterBox.classList.toggle('show', charging || state === 'aim');
     hud.meter.style.transform = `scaleX(${charging ? charge : (lastRes ? (lastRes.speed - SPEED_MIN) / (SPEED_MAX - SPEED_MIN) : 0)})`;
-    hud.mark.style.left = lastRes ? `${((lastRes.speed - SPEED_MIN) / (SPEED_MAX - SPEED_MIN)) * 100}%` : '-10px';
+    hud.mark.style.display = lastRes ? '' : 'none';
+    if (lastRes) hud.mark.style.left = `${((lastRes.speed - SPEED_MIN) / (SPEED_MAX - SPEED_MIN)) * 100}%`;
   }
   function setStatus(t) { if (hud.status) hud.status.textContent = t; }
   function emit(final = false) {
