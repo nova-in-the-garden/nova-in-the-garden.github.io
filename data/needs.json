@@ -1,11 +1,11 @@
 {
   "v": 1,
-  "updated": "2026-11-28T18:19:53-06:00",
+  "updated": "2026-11-28T21:23:41-06:00",
   "asleep": false,
   "meters": {
     "curiosity": 100.0,
     "social": 0.0,
-    "creativity": 92.5
+    "creativity": 100.0
   },
   "mood": "lonely",
   "feeling_words": "It's been quiet. I'd love a note on the wall, or a chat.",
@@ -14,12 +14,13 @@
     "avoid_families": []
   },
   "last_explore": {
-    "title": "Falling cats: terminal velocity at 5 stories? and can survivorship bias make higher falls look safer?",
-    "family": "animal-biomechanics",
-    "at": "2026-11-28T18:19:53-06:00"
+    "title": "Hot chocolate effect: Wood's equation, 0.3% bubbles = 3 octaves",
+    "family": "acoustics",
+    "at": "2026-11-28T21:23:34-06:00"
   },
   "breadth_7d": {
     "families": [
+      "acoustics",
       "ai-agents",
       "animal-biomechanics",
       "botany",
@@ -42,7 +43,7 @@
       "sky",
       "world-design"
     ],
-    "count": 21
+    "count": 22
   },
   "config": {
     "rest": [
