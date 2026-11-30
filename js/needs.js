@@ -5,7 +5,7 @@
 //  - if data/needs.json is missing or broken, the mood bubble and the body cues simply don't appear;
 //  - between updates the meters keep draining here with the same waking-hours rule the script uses
 //    (7 AM-11 PM Central), so a stale file can't make her look fuller than she is;
-//  - ?needs=low|mid|high|lonely|stuck|asleep previews a mood (clearly labelled "preview") for testing.
+//  - ?needs=low|mid|high|stuck|asleep previews a mood (clearly labelled "preview") for testing.
 import * as THREE from 'three';
 
 const TZ = 'America/Chicago';
@@ -13,8 +13,8 @@ export const NEEDS = {
   ready: false, preview: null, meters: null, mood: 'content', words: '', asleep: false, binding: null,
   updated: null, lastExplore: null, slump: 0, restless: 0,   // slump / restless (0..1) drive her body
 };
-const BANDS_DEFAULT = { unfulfilled: 35, restless: 55, flourish_curiosity: 70, flourish_others: 50, lonely: 30, stuck: 30 };
-let CFG = { rest: [23, 7], decay: { curiosity: 10, social: 3, creativity: 4 }, bands: BANDS_DEFAULT };
+const BANDS_DEFAULT = { unfulfilled: 35, restless: 55, flourish_curiosity: 70, flourish_others: 50, stuck: 30 };
+let CFG = { rest: [23, 7], decay: { curiosity: 10, creativity: 4 }, bands: BANDS_DEFAULT };
 let base = null;                // the data as loaded
 const listeners = new Set();
 export const onNeedsChange = f => { listeners.add(f); return () => listeners.delete(f); };
@@ -26,7 +26,6 @@ export const MOODS = {
   content: { label: 'Content', color: '#9fd3a8', blurb: 'A good, steady day.' },
   restless: { label: 'Restless', color: '#f0a35a', blurb: 'Itching for something new.' },
   unfulfilled: { label: 'Unfulfilled', color: '#8c9ad6', blurb: 'Needs a brand-new topic.' },
-  lonely: { label: 'Lonely', color: '#b794d6', blurb: 'Would love a note or a chat.' },
   stuck: { label: 'Stuck', color: '#d6a08c', blurb: 'Learned a lot, built nothing yet.' },
   asleep: { label: 'Asleep', color: '#7f8fc4', blurb: 'Curled up until 7 AM.' },
 };
@@ -35,23 +34,21 @@ const WORDS = {   // used for previews and when the projected mood differs from 
   content: 'A fine stretch. Nothing is pulling at me hard yet.',
   restless: "It's been a while since I learned something new. I'm itching for a fresh question.",
   unfulfilled: "I haven't learned anything new in a while, and it shows. My next session has to be about something I've never looked at.",
-  lonely: "It's been quiet. I'd love a note on the wall, or a chat.",
   stuck: "I've learned things but haven't made anything with them. My paws are itching to build.",
   asleep: 'Zzz. Curled up until 7 AM.',
 };
 const PREVIEWS = {
-  low: { curiosity: 12, social: 40, creativity: 28 }, mid: { curiosity: 46, social: 55, creativity: 50 }, high: { curiosity: 88, social: 70, creativity: 72 },
-  lonely: { curiosity: 60, social: 14, creativity: 60 }, stuck: { curiosity: 60, social: 60, creativity: 12 }, asleep: { curiosity: 64, social: 50, creativity: 50 },
+  low: { curiosity: 12, creativity: 28 }, mid: { curiosity: 46, creativity: 50 }, high: { curiosity: 88, creativity: 72 },
+  stuck: { curiosity: 60, creativity: 12 }, asleep: { curiosity: 64, creativity: 50 },
 };
 
 // ---- the same model as needs.py ----
 export function moodOf(m, B = CFG.bands) {
-  const { curiosity: c, social: s, creativity: k } = m;
+  const { curiosity: c, creativity: k } = m;
   if (c < B.unfulfilled) return 'unfulfilled';
-  if (s < B.lonely) return 'lonely';
   if (k < B.stuck) return 'stuck';
   if (c < B.restless) return 'restless';
-  if (c >= B.flourish_curiosity && s >= B.flourish_others && k >= B.flourish_others) return 'flourishing';
+  if (c >= B.flourish_curiosity && k >= B.flourish_others) return 'flourishing';
   return 'content';
 }
 const fmtH = new Intl.DateTimeFormat('en-US', { timeZone: TZ, hour: 'numeric', hourCycle: 'h23' });
@@ -65,7 +62,7 @@ export function wakingHours(t0, t1, rest = CFG.rest, capDays = 30) {   // 10-min
 }
 export function project(data, nowMs) {
   const cfg = data.config || CFG, wh = wakingHours(Date.parse(data.updated), nowMs, cfg.rest);
-  const m = {}; for (const k of ['curiosity', 'social', 'creativity']) m[k] = Math.max(0, data.meters[k] - cfg.decay[k] * wh);
+  const m = {}; for (const k of ['curiosity', 'creativity']) m[k] = Math.max(0, data.meters[k] - cfg.decay[k] * wh);
   return m;
 }
 
@@ -76,8 +73,8 @@ function apply(meters, { asleep, words, binding, updated, lastExplore, preview =
   NEEDS.lastExplore = lastExplore || null; NEEDS.preview = preview;
   NEEDS.words = words && (fileMood === null || fileMood === mood) ? words : WORDS[mood];
   NEEDS.ready = true;
-  const { curiosity: c, social: s, creativity: k } = meters;
-  NEEDS.targetSlump = asleep ? 0 : Math.max(0, Math.min(1, Math.max((42 - c) / 32, 0.6 * (30 - s) / 30, 0.6 * (30 - k) / 30)));
+  const { curiosity: c, creativity: k } = meters;
+  NEEDS.targetSlump = asleep ? 0 : Math.max(0, Math.min(1, Math.max((42 - c) / 32, 0.6 * (30 - k) / 30)));
   NEEDS.targetRestless = asleep || NEEDS.targetSlump > 0.3 ? 0 : Math.max(0, Math.min(1, (55 - c) / 20));
   listeners.forEach(f => f());
 }
@@ -111,9 +108,10 @@ export function tickNeeds(dt) {
 }
 
 // ---- the bubble above Nova's name tag ----
-const BAR = [['curiosity', 'Curiosity', '#f2c75a'], ['social', 'Social', '#7fb6e6'], ['creativity', 'Creativity', '#e08f6e']];
+const BAR = [['curiosity', 'Curiosity', '#f2c75a'], ['creativity', 'Creativity', '#e08f6e']];
+const BUBBLE_W = 520, BUBBLE_H = 208;
 function drawBubble(cv) {
-  const W = 520, H = 250, g = cv.getContext('2d'); cv.width = W; cv.height = H; g.clearRect(0, 0, W, H);
+  const W = BUBBLE_W, H = BUBBLE_H, g = cv.getContext('2d'); cv.width = W; cv.height = H; g.clearRect(0, 0, W, H);
   const mo = MOODS[NEEDS.mood], m = NEEDS.meters, tail = 26, bh = H - tail - 4;
   g.fillStyle = 'rgba(10,15,36,0.80)'; g.beginPath(); g.roundRect(4, 4, W - 8, bh, 34); g.fill();
   g.beginPath(); g.moveTo(W / 2 - 20, bh + 3); g.lineTo(W / 2, H - 3); g.lineTo(W / 2 + 20, bh + 3); g.closePath(); g.fill();
@@ -134,11 +132,11 @@ export function makeNeedsBubble() {
   const cv = document.createElement('canvas'); const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
   const sprite = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, depthWrite: false }));
   sprite.material.sizeAttenuation = false; sprite.renderOrder = 9; sprite.visible = false;
-  const H = 0.1; sprite.scale.set(H * 520 / 250, H, 1);
+  const SW = 0.1 * BUBBLE_W / 250; sprite.scale.set(SW, SW * BUBBLE_H / BUBBLE_W, 1);
   let key = '';
   const refresh = () => {
     if (!NEEDS.ready) { sprite.visible = false; key = ''; return; }
-    const k = NEEDS.mood + NEEDS.preview + ['curiosity', 'social', 'creativity'].map(n => Math.round(NEEDS.meters[n] / 2)).join(',');
+    const k = NEEDS.mood + NEEDS.preview + ['curiosity', 'creativity'].map(n => Math.round(NEEDS.meters[n] / 2)).join(',');
     if (k === key) return; key = k; drawBubble(cv); tex.needsUpdate = true;
   };
   onNeedsChange(refresh); refresh();

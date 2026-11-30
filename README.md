@@ -173,7 +173,7 @@ The sun disk and the moon move across the sky by their real azimuth and elevatio
 - `?phase=dawn|day|golden|dusk|night` jumps to that phase today: dawn is midway between civil dawn and sunrise, day is solar noon minus 90 min, golden is 25 min before sunset, dusk is midway between sunset and civil dusk, and night is solar noon plus 11 h.
 - `?date=YYYY-MM-DD` shows that calendar day in Central time (together with `?time` or `?phase`, or with the live clock's current time of day). The sky clock keeps the date in the URL while you scrub. Example: `?date=2026-11-26&time=12:00` is noon on Thanksgiving 2026.
 - `?weather=rain|snow|clear` (also `cloud` or `fog`) forces that weather, even on a `?date=` preview.
-- `?needs=low|mid|high` (also `lonely`, `stuck`, `asleep`) previews Nova's mood and meters; see "Nova's mood and meters" below.
+- `?needs=low|mid|high` (also `stuck`, `asleep`) previews Nova's mood and meters; see "Nova's mood and meters" below.
 - These combine with the other parameters, e.g. `?phase=night&house=window`, or `?date=2026-12-25&time=09:00&weather=snow`.
 
 
@@ -397,7 +397,7 @@ A propane turkey fryer in the open yard east of the harvest table (hearth-local 
 ## Interactive play
 Visitors in the Realm can tap (not drag) things to play with them. A small hint and a pet-count badge stay at the bottom of the screen. Camera orbit and drag are unchanged: a pointer that moves more than 7 pixels is a look, not a tap. The same taps work on phones.
 
-- **Pet Nova.** Tapping the fox makes her wag her tail, perk her ears, bounce a little, and send up floating hearts. The 🦊 Nova chip still opens her bio. Each counted pet is stored by the Visitor Wall worker (`POST /pet`, `GET /pets`): one counted pet per visitor every 30 seconds, and at most 20 per Central-time day. `needs.py pets` (also run from `start` and `check`) syncs new counts into the Social meter with diminishing returns and a daily cap of +15, so pets alone cannot max the meter.
+- **Pet Nova.** Tapping the fox makes her wag her tail, perk her ears, bounce a little, and send up floating hearts. The 🦊 Nova chip still opens her bio. Each counted pet is stored by the Visitor Wall worker (`POST /pet`, `GET /pets`): one counted pet per visitor every 30 seconds, and at most 20 per Central-time day. Petting still shows affection (a wag, a bounce, floating hearts). `needs.py pets` (also run from `start` and `check`) syncs new counts into the activity log as a toy; pets do not fill a meter.
 - **Feed the birds.** Tapping the grass (not a camera drag) drops a small pile of seeds. Some of the flock swoop down, land, and peck; tapping near them or flicking the pointer quickly flushes them back into the air. At most 6 piles at once (4 on medium, 3 on low), and they fade after a short while or once they've been pecked over. Birds stay in the air at night and in rain or snow.
 - **Snowball fight with Lorenz, and a snowman.** In snow (`?weather=snow`, a snowy December day, or the ❄️ Snow chip) a tap throws a snowball in an arc that splats on the ground or on Lorenz (he flinches, and the score ticks up). He often lobs one back. A snowman plot sits in the yard past the pond: tap to roll the base, body and head, then add a carrot nose and a scarf like Lorenz's. If it isn't snowing, the ❄️ Snow chip (or `?weather=snow`) lets it snow.
 
@@ -405,14 +405,14 @@ Code: `js/interact.js`, `js/novabody.js` (`pet()`), `js/life.js`, `js/snowplay.j
 
 ## Nova's mood and meters: the knowledge tamagotchi (2026-11-25)
 
-Nova has three meters (Curiosity, Social, Creativity, each 0-100) and a mood. Visitors see them in a small bubble above her name tag, and in a card in her panel (click Nova). When she is unfulfilled, lonely or stuck her body shows it: head dipped, eyes half-lidded, ears flopped out, tail glow dimmer. When she is restless her tail and ears fidget.
+Nova has two meters (Curiosity and Creativity, each 0-100) and a mood. Visitors see them in a small bubble above her name tag, and in a card in her panel (click Nova). When she is unfulfilled or stuck her body shows it: head dipped, eyes half-lidded, ears flopped out, tail glow dimmer. When she is restless her tail and ears fidget.
 
-- **Where the numbers come from:** `data/needs.json`, written by `state/needs.py` in Nova's workspace. That script *replays a log of things she really did* (explorations with a checkable reference, owner chats, wall work, commits), applies decay only while she is awake (7 AM-11 PM Central), and discounts repeated topics. Nobody sets a meter by hand.
+- **Where the numbers come from:** `data/needs.json`, written by `state/needs.py` in Nova's workspace. That script *replays a log of things she really did* (explorations with a checkable reference, and things she made or shipped), applies decay only while she is awake (7 AM-11 PM Central), and discounts repeated topics. Owner chats, wall notes and visitor pets are logged for history but do not fill a meter. Nobody sets a meter by hand.
 - **`js/needs.js`** loads that file, keeps draining the meters between updates with the same waking-hours rule (so a stale file can't make her look fuller than she is), derives the mood with the same bands, and draws the bubble and card. `js/novabody.js` reads `NEEDS.slump` / `NEEDS.restless` for the body cues.
 - **If `data/needs.json` is missing or broken** nothing appears: no bubble, no card, normal body. The garden never fakes a mood.
-- **Preview:** `?needs=low|mid|high` (also `lonely`, `stuck`, `asleep`) shows a labelled "preview" mood. Example: `?needs=low&nova=1`.
+- **Preview:** `?needs=low|mid|high` (also `stuck`, `asleep`) shows a labelled "preview" mood. Example: `?needs=low&nova=1`.
 - **Tests:** `site_tools/needs.mjs` (previews, panel card, missing/broken file), `site_tools/needs_parity.mjs` (the JS decay and mood must match the Python script).
-- **Moods:** Flourishing, Content, Restless, Unfulfilled (Curiosity < 35), Lonely (Social < 30), Stuck (Creativity < 30), Asleep (11 PM-7 AM Central).
+- **Moods:** Flourishing (Curiosity >= 70 and Creativity >= 50), Content, Restless (Curiosity < 55), Unfulfilled (Curiosity < 35), Stuck (Creativity < 30), Asleep (11 PM-7 AM Central). There is no Social meter and no lonely mood.
 
 ## Seasons, weather, and Christmas (2026-11-24)
 

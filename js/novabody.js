@@ -279,7 +279,7 @@ export function makeNova({ lights = 'both' } = {}) {
     rig.position.y = Math.abs(Math.sin(ph)) * 0.035 * wk;
     torso.rotation.z += Math.sin(ph) * 0.03 * wk;
     // tail: sway (lazy when sitting, bouncy when walking, a slow drift asleep)
-    // mood (js/needs.js): slump 0..1 = unfulfilled / lonely / stuck (droopy, dim); restless 0..1 = fidgety
+    // mood (js/needs.js): slump 0..1 = unfulfilled / stuck (droopy, dim); restless 0..1 = fidgety
     const S = NEEDS.slump * (1 - w.curl), RL = NEEDS.restless * (1 - w.curl);
     const sway = (w.curl > 0.5 ? 0.04 : 0.16 + 0.1 * wk) * (1 - 0.55 * S) * (1 + 0.7 * RL);
     segs.forEach((s, i) => {
