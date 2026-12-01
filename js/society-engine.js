@@ -26,7 +26,7 @@ export const SPOTS = {
 export const LOTS = {
   campfire: { pos: [0, 0], door: [0, 1.4] },
   hut1: { pos: [-4.6, -2.6], door: [-4.6, -0.9] },
-  berries: { pos: [4.8, 4.2], door: [4.8, 2.7] },
+  berries: { pos: [4.8, 4.2], door: [4.9, 2.05] },
   well: { pos: [2.9, -2.4], door: [2.9, -1.2] },
   farm: { pos: [7.0, -3.4], door: [5.2, -2.4] },
   woodshed: { pos: [-6.4, 3.6], door: [-5.1, 4.6] },
