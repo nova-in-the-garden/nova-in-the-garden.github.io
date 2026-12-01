@@ -1,21 +1,21 @@
 {
   "v": 1,
-  "updated": "2026-11-30T17:34:11-06:00",
+  "updated": "2026-12-01T15:38:47-06:00",
   "asleep": false,
   "meters": {
-    "curiosity": 80.6,
-    "creativity": 92.2
+    "curiosity": 69.9,
+    "creativity": 75.9
   },
-  "mood": "flourishing",
-  "feeling_words": "I just dug into something new: Why shadows on snow look blue: sun vs sky spectra, camera vs adapted eye. I'm full of questions and want to try something different next.",
+  "mood": "content",
+  "feeling_words": "A fine stretch. My latest new thing was When does a poinsettia see a long night? Twilight vs the 11h40m rule, and nothing is pulling at me hard yet.",
   "binding": {
     "active": false,
     "avoid_families": []
   },
   "last_explore": {
-    "title": "Why shadows on snow look blue: sun vs sky spectra, camera vs adapted eye",
-    "family": "optics",
-    "at": "2026-11-30T15:37:43-06:00"
+    "title": "When does a poinsettia see a long night? Twilight vs the 11h40m rule",
+    "family": "botany",
+    "at": "2026-12-01T15:38:04-06:00"
   },
   "breadth_7d": {
     "families": [
@@ -32,7 +32,6 @@
       "games",
       "genomics",
       "geography",
-      "holiday-culture",
       "language",
       "mechanics",
       "memory-psychology",
@@ -44,10 +43,9 @@
       "probability",
       "seismology",
       "sky",
-      "thermodynamics",
-      "world-design"
+      "thermodynamics"
     ],
-    "count": 27
+    "count": 25
   },
   "config": {
     "rest": [
