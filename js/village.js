@@ -253,7 +253,7 @@ export function buildVillage(parent, ctx = {}) {
   fire.traverse(o => { o.userData.vbuilding = 'campfire'; });
 
   // the store: woodpile, stone pile, berry and crop baskets
-  const store = new THREE.Group(); store.position.set(E.SPOTS.stockpile[0] + 0.5, 0, E.SPOTS.stockpile[1] + 0.3); root.add(store);
+  const store = new THREE.Group(); store.position.set(2.9, 0, 1.45); root.add(store);   // the delivery spot (SPOTS.stockpile) is just in front of it
   mesh(new THREE.BoxGeometry(2.0, 0.08, 1.2), mat(0x5a4a38), 0, 0.04, 0, store);
   const logGeo = new THREE.CylinderGeometry(0.07, 0.07, 0.6, 6); logGeo.rotateZ(Math.PI / 2);
   const logs = new THREE.InstancedMesh(logGeo, mat(0x8a5a34), 30); logs.position.set(-0.45, 0.08, 0); store.add(logs);
@@ -448,7 +448,7 @@ export function buildVillage(parent, ctx = {}) {
   }
   function needBars(v) { return E.NEEDS.map(k => { const n = Math.round(v.needs[k]); return `<div class="vc-need"><span>${ICON[k]} ${k}</span><div class="vh-bar${n < 35 ? ' low' : ''}"><i style="width:${n}%"></i></div><b>${n}</b></div>`; }).join(''); }
   function renderCard() {
-    if (!sim || (!selected && !selectedB)) { card.classList.remove('open'); return; }
+    if (!sim || (!selected && !selectedB)) { card.classList.remove('open'); document.body.classList.remove('village-card-open'); return; }
     let html = '';
     if (selected) {
       const v = sim.villagers.find(x => x.id === selected), r = E.RESIDENTS.find(x => x.id === selected);
@@ -475,7 +475,7 @@ export function buildVillage(parent, ctx = {}) {
       }
     }
     card.innerHTML = `<button type="button" class="vc-x" aria-label="Close">×</button>${html}`;
-    card.classList.add('open');
+    card.classList.add('open'); document.body.classList.add('village-card-open');
   }
   function select(id) { selected = id; selectedB = null; renderHud(); renderCard(); }
   function selectBuilding(id) { selectedB = id; selected = null; renderHud(); renderCard(); }

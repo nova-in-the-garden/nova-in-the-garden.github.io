@@ -604,5 +604,6 @@ body.at-village #village-card.open{display:block}
   #village-hud h3{font-size:16px}
   #village-hud .vh-stock{grid-template-columns:repeat(3,1fr);font-size:12px}
   #village-hud .vh-stock em{display:none}
+  body.village-card-open #village-hud{display:none}
   #village-card{left:10px;right:10px;width:auto;top:auto;bottom:calc(64px + env(safe-area-inset-bottom));max-height:52vh;overflow:auto;z-index:8}
 }

@@ -19,7 +19,7 @@ export const RES = ['wood', 'stone', 'berries', 'crops', 'water', 'knowledge'];
 
 // where things are (village-local metres)
 export const SPOTS = {
-  campfire: [0, 0.4], stockpile: [2.3, 1.3], bookcrate: [-1.3, 1.5],
+  campfire: [0, 0.4], stockpile: [2.4, 2.75], bookcrate: [-1.3, 1.5],
   grove: [-10.6, -6.2], rocks: [10.4, 1.4], pond: [8.2, 9.4], road: [-3.6, 12.6],
 };
 // fixed lots: every building has one place it can go
@@ -263,6 +263,7 @@ function finish(s, v, task) {
     const c = v.carry; v.carry = null;
     v.task = { kind: 'deliver', res: c.res, n: c.n, spot: c.res === 'water' ? SPOTS.campfire : SPOTS.stockpile, work: 1, why: `Carrying ${c.n} ${c.res} back to the village.`, label: `Carrying ${c.n} ${c.res}` };
     if (c.res === 'water') v.task.pond = true;
+    v.doing = v.task.label; v.why = v.task.why;
     return;
   }
   for (const key of NEEDS) n[key] = clamp(n[key]);
@@ -317,7 +318,7 @@ function act(s, v) {
   if (t.kind === 'deliver') {
     s.stock[t.res] += t.n; st.gathered[t.res] += t.n; v.task = null;
     if (t.res === 'wood') s.stock.wood = Math.min(s.stock.wood, woodCap(s));
-    return;
+    return act(s, v);   // dropped it off: straight on to the next thing
   }
   if (t.kind === 'sleep') { v.asleep = true; v.task = null; v.doing = 'Asleep'; return; }
   if (t.kind === 'build') {
