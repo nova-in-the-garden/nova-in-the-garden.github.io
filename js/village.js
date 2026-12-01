@@ -13,7 +13,7 @@ import * as E from './society-engine.js';
 const SECS_PER_TICK = 5;          // 1x: one 10-minute tick every 5 s (a village day in 12 minutes)
 const SPEEDS = [1, 4, 16];
 const ICON = { food: '🫐', water: '💧', rest: '💤', warmth: '🔥', fun: '🎈', learning: '📖' };
-const KIND_ICON = { chop: '🪓', quarry: '⛏️', build: '🔨', pick: '🫐', fetch: '🪣', deliver: '📦', study: '📖', plant: '🌱', harvest: '🌾', tend: '🌿', gohome: '🏡', stoke: '🔥', drink: '💧', eat: '🍽️', forage: '🫐', warm: '🔥', nap: '💤', play: '🎈', read: '📖', idle: '☕', sleep: '💤' };
+const KIND_ICON = { chop: '🪓', quarry: '⛏️', build: '🔨', pick: '🫐', fetch: '🪣', deliver: '📦', study: '📖', plant: '🌱', harvest: '🌾', tend: '🌿', gohome: '🏡', stoke: '🔥', drink: '💧', eat: '🍽️', forage: '🫐', warm: '🔥', nap: '💤', play: '🎈', read: '📖', idle: '☕', sleep: '🌙' };
 const EMOJI = { nova: '🦊', lorenz: '🦆', bramble: '🦔', pip: '🐭', juni: '🦉' };
 const STOCK_ICON = { wood: '🪵', stone: '🪨', berries: '🫐', crops: '🌾', water: '💧', knowledge: '📖' };
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -314,7 +314,7 @@ export function buildVillage(parent, ctx = {}) {
 
   // villagers
   const nova = miniNova();
-  const lorenz = makeLorenz(); lorenz.scale.setScalar(0.3);
+  const lorenz = makeLorenz(); lorenz.scale.setScalar(0.17);
   const models = { nova: nova.root, lorenz, bramble: hedgehog(), pip: mouse(), juni: owl() };
   const vis = {};
   for (const r of E.RESIDENTS) {
@@ -488,7 +488,7 @@ export function buildVillage(parent, ctx = {}) {
     if (a === 'fold') { folded = !folded; renderHud(); }
   });
 
-  let lastHud = 0, lastPaint = 0;
+  let lastHud = 0, lastPaint = 0, lastReal = 0;
   const api = {
     get state() { return sim; }, get saved() { return saved; }, get speed() { return speed; }, get error() { return err; },
     set speed(v) { if (SPEEDS.includes(+v)) { speed = +v; renderHud(); } },
@@ -499,7 +499,7 @@ export function buildVillage(parent, ctx = {}) {
     setActive(on) { active = !!on; document.body.classList.toggle('at-village', active); if (!active) { selected = selectedB = null; renderCard(); } },
     get active() { return active; },
     viewPoint(portrait = innerWidth < innerHeight) {
-      return portrait ? { from: new THREE.Vector3(2.5, 24, 26), at: new THREE.Vector3(0, 0, -2.5) } : { from: new THREE.Vector3(4.5, 11.5, 17), at: new THREE.Vector3(0, 0, -1.0) };
+      return portrait ? { from: new THREE.Vector3(0.5, 25, 25), at: new THREE.Vector3(-0.5, 0, 6.5) } : { from: new THREE.Vector3(1.0, 12, 17.5), at: new THREE.Vector3(-3.2, 0, -0.6) };
     },
   };
   if (ctx) ctx.village = api;
@@ -508,10 +508,11 @@ export function buildVillage(parent, ctx = {}) {
     update(t, dt) {
       if (!sim) return;
       if (active || speed === 1) {
-        acc += Math.min(dt, 0.25) * speed / SECS_PER_TICK;
+        const now = performance.now(), real = lastReal ? Math.min(1, (now - lastReal) / 1000) : dt; lastReal = now;
+        acc += real * speed / SECS_PER_TICK;   // wall-clock time (the main loop caps dt), so slow devices keep the same pace
         let n = 0;
-        while (acc >= 1 && n++ < 8) { acc -= 1; snapPrev(); E.step(sim); }
-        if (acc > 1) acc = 0;
+        while (acc >= 1 && n++ < 12) { acc -= 1; snapPrev(); E.step(sim); }
+        if (acc > 1) acc = 0.99;
       }
       if (active) paint(acc); else if (t - lastPaint > 0.5) { lastPaint = t; paint(acc); }
       if (active && t - lastHud > 0.5) { lastHud = t; renderHud(); if (selected || selectedB) renderCard(); }
