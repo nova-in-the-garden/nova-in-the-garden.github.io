@@ -8,6 +8,7 @@ import { mat, glow, mesh, canvasTexture, glowSprite, rng } from './util.js';
 import { makeNova } from './novabody.js';
 import { makeLorenz } from './lorenz.js';
 import { DAY } from './daylight.js';
+import { trackGrass } from './seasons.js';
 import * as E from './society-engine.js';
 
 const SECS_PER_TICK = 5;          // 1x: one 10-minute tick every 5 s (a village day in 12 minutes)
@@ -232,7 +233,7 @@ export function buildVillage(parent, ctx = {}) {
   const R = rng(4242);
 
   // ground: a soft green clearing with dirt paths from the campfire to every lot
-  mesh(new THREE.CylinderGeometry(14.6, 14.8, 0.06, 48), mat(0x2a4a30), 0, 0.03, 0, root).userData.ground = true;
+  mesh(new THREE.CylinderGeometry(14.6, 14.8, 0.06, 48), trackGrass(mat(0x2a4a30)), 0, 0.03, 0, root).userData.ground = true;   // snows over in winter like the rest of the land; the paths stay trodden
   const dirt = mat(0x6a5440);
   const path = (a, b, w = 0.7) => { const dx = b[0] - a[0], dz = b[1] - a[1], L = Math.hypot(dx, dz); const p = mesh(new THREE.BoxGeometry(w, 0.02, L), dirt, (a[0] + b[0]) / 2, 0.065, (a[1] + b[1]) / 2, root); p.rotation.y = Math.atan2(dx, dz); p.userData.ground = true; };
   const C = E.LOTS.campfire.pos;
