@@ -4,7 +4,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--night);color:var
 #scene{position:fixed;inset:0;width:100vw;height:100vh;display:block;touch-action:none;outline:none}
 a{color:var(--gold2)}
 h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:600;letter-spacing:.01em;margin:0}
-#hud-title{position:fixed;top:max(14px,env(safe-area-inset-top));left:18px;pointer-events:none;text-shadow:0 2px 12px #000}
+#hud-title{position:fixed;top:max(14px,env(safe-area-inset-top));left:18px;pointer-events:none;text-shadow:0 1px 0 rgba(5,8,20,.85),0 0 2px rgba(5,8,20,.9),0 1px 3px rgba(5,8,20,.85),0 0 10px rgba(5,8,20,.55)}
 #hud-title h1{color:var(--gold);font-size:28px}
 #hud-title p{margin:2px 0 0;color:var(--muted);font-size:13px;font-style:italic;max-width:46vw}
 .pill{border:1px solid var(--line);background:rgba(15,23,51,.82);color:var(--ink);border-radius:999px;padding:8px 14px;font:inherit;font-size:14px;cursor:pointer;backdrop-filter:blur(6px);text-decoration:none;display:inline-block;white-space:nowrap}
@@ -151,8 +151,13 @@ body.in-house #sky-clock{top:calc(max(16px,env(safe-area-inset-top)) + 46px)}
   #sky-clock .rs{font-size:11px}
   #sky-clock .sky-main[aria-expanded="true"] + #sky-more{display:block}
 }
-body:not([data-sky=night]) #hud-title,body:not([data-sky=night]) #house-title,body:not([data-sky=night]) #hint{text-shadow:0 1px 2px rgba(5,8,20,.9),0 0 14px rgba(5,8,20,.55)}
-body[data-sky=day] #hud-title p,body[data-sky=golden] #hud-title p{color:#e9e4d4}
+/* Same tight halo on the house title and the hint whenever the sky isn't night.
+   (The garden title uses this shadow at all hours, so it's readable on snow after dark too.) */
+body:not([data-sky=night]) #house-title,
+body:not([data-sky=night]) #hint{
+  text-shadow:0 1px 0 rgba(5,8,20,.85),0 0 2px rgba(5,8,20,.9),0 1px 3px rgba(5,8,20,.85),0 0 10px rgba(5,8,20,.55)
+}
+body:not([data-sky=night]) #hud-title p{color:#e9e4d4}
 
 .now{margin:0 0 14px;padding:10px 12px;border-radius:12px;background:rgba(232,193,90,.1);border:1px solid rgba(232,193,90,.35);color:#f3e6c0}
 
