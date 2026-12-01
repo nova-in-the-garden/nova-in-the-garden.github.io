@@ -445,15 +445,17 @@ function visit(id, { open = true, instant = false } = {}) {
   const isl = byId(id); if (!isl) return;
   if (id !== 'pixelStudio') leaveStudio('left the studio');
   const landed = landAt(isl);
-  if (landed && novaBrainT.island !== isl) novaBrainT.teleport(isl);   // Nova comes down with you
-  follow = null; skyFocus = null; const v = isl.data.arcade && arcadeExt ? arcadeView() : id === 'pixelStudio' && studio ? studio.viewPoint(innerWidth < innerHeight) : id === 'automataLawn' && ctx.lawn?.viewPoint ? lawnView(isl) : islandView(isl); flyTo(v.pos, v.target, instant ? 0.01 : landed ? 2.4 : 1.6, placeUp(isl)); novaAt = isl; novaBrainT.goTo(isl, t);
+  const toVillage = id === 'village';   // the village has its own little Nova at work; the real one stays where she is
+  if (landed && novaBrainT.island !== isl && !toVillage) novaBrainT.teleport(isl);   // Nova comes down with you
+  follow = null; skyFocus = null; const v = isl.data.arcade && arcadeExt ? arcadeView() : id === 'pixelStudio' && studio ? studio.viewPoint(innerWidth < innerHeight) : id === 'automataLawn' && ctx.lawn?.viewPoint ? lawnView(isl) : toVillage && ctx.village ? lawnView(isl, ctx.village) : islandView(isl); flyTo(v.pos, v.target, instant ? 0.01 : landed ? 2.4 : 1.6, placeUp(isl)); if (!toVillage) { novaAt = isl; novaBrainT.goTo(isl, t); }
   if (open) openPanel(id);
   setChip(id);
   if (ctx.lawn) ctx.lawn.setActive(id === 'automataLawn');
+  if (ctx.village) ctx.village.setActive(toVillage);
   if (ctx.fryer) ctx.fryer.setActive(false);
 }
-function lawnView(isl) {
-  const p = ctx.lawn.viewPoint();
+function lawnView(isl, src = ctx.lawn) {
+  const p = src.viewPoint();
   isl.group.updateMatrixWorld(true);
   return { pos: isl.group.localToWorld(p.from.clone()), target: isl.group.localToWorld(p.at.clone()), up: placeUp(isl) };
 }
@@ -524,6 +526,8 @@ canvas.addEventListener('pointerup', e => {
   if (hit?.object.userData.house) return enterHouse();
   if (hit?.object.userData.arcadeDoor) return enterArcade();
   if (hit?.object.userData.postcards) return openPostcards();
+  if (inRealm && hit?.object.userData.villager && ctx.village) { if (!ctx.village.active) visit('village', { open: false }); return ctx.village.select(hit.object.userData.villager); }
+  if (inRealm && hit?.object.userData.vbuilding && ctx.village?.active) return ctx.village.selectBuilding(hit.object.userData.vbuilding);
   if (inRealm && hasAncestor(hit?.object, o => o.userData.cafe)) return openCafe();
   if (inRealm && hit?.object.userData.giftshop) return openGiftShop();
   if (inRealm && hit?.object.userData.visits) return visitorUI.open();
@@ -645,6 +649,7 @@ function setRealm(on) {
   novaTag.userData.ok = false;
   document.body.classList.toggle('in-realm', on);
   if (!on && ctx.lawn) ctx.lawn.setActive(false);
+  if (!on && ctx.village) ctx.village.setActive(false);
   if (!on && ctx.fryer) ctx.fryer.setActive(false);
   controls.maxPolarAngle = on ? Math.PI * 0.47 : Math.PI; controls.maxDistance = on ? 420 : PR * 7;
   camera.far = on ? 3200 : 2000; camera.updateProjectionMatrix();
@@ -867,6 +872,7 @@ addEventListener('keydown', e => {
 // The world follows the real sun at the reference point (REF in js/sun.js),
 // in Central time. ?time=HH:MM, ?phase=dawn|day|golden|dusk|night, and ?date=YYYY-MM-DD preview a moment.
 const clock = makeClock();
+ctx.clockMinutes = () => clock.minutes;   // the village replays its day up to the site's clock
 setHolidayNow(() => clock.now());
 const weather = createWeather(scene);
 weatherKindFn = () => weather.state.kind;
@@ -1134,6 +1140,8 @@ window.__feastView = (dur = 0.01, from = [3.6, 2.45, 3.5], at = [0, 0.95, 0]) =>
 window.__hearthView = (dur = 0.01, from = [-0.4, 2.45, 7.2], at = [1.0, 1.3, -2.0]) => { landAt(hearth, { high: false }); follow = null; hearth.group.updateMatrixWorld(true); flyTo(hearth.group.localToWorld(new THREE.Vector3(from[0], from[1], from[2])), hearth.group.localToWorld(new THREE.Vector3(at[0], at[1], at[2])), dur); };
 window.__cottageView = (dur = 0.01, dist = 3.4) => { if (!ctx.cottage) return; landAt(hearth, { high: false }); follow = null; const at = ctx.cottage.doorWorld(); const from = ctx.cottage.doorFront(dist); flyTo(from, at, dur); };
 
+window.__village = () => ctx.village || null;
+window.__villageView = (dur = 0.01, from, at) => { const isl = byId('village'); if (!isl || !ctx.village) return; landAt(isl, { high: false }); follow = null; const p = ctx.village.viewPoint(); const f = from ? new THREE.Vector3(from[0], from[1], from[2]) : p.from; const a = at ? new THREE.Vector3(at[0], at[1], at[2]) : p.at; isl.group.updateMatrixWorld(true); flyTo(isl.group.localToWorld(f), isl.group.localToWorld(a), dur, placeUp(isl)); ctx.village.setActive(true); };
 window.__lawnView = (dur = 0.01, from, at) => { const isl = byId('automataLawn'); if (!isl || !ctx.lawn) return; landAt(isl, { high: false }); follow = null; const p = ctx.lawn.viewPoint(); const f = from ? new THREE.Vector3(from[0], from[1], from[2]) : p.from; const a = at ? new THREE.Vector3(at[0], at[1], at[2]) : p.at; isl.group.updateMatrixWorld(true); flyTo(isl.group.localToWorld(f), isl.group.localToWorld(a), dur, placeUp(isl)); ctx.lawn.setActive(true); };
 window.__fryerView = (which = 'idle', dur = 0.01) => { if (!ctx.fryer) return; landAt(hearth, { high: false }); follow = null; const p = which === 'flight' ? ctx.fryer.flightView() : which === 'land' ? ctx.fryer.landView() : ctx.fryer.viewPoint(); hearth.group.updateMatrixWorld(true); flyTo(hearth.group.localToWorld(p.from.clone()), hearth.group.localToWorld(p.at.clone()), dur, placeUp(hearth)); ctx.fryer.setActive(true); };
 window.__fryerScreen = () => { const g = ctx.fryer?.group; if (!g) return null; g.updateMatrixWorld(true); return toScreen(g.localToWorld(new THREE.Vector3(0, 1.0, 0))); };
@@ -1167,6 +1175,7 @@ const playAlias = { claw: 'claw', 'honest-claw': 'claw', skee: 'skee', 'skee-bal
   const playGame = playAlias[q.get('play')] || q.get('game') || undefined;
   if (q.has('arcade') || playGame) { const w = q.get('arcade'); enterArcade(w && w !== '1' ? w : undefined, { instant: true, game: playGame }); }
 if (q.has('lawn')) visit('automataLawn', { instant: true });
+if (q.has('village')) visit('village', { instant: true, open: false });
 if (q.has('fryer')) { visit('hearth', { open: false, instant: true }); openFryer({ instant: true }); }
 // test hook: far-place name tags (drawn through everything) that land on a building's face on screen
 window.__farLabelsOver = (id, tag) => {

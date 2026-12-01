@@ -294,6 +294,8 @@ function act(s, v) {
     if (!isNight(s, v)) { v.asleep = false; v.task = null; }
     else { v.doing = 'Asleep'; return; }
   }
+  // bedtime interrupts whatever you were doing (except carrying something home or walking home)
+  if (v.task && isNight(s, v) && !['sleep', 'deliver', 'gohome'].includes(v.task.kind)) v.task = null;
   if (!v.task) {
     const c = choose(s, v);
     if (!c) return;

@@ -562,3 +562,47 @@ body.at-fryer #fryer-hud{display:block}
 .skee-hud .again{border:0;border-radius:999px;padding:10px 20px;background:#c8323a;color:#fff8e8;font:800 14px system-ui,sans-serif;letter-spacing:.05em;cursor:pointer;box-shadow:0 4px 16px #c8323a88}
 @media (max-width: 640px){.skee-hud .ghost{top:48px;right:10px}.skee-hud .acorns{font-size:13px}}
 
+
+/* Hearthside Village (js/village.js) */
+#village-hud{position:fixed;left:16px;bottom:calc(70px + env(safe-area-inset-bottom));z-index:6;width:min(360px,calc(100vw - 32px));max-height:calc(100vh - 190px);overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 14px 12px;display:none;backdrop-filter:blur(10px);box-shadow:0 10px 28px rgba(0,0,0,.45);font-size:13px}
+body.at-village #village-hud{display:block}
+#village-hud .vh-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#village-hud h3{color:var(--gold);font-size:18px;margin:0}
+#village-hud h4{color:var(--gold2);font-size:13px;margin:8px 0 2px}
+#village-hud .vh-fold{background:none;border:1px solid var(--line);color:var(--gold2);border-radius:8px;width:28px;height:26px;font:inherit;font-size:16px;line-height:1;cursor:pointer}
+#village-hud p{margin:2px 0}
+#village-hud .vh-when{color:var(--gold2);font-variant-numeric:tabular-nums}
+#village-hud .vh-pop{color:var(--ink)}
+#village-hud .vh-stock{display:grid;grid-template-columns:repeat(3,1fr);gap:3px 8px;margin:6px 0;font-variant-numeric:tabular-nums}
+#village-hud .vh-stock span{white-space:nowrap}
+#village-hud .vh-stock b{color:var(--ink)}#village-hud .vh-stock i{color:var(--muted);font-style:normal;font-size:11px}
+#village-hud .vh-stock em{color:var(--muted);font-style:normal;font-size:11px}
+#village-hud .vh-build{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:6px 8px;border-radius:9px;background:rgba(232,193,90,.08);border:1px solid var(--line);color:var(--ink)}
+#village-hud .vh-build b{color:var(--gold2)}
+.vh-bar{flex:1;min-width:60px;height:8px;border-radius:5px;background:rgba(255,255,255,.12);overflow:hidden}
+.vh-bar i{display:block;height:100%;background:linear-gradient(90deg,#c9a24a,#f6dc8c);border-radius:5px}
+.vh-bar.low i{background:linear-gradient(90deg,#c8323a,#e8704a)}
+#village-hud .vh-pct{color:var(--gold2);font-variant-numeric:tabular-nums}
+#village-hud .vh-res{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0 2px}
+#village-hud .vh-res .pill,#village-hud .vh-speed .pill{padding:4px 9px;font-size:12.5px}
+#village-hud .pill.on{border-color:var(--gold);color:var(--gold2)}
+#village-hud .vh-news{margin:0;padding:0 0 0 16px;color:var(--muted);font-size:12px;line-height:1.4}
+#village-hud .vh-news li{margin:3px 0}#village-hud .vh-news b{color:var(--gold2);font-weight:600}
+#village-hud .vh-speed{display:flex;align-items:center;flex-wrap:wrap;gap:5px;margin:8px 0 2px;color:var(--muted)}
+#village-hud .vh-note{color:var(--muted);font-style:italic;font-size:11.5px;line-height:1.35}
+#village-hud.folded .vh-more,#village-hud.folded .vh-note{display:none}
+#village-card{position:fixed;right:16px;top:118px;z-index:7;width:min(320px,calc(100vw - 32px));background:var(--panel);border:1px solid var(--gold);border-radius:14px;padding:12px 14px;display:none;backdrop-filter:blur(10px);box-shadow:0 10px 28px rgba(0,0,0,.5);font-size:13px}
+body.at-village #village-card.open{display:block}
+#village-card h3{color:var(--gold);margin:0 28px 2px 0;font-size:17px}#village-card h3 small{color:var(--muted);font-weight:400;font-size:12px}
+#village-card p{margin:3px 0}#village-card .vc-title{color:var(--muted);font-size:12px}
+#village-card .vc-doing b{color:var(--gold2)}#village-card .vc-why{color:var(--ink);line-height:1.4}
+#village-card .vc-need{display:grid;grid-template-columns:92px 1fr 26px;align-items:center;gap:6px;margin:3px 0;font-size:12px}
+#village-card .vc-need b{text-align:right;font-variant-numeric:tabular-nums;color:var(--ink);font-weight:500}
+#village-card .vc-x{position:absolute;right:8px;top:6px;background:none;border:0;color:var(--gold2);font-size:22px;cursor:pointer;line-height:1;padding:4px 6px}
+@media (max-width:700px){
+  #village-hud{left:10px;right:10px;width:auto;bottom:calc(64px + env(safe-area-inset-bottom));padding:8px 10px 10px;max-height:46vh}
+  #village-hud h3{font-size:16px}
+  #village-hud .vh-stock{grid-template-columns:repeat(3,1fr);font-size:12px}
+  #village-hud .vh-stock em{display:none}
+  #village-card{left:10px;right:10px;width:auto;top:auto;bottom:calc(64px + env(safe-area-inset-bottom));max-height:52vh;overflow:auto;z-index:8}
+}

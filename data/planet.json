@@ -128,6 +128,13 @@
       "yaw": 0,
       "biome": "lawn",
       "note": "southern hemisphere: Automata Lawn, starting with a Rule 184 / Nagel-Schreckenberg ring road"
+    },
+    "village": {
+      "lat": 50,
+      "lon": -62,
+      "yaw": 0,
+      "biome": "meadow",
+      "note": "Hearthside Village (2026-12-01): the society sim, north-west of the Hearth on the road to Emergence Grove"
     }
   },
   "paths": [
@@ -194,6 +201,14 @@
     [
       "arcade",
       "automataLawn"
+    ],
+    [
+      "hearth",
+      "village"
+    ],
+    [
+      "village",
+      "emergence"
     ]
   ],
   "changelog": [
