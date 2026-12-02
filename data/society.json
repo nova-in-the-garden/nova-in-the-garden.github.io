@@ -2,18 +2,18 @@
  "version": 1,
  "name": "Hearthside Village",
  "seed": 112126,
- "rng": 2952314285,
- "day": 4,
+ "rng": 2632608300,
+ "day": 5,
  "tick": 0,
  "date": "2026-12-02",
  "season": "winter",
  "stock": {
-  "wood": 3,
+  "wood": 4,
   "stone": 0,
-  "berries": 14,
+  "berries": 13,
   "crops": 0,
   "water": 8,
-  "knowledge": 16
+  "knowledge": 21
  },
  "fire": 1,
  "grove": 60,
@@ -54,19 +54,16 @@
   {
    "id": "well",
    "type": "well",
-   "built": false,
-   "day": 3,
-   "progress": 0.2
+   "built": true,
+   "day": 4
   }
  ],
- "site": {
-  "id": "well",
-  "type": "well",
-  "done": 44,
-  "work": 180,
-  "started": 3
+ "site": null,
+ "goal": {
+  "id": "workshop",
+  "type": "workshop",
+  "why": "every build after it goes twice as fast"
  },
- "goal": null,
  "villagers": [
   {
    "id": "nova",
@@ -76,12 +73,12 @@
    "away": false,
    "asleep": true,
    "needs": {
-    "food": 64.5833333333338,
-    "water": 57.77777777777823,
-    "rest": 100,
-    "warmth": 81.27500000000047,
-    "fun": 53.85416666666749,
-    "learning": 99.65277777777779
+    "food": 74.58333333333378,
+    "water": 67.7777777777788,
+    "rest": 93.53749999999987,
+    "warmth": 93.51250000000051,
+    "fun": 43.54166666666772,
+    "learning": 98.61111111111114
    },
    "task": null,
    "carry": null,
@@ -96,12 +93,12 @@
    "away": false,
    "asleep": true,
    "needs": {
-    "food": 64.5833333333338,
-    "water": 57.77777777777823,
-    "rest": 100,
-    "warmth": 85.53333333333381,
-    "fun": 79.06249999999905,
-    "learning": 58.138888888889454
+    "food": 74.58333333333375,
+    "water": 67.77777777777878,
+    "rest": 94.2041666666666,
+    "warmth": 92.16250000000052,
+    "fun": 68.22916666666522,
+    "learning": 57.416666666667396
    },
    "task": null,
    "carry": null,
@@ -116,12 +113,12 @@
    "away": false,
    "asleep": true,
    "needs": {
-    "food": 80.0000000000005,
-    "water": 65.00000000000179,
-    "rest": 95.98055555555543,
-    "warmth": 95.65833333333383,
-    "fun": 49.1666666666676,
-    "learning": 99.30555555555557
+    "food": 50.000000000000696,
+    "water": 75.00000000000217,
+    "rest": 83.76527777777763,
+    "warmth": 89.84166666666717,
+    "fun": 38.43750000000118,
+    "learning": 98.33333333333337
    },
    "task": null,
    "carry": null,
@@ -136,12 +133,12 @@
    "away": false,
    "asleep": true,
    "needs": {
-    "food": 40.0000000000003,
-    "water": 65.00000000000185,
-    "rest": 93.53749999999987,
+    "food": 50.00000000000021,
+    "water": 75.00000000000209,
+    "rest": 95.98055555555543,
     "warmth": 100,
-    "fun": 48.95833333333427,
-    "learning": 43.13888888888951
+    "fun": 38.750000000001165,
+    "learning": 36.33333333333411
    },
    "task": null,
    "carry": null,
@@ -156,16 +153,16 @@
    "away": false,
    "asleep": false,
    "needs": {
-    "food": 80.00000000000026,
-    "water": 65.00000000000185,
+    "food": 50.000000000000455,
+    "water": 75.00000000000202,
     "rest": 90.03472222222216,
     "warmth": 100,
-    "fun": 48.75000000000094,
-    "learning": 99.0277777777778
+    "fun": 38.43750000000117,
+    "learning": 99.16666666666669
    },
    "task": {
     "kind": "study",
-    "work": 17,
+    "work": 13,
     "spot": [
      -0.94,
      1.08
@@ -196,20 +193,20 @@
   "firewood": 0
  },
  "lastStats": {
-  "waterWalk": 16,
+  "waterWalk": 39,
   "hungry": 0,
   "coldHut": 0,
-  "commute": 24,
-  "buildWork": 179,
+  "commute": 0,
+  "buildWork": 136,
   "gathered": {
    "wood": 9,
    "stone": 0,
    "berries": 2,
    "crops": 0,
-   "water": 3,
+   "water": 5,
    "knowledge": 5
   },
-  "eaten": 2,
+  "eaten": 3,
   "firewood": 8
  },
  "log": [
@@ -280,7 +277,23 @@
    "tick": 144,
    "text": "End of day 3. Gathered 9 wood, 0 stone, 2 berries, carried 3 water; 5 knowledge. Burned 8 wood in the fires. Happiness 75.",
    "summary": true
+  },
+  {
+   "day": 4,
+   "tick": 115,
+   "text": "Finished the well at 7:10 PM. Lorenz can retire from carrying water."
+  },
+  {
+   "day": 4,
+   "tick": 120,
+   "text": "Next: a workshop, because every build after it goes twice as fast. It costs 8 wood and 4 stone."
+  },
+  {
+   "day": 4,
+   "tick": 144,
+   "text": "End of day 4. Gathered 9 wood, 0 stone, 2 berries, carried 5 water; 5 knowledge. Burned 8 wood in the fires. Happiness 74.",
+   "summary": true
   }
  ],
- "advancedAt": "2026-12-02T17:19:42.871Z"
+ "advancedAt": "2026-12-02T21:35:03.517Z"
 }
