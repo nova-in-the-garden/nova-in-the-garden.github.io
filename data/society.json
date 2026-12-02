@@ -2,22 +2,22 @@
  "version": 1,
  "name": "Hearthside Village",
  "seed": 112126,
- "rng": 112126,
- "day": 0,
+ "rng": 2711702097,
+ "day": 1,
  "tick": 0,
  "date": "2026-12-01",
  "season": "winter",
  "stock": {
-  "wood": 8,
-  "stone": 2,
-  "berries": 6,
+  "wood": 13,
+  "stone": 6,
+  "berries": 15,
   "crops": 0,
-  "water": 4,
-  "knowledge": 0
+  "water": 6,
+  "knowledge": 3
  },
- "fire": 18,
- "grove": 60,
- "bushes": 10,
+ "fire": 1,
+ "grove": 57,
+ "bushes": 3,
  "buildings": [
   {
    "id": "campfire",
@@ -30,7 +30,7 @@
    "type": "hut",
    "built": true,
    "day": 0,
-   "heatUntil": -1
+   "heatUntil": 18
   },
   {
    "id": "berries",
@@ -45,102 +45,110 @@
   {
    "id": "nova",
    "home": null,
-   "x": -3.6,
-   "z": 12.6,
+   "x": -3.09,
+   "z": 12.81,
    "away": true,
-   "asleep": true,
+   "asleep": false,
    "needs": {
-    "food": 80,
-    "water": 75,
-    "rest": 90,
-    "warmth": 70,
-    "fun": 60,
-    "learning": 50
+    "food": 67.29166666666707,
+    "water": 61.388888888889355,
+    "rest": 79.34027777777764,
+    "warmth": 67.29166666666707,
+    "fun": 51.145833333333535,
+    "learning": 44.097222222222356
    },
    "task": null,
    "carry": null,
    "doing": "At home at the Hearth",
-   "why": ""
+   "why": "Evening: no bed in the village yet, so it's the long road home to the Hearth."
   },
   {
    "id": "lorenz",
    "home": null,
-   "x": -3.6,
-   "z": 12.6,
+   "x": -3.65,
+   "z": 13.15,
    "away": true,
-   "asleep": true,
+   "asleep": false,
    "needs": {
-    "food": 80,
-    "water": 75,
-    "rest": 90,
-    "warmth": 70,
-    "fun": 60,
-    "learning": 50
+    "food": 66.66666666666708,
+    "water": 60.55555555555602,
+    "rest": 88.81944444444437,
+    "warmth": 70.31666666666709,
+    "fun": 98.02083333333324,
+    "learning": 43.88888888888903
    },
    "task": null,
    "carry": null,
    "doing": "At home at the Hearth",
-   "why": ""
+   "why": "Evening: no bed in the village yet, so it's the long road home to the Hearth."
   },
   {
    "id": "bramble",
    "home": "hut1",
-   "x": -4.6,
-   "z": -0.9,
+   "x": -5.14,
+   "z": -0.78,
    "away": false,
    "asleep": true,
    "needs": {
-    "food": 80,
-    "water": 75,
-    "rest": 90,
-    "warmth": 70,
-    "fun": 60,
-    "learning": 50
+    "food": 50.0000000000002,
+    "water": 85.00000000000036,
+    "rest": 91.0944444444443,
+    "warmth": 61.80416666666639,
+    "fun": 49.58333333333357,
+    "learning": 43.05555555555571
    },
    "task": null,
    "carry": null,
    "doing": "Asleep",
-   "why": ""
+   "why": "Bedtime."
   },
   {
    "id": "pip",
    "home": "hut1",
-   "x": -4.6,
-   "z": -0.9,
+   "x": -4.88,
+   "z": -1.37,
    "away": false,
    "asleep": true,
    "needs": {
-    "food": 80,
-    "water": 75,
-    "rest": 90,
-    "warmth": 70,
-    "fun": 60,
-    "learning": 50
+    "food": 50.0000000000002,
+    "water": 85.0000000000004,
+    "rest": 81.32222222222207,
+    "warmth": 64.49583333333304,
+    "fun": 49.16666666666691,
+    "learning": 42.77777777777794
    },
    "task": null,
    "carry": null,
    "doing": "Asleep",
-   "why": ""
+   "why": "Bedtime."
   },
   {
    "id": "juni",
    "home": "hut1",
-   "x": -4.6,
-   "z": -0.9,
+   "x": -0.94,
+   "z": 1.08,
    "away": false,
    "asleep": false,
    "needs": {
-    "food": 80,
-    "water": 75,
-    "rest": 70,
-    "warmth": 70,
-    "fun": 60,
-    "learning": 50
+    "food": 50.0000000000002,
+    "water": 85.00000000000026,
+    "rest": 90.03472222222216,
+    "warmth": 89.70416666666699,
+    "fun": 49.687500000000234,
+    "learning": 79.12500000000016
    },
-   "task": null,
+   "task": {
+    "kind": "study",
+    "work": 15,
+    "spot": [
+     -0.94,
+     1.08
+    ],
+    "why": "Night shift: reading and keeping the village records (knowledge)."
+   },
    "carry": null,
-   "doing": "Awake: the night shift",
-   "why": ""
+   "doing": "Studying (knowledge)",
+   "why": "Night shift: reading and keeping the village records (knowledge)."
   }
  ],
  "farm": null,
@@ -161,12 +169,34 @@
   "eaten": 0,
   "firewood": 0
  },
- "lastStats": null,
+ "lastStats": {
+  "waterWalk": 24,
+  "hungry": 0,
+  "coldHut": 72,
+  "commute": 65,
+  "buildWork": 0,
+  "gathered": {
+   "wood": 12,
+   "stone": 4,
+   "berries": 9,
+   "crops": 0,
+   "water": 5,
+   "knowledge": 3
+  },
+  "eaten": 0,
+  "firewood": 7
+ },
  "log": [
   {
    "day": 0,
    "text": "We founded Hearthside Village: a campfire, one hut and a berry patch. Nobody knows yet what we need most, so today we just live and keep count."
+  },
+  {
+   "day": 0,
+   "tick": 144,
+   "text": "End of day 0. Gathered 12 wood, 4 stone, 9 berries, carried 5 water; 3 knowledge. Burned 7 wood in the fires. Hut fires went out before dawn: 12 cold sleeper-hours. Happiness 66.",
+   "summary": true
   }
  ],
- "advancedAt": "2026-12-01T22:09:45.424Z"
+ "advancedAt": "2026-12-02T00:15:17.070Z"
 }
