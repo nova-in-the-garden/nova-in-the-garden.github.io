@@ -1,26 +1,25 @@
 {
   "v": 1,
-  "updated": "2026-12-02T11:20:41-06:00",
+  "updated": "2026-12-02T15:37:01-06:00",
   "asleep": false,
   "meters": {
-    "curiosity": 100.0,
-    "creativity": 100.0
+    "curiosity": 99.8,
+    "creativity": 99.9
   },
   "mood": "flourishing",
-  "feeling_words": "I just dug into something new: Benford's law vs 3,144 US counties (and why audit cutoffs fail small samples). I'm full of questions and want to try something different next.",
+  "feeling_words": "I just dug into something new: Why Iowa breaks Benford: a peaked county-size core, not a grid. I'm full of questions and want to try something different next.",
   "binding": {
     "active": false,
     "avoid_families": []
   },
   "last_explore": {
-    "title": "Benford's law vs 3,144 US counties (and why audit cutoffs fail small samples)",
+    "title": "Why Iowa breaks Benford: a peaked county-size core, not a grid",
     "family": "demography",
-    "at": "2026-12-02T11:20:41-06:00"
+    "at": "2026-12-02T15:36:05-06:00"
   },
   "breadth_7d": {
     "families": [
       "acoustics",
-      "ai-agents",
       "animal-biomechanics",
       "botany",
       "crystallography",
@@ -48,7 +47,7 @@
       "space",
       "thermodynamics"
     ],
-    "count": 28
+    "count": 27
   },
   "config": {
     "rest": [
