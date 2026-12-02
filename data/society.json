@@ -2,20 +2,20 @@
  "version": 1,
  "name": "Hearthside Village",
  "seed": 112126,
- "rng": 240724314,
- "day": 3,
+ "rng": 2952314285,
+ "day": 4,
  "tick": 0,
  "date": "2026-12-02",
  "season": "winter",
  "stock": {
-  "wood": 4,
-  "stone": 4,
+  "wood": 3,
+  "stone": 0,
   "berries": 14,
   "crops": 0,
   "water": 8,
-  "knowledge": 11
+  "knowledge": 16
  },
- "fire": 0,
+ "fire": 1,
  "grove": 60,
  "bushes": 2,
  "buildings": [
@@ -47,59 +47,66 @@
   {
    "id": "hut2",
    "type": "hut",
+   "built": true,
+   "day": 3,
+   "heatUntil": "night"
+  },
+  {
+   "id": "well",
+   "type": "well",
    "built": false,
-   "day": 1,
-   "progress": 0.5
+   "day": 3,
+   "progress": 0.2
   }
  ],
  "site": {
-  "id": "hut2",
-  "type": "hut",
-  "done": 153,
-  "work": 288,
-  "started": 1
+  "id": "well",
+  "type": "well",
+  "done": 44,
+  "work": 180,
+  "started": 3
  },
  "goal": null,
  "villagers": [
   {
    "id": "nova",
-   "home": null,
-   "x": -3.09,
-   "z": 12.81,
-   "away": true,
-   "asleep": false,
+   "home": "hut2",
+   "x": -1.29,
+   "z": -4.69,
+   "away": false,
+   "asleep": true,
    "needs": {
-    "food": 67.91666666666706,
-    "water": 62.22222222222269,
-    "rest": 80.06944444444431,
-    "warmth": 71.56666666666706,
-    "fun": 63.02083333333395,
-    "learning": 85.0138888888893
+    "food": 64.5833333333338,
+    "water": 57.77777777777823,
+    "rest": 100,
+    "warmth": 81.27500000000047,
+    "fun": 53.85416666666749,
+    "learning": 99.65277777777779
    },
    "task": null,
    "carry": null,
-   "doing": "At home at the Hearth",
-   "why": "Evening: no bed in the village yet, so it's the long road home to the Hearth."
+   "doing": "Asleep",
+   "why": "Bedtime."
   },
   {
    "id": "lorenz",
-   "home": null,
-   "x": -3.65,
-   "z": 13.14,
-   "away": true,
-   "asleep": false,
+   "home": "hut2",
+   "x": -1.85,
+   "z": -4.35,
+   "away": false,
+   "asleep": true,
    "needs": {
-    "food": 66.87500000000041,
-    "water": 60.8333333333338,
-    "rest": 90.03472222222216,
-    "warmth": 71.13333333333375,
-    "fun": 88.22916666666613,
-    "learning": 49.750000000000426
+    "food": 64.5833333333338,
+    "water": 57.77777777777823,
+    "rest": 100,
+    "warmth": 85.53333333333381,
+    "fun": 79.06249999999905,
+    "learning": 58.138888888889454
    },
    "task": null,
    "carry": null,
-   "doing": "At home at the Hearth",
-   "why": "Evening: no bed in the village yet, so it's the long road home to the Hearth."
+   "doing": "Asleep",
+   "why": "Bedtime."
   },
   {
    "id": "bramble",
@@ -109,12 +116,12 @@
    "away": false,
    "asleep": true,
    "needs": {
-    "food": 70.00000000000053,
-    "water": 55.00000000000116,
-    "rest": 98.42361111111099,
-    "warmth": 100,
-    "fun": 59.3750000000007,
-    "learning": 87.5833333333338
+    "food": 80.0000000000005,
+    "water": 65.00000000000179,
+    "rest": 95.98055555555543,
+    "warmth": 95.65833333333383,
+    "fun": 49.1666666666676,
+    "learning": 99.30555555555557
    },
    "task": null,
    "carry": null,
@@ -129,12 +136,12 @@
    "away": false,
    "asleep": true,
    "needs": {
-    "food": 70.00000000000044,
-    "water": 55.000000000001215,
-    "rest": 98.42361111111099,
+    "food": 40.0000000000003,
+    "water": 65.00000000000185,
+    "rest": 93.53749999999987,
     "warmth": 100,
-    "fun": 59.27083333333403,
-    "learning": 42.513888888889355
+    "fun": 48.95833333333427,
+    "learning": 43.13888888888951
    },
    "task": null,
    "carry": null,
@@ -149,16 +156,16 @@
    "away": false,
    "asleep": false,
    "needs": {
-    "food": 70.00000000000033,
-    "water": 55.00000000000127,
+    "food": 80.00000000000026,
+    "water": 65.00000000000185,
     "rest": 90.03472222222216,
-    "warmth": 98.12500000000004,
-    "fun": 59.0625000000007,
-    "learning": 99.58333333333334
+    "warmth": 100,
+    "fun": 48.75000000000094,
+    "learning": 99.0277777777778
    },
    "task": {
     "kind": "study",
-    "work": 18,
+    "work": 17,
     "spot": [
      -0.94,
      1.08
@@ -192,18 +199,18 @@
   "waterWalk": 16,
   "hungry": 0,
   "coldHut": 0,
-  "commute": 67,
-  "buildWork": 141,
+  "commute": 24,
+  "buildWork": 179,
   "gathered": {
    "wood": 9,
    "stone": 0,
    "berries": 2,
    "crops": 0,
    "water": 3,
-   "knowledge": 3
+   "knowledge": 5
   },
-  "eaten": 3,
-  "firewood": 6
+  "eaten": 2,
+  "firewood": 8
  },
  "log": [
   {
@@ -252,7 +259,28 @@
    "tick": 144,
    "text": "End of day 2. Gathered 9 wood, 0 stone, 2 berries, carried 3 water; 3 knowledge. Burned 6 wood in the fires. Happiness 76.",
    "summary": true
+  },
+  {
+   "day": 3,
+   "tick": 108,
+   "text": "Finished the hut at 6:00 PM. Nova and Lorenz move in, so no more long walks home every night."
+  },
+  {
+   "day": 3,
+   "tick": 108,
+   "text": "Next: a well, because 2.7 hours went on walking to the pond for water yesterday. It costs 4 stone and 2 wood."
+  },
+  {
+   "day": 3,
+   "tick": 108,
+   "text": "Broke ground on the well at 6:00 PM."
+  },
+  {
+   "day": 3,
+   "tick": 144,
+   "text": "End of day 3. Gathered 9 wood, 0 stone, 2 berries, carried 3 water; 5 knowledge. Burned 8 wood in the fires. Happiness 75.",
+   "summary": true
   }
  ],
- "advancedAt": "2026-12-02T14:20:21.894Z"
+ "advancedAt": "2026-12-02T17:19:42.871Z"
 }
