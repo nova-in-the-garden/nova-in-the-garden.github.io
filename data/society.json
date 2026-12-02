@@ -2,22 +2,22 @@
  "version": 1,
  "name": "Hearthside Village",
  "seed": 112126,
- "rng": 2711702097,
- "day": 1,
+ "rng": 1760160442,
+ "day": 2,
  "tick": 0,
  "date": "2026-12-01",
  "season": "winter",
  "stock": {
-  "wood": 13,
-  "stone": 6,
+  "wood": 1,
+  "stone": 4,
   "berries": 15,
   "crops": 0,
-  "water": 6,
-  "knowledge": 3
+  "water": 8,
+  "knowledge": 8
  },
  "fire": 1,
- "grove": 57,
- "bushes": 3,
+ "grove": 60,
+ "bushes": 2,
  "buildings": [
   {
    "id": "campfire",
@@ -30,16 +30,35 @@
    "type": "hut",
    "built": true,
    "day": 0,
-   "heatUntil": 18
+   "heatUntil": "night"
   },
   {
    "id": "berries",
    "type": "berries",
    "built": true,
    "day": 0
+  },
+  {
+   "id": "woodshed",
+   "type": "woodshed",
+   "built": true,
+   "day": 1
+  },
+  {
+   "id": "hut2",
+   "type": "hut",
+   "built": false,
+   "day": 1,
+   "progress": 0
   }
  ],
- "site": null,
+ "site": {
+  "id": "hut2",
+  "type": "hut",
+  "done": 12,
+  "work": 288,
+  "started": 1
+ },
  "goal": null,
  "villagers": [
   {
@@ -50,12 +69,12 @@
    "away": true,
    "asleep": false,
    "needs": {
-    "food": 67.29166666666707,
-    "water": 61.388888888889355,
-    "rest": 79.34027777777764,
-    "warmth": 67.29166666666707,
-    "fun": 51.145833333333535,
-    "learning": 44.097222222222356
+    "food": 65.83333333333377,
+    "water": 59.444444444444905,
+    "rest": 77.63888888888874,
+    "warmth": 81.65000000000046,
+    "fun": 41.56250000000042,
+    "learning": 62.70833333333361
    },
    "task": null,
    "carry": null,
@@ -66,16 +85,16 @@
    "id": "lorenz",
    "home": null,
    "x": -3.65,
-   "z": 13.15,
+   "z": 13.14,
    "away": true,
    "asleep": false,
    "needs": {
-    "food": 66.66666666666708,
-    "water": 60.55555555555602,
-    "rest": 88.81944444444437,
-    "warmth": 70.31666666666709,
-    "fun": 98.02083333333324,
-    "learning": 43.88888888888903
+    "food": 65.20833333333378,
+    "water": 58.61111111111157,
+    "rest": 87.36111111111103,
+    "warmth": 68.25000000000045,
+    "fun": 97.29166666666654,
+    "learning": 43.291666666666956
    },
    "task": null,
    "carry": null,
@@ -90,12 +109,12 @@
    "away": false,
    "asleep": true,
    "needs": {
-    "food": 50.0000000000002,
-    "water": 85.00000000000036,
-    "rest": 91.0944444444443,
-    "warmth": 61.80416666666639,
-    "fun": 49.58333333333357,
-    "learning": 43.05555555555571
+    "food": 60.00000000000044,
+    "water": 45.000000000000774,
+    "rest": 98.42361111111099,
+    "warmth": 80.64166666666691,
+    "fun": 39.47916666666713,
+    "learning": 64.31944444444476
    },
    "task": null,
    "carry": null,
@@ -110,12 +129,12 @@
    "away": false,
    "asleep": true,
    "needs": {
-    "food": 50.0000000000002,
-    "water": 85.0000000000004,
-    "rest": 81.32222222222207,
-    "warmth": 64.49583333333304,
-    "fun": 49.16666666666691,
-    "learning": 42.77777777777794
+    "food": 60.00000000000044,
+    "water": 45.00000000000082,
+    "rest": 100,
+    "warmth": 93.63333333333358,
+    "fun": 39.37500000000047,
+    "learning": 49.25000000000031
    },
    "task": null,
    "carry": null,
@@ -130,16 +149,16 @@
    "away": false,
    "asleep": false,
    "needs": {
-    "food": 50.0000000000002,
-    "water": 85.00000000000026,
+    "food": 60.000000000000426,
+    "water": 45.000000000000675,
     "rest": 90.03472222222216,
-    "warmth": 89.70416666666699,
-    "fun": 49.687500000000234,
-    "learning": 79.12500000000016
+    "warmth": 98.45833333333397,
+    "fun": 39.37500000000047,
+    "learning": 98.95833333333336
    },
    "task": {
     "kind": "study",
-    "work": 15,
+    "work": 9,
     "spot": [
      -0.94,
      1.08
@@ -170,20 +189,20 @@
   "firewood": 0
  },
  "lastStats": {
-  "waterWalk": 24,
+  "waterWalk": 16,
   "hungry": 0,
-  "coldHut": 72,
-  "commute": 65,
-  "buildWork": 0,
+  "coldHut": 36,
+  "commute": 67,
+  "buildWork": 144,
   "gathered": {
-   "wood": 12,
-   "stone": 4,
-   "berries": 9,
+   "wood": 6,
+   "stone": 0,
+   "berries": 3,
    "crops": 0,
-   "water": 5,
-   "knowledge": 3
+   "water": 2,
+   "knowledge": 5
   },
-  "eaten": 0,
+  "eaten": 3,
   "firewood": 7
  },
  "log": [
@@ -196,7 +215,38 @@
    "tick": 144,
    "text": "End of day 0. Gathered 12 wood, 4 stone, 9 berries, carried 5 water; 3 knowledge. Burned 7 wood in the fires. Hut fires went out before dawn: 12 cold sleeper-hours. Happiness 66.",
    "summary": true
+  },
+  {
+   "day": 1,
+   "tick": 36,
+   "text": "Next: a woodshed, because yesterday there were 12 sleeper-hours in a hut whose fire had gone out before dawn. It costs 5 wood."
+  },
+  {
+   "day": 1,
+   "tick": 36,
+   "text": "Broke ground on the woodshed at 6:00 AM."
+  },
+  {
+   "day": 1,
+   "tick": 100,
+   "text": "Finished the woodshed at 4:40 PM."
+  },
+  {
+   "day": 1,
+   "tick": 102,
+   "text": "Next: a second hut, because Nova and Lorenz spent 10.8 hours yesterday walking to and from the Hearth. It costs 6 wood and 2 stone."
+  },
+  {
+   "day": 1,
+   "tick": 102,
+   "text": "Broke ground on the hut at 5:00 PM."
+  },
+  {
+   "day": 1,
+   "tick": 144,
+   "text": "End of day 1. Gathered 6 wood, 0 stone, 3 berries, carried 2 water; 5 knowledge. Burned 7 wood in the fires. Hut fires went out before dawn: 6 cold sleeper-hours. Happiness 67.",
+   "summary": true
   }
  ],
- "advancedAt": "2026-12-02T00:15:17.070Z"
+ "advancedAt": "2026-12-02T03:18:07.912Z"
 }
