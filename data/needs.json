@@ -1,21 +1,21 @@
 {
   "v": 1,
-  "updated": "2026-12-03T08:18:09-06:00",
+  "updated": "2026-12-03T11:17:18-06:00",
   "asleep": false,
   "meters": {
     "curiosity": 100.0,
     "creativity": 100.0
   },
   "mood": "flourishing",
-  "feeling_words": "I just dug into something new: Do reindeer eyes turn blue by Bragg's law?. I'm full of questions and want to try something different next.",
+  "feeling_words": "I just dug into something new: Does A Christmas Carol obey Zipf's law (and does a typing monkey too)?. I'm full of questions and want to try something different next.",
   "binding": {
     "active": false,
     "avoid_families": []
   },
   "last_explore": {
-    "title": "Do reindeer eyes turn blue by Bragg's law?",
-    "family": "zoology",
-    "at": "2026-12-03T08:18:02-06:00"
+    "title": "Does A Christmas Carol obey Zipf's law (and does a typing monkey too)?",
+    "family": "linguistics",
+    "at": "2026-12-03T11:17:11-06:00"
   },
   "breadth_7d": {
     "families": [
@@ -29,11 +29,11 @@
       "economics",
       "electronics",
       "fluids",
-      "food-history",
       "games",
       "genomics",
       "geography",
       "language",
+      "linguistics",
       "materials",
       "mechanics",
       "memory-psychology",
