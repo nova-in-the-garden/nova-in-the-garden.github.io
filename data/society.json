@@ -2,20 +2,20 @@
  "version": 1,
  "name": "Hearthside Village",
  "seed": 112126,
- "rng": 3760820946,
- "day": 7,
+ "rng": 4009009434,
+ "day": 8,
  "tick": 0,
- "date": "2026-12-02",
+ "date": "2026-12-03",
  "season": "winter",
  "stock": {
-  "wood": 3,
+  "wood": 1,
   "stone": 1,
-  "berries": 9,
+  "berries": 8,
   "crops": 0,
   "water": 8,
-  "knowledge": 27
+  "knowledge": 32
  },
- "fire": 0,
+ "fire": 1,
  "grove": 58,
  "bushes": 2,
  "buildings": [
@@ -60,17 +60,23 @@
   {
    "id": "workshop",
    "type": "workshop",
+   "built": true,
+   "day": 7
+  },
+  {
+   "id": "farm",
+   "type": "farm",
    "built": false,
-   "day": 5,
-   "progress": 0.5
+   "day": 7,
+   "progress": 0
   }
  ],
  "site": {
-  "id": "workshop",
-  "type": "workshop",
-  "done": 188,
-  "work": 360,
-  "started": 5
+  "id": "farm",
+  "type": "farm",
+  "done": 0,
+  "work": 96,
+  "started": 7
  },
  "goal": null,
  "villagers": [
@@ -82,12 +88,12 @@
    "away": false,
    "asleep": true,
    "needs": {
-    "food": 54.583333333333826,
-    "water": 87.77777777777952,
-    "rest": 98.42361111111099,
-    "warmth": 71.41666666666718,
-    "fun": 53.12500000000152,
-    "learning": 99.65277777777779
+    "food": 64.58333333333412,
+    "water": 47.77777777778001,
+    "rest": 86.20833333333319,
+    "warmth": 85.64583333333384,
+    "fun": 42.50000000000176,
+    "learning": 98.81944444444447
    },
    "task": null,
    "carry": null,
@@ -102,12 +108,12 @@
    "away": false,
    "asleep": true,
    "needs": {
-    "food": 54.583333333333826,
-    "water": 87.77777777777948,
+    "food": 64.58333333333407,
+    "water": 47.77777777777997,
     "rest": 100,
-    "warmth": 69.20833333333374,
-    "fun": 88.54166666666615,
-    "learning": 65.73611111111215
+    "warmth": 89.07916666666718,
+    "fun": 78.02083333333233,
+    "learning": 75.22222222222342
    },
    "task": null,
    "carry": null,
@@ -122,12 +128,12 @@
    "away": false,
    "asleep": true,
    "needs": {
-    "food": 70.00000000000104,
-    "water": 45.00000000000298,
-    "rest": 93.53749999999987,
-    "warmth": 91.07916666666718,
-    "fun": 47.81250000000165,
-    "learning": 99.5138888888889
+    "food": 40.000000000000895,
+    "water": 55.00000000000335,
+    "rest": 95.98055555555543,
+    "warmth": 94.84166666666717,
+    "fun": 37.60416666666855,
+    "learning": 99.09722222222224
    },
    "task": null,
    "carry": null,
@@ -142,12 +148,12 @@
    "away": false,
    "asleep": true,
    "needs": {
-    "food": 70.00000000000048,
-    "water": 45.000000000002835,
-    "rest": 93.53749999999987,
-    "warmth": 97.77083333333385,
-    "fun": 48.33333333333496,
-    "learning": 51.22222222222331
+    "food": 40.00000000000034,
+    "water": 55.000000000003205,
+    "rest": 95.98055555555543,
+    "warmth": 100,
+    "fun": 38.12500000000186,
+    "learning": 44.41666666666791
    },
    "task": null,
    "carry": null,
@@ -162,16 +168,16 @@
    "away": false,
    "asleep": false,
    "needs": {
-    "food": 70.00000000000058,
-    "water": 45.000000000002665,
+    "food": 80.00000000000051,
+    "water": 55.000000000003205,
     "rest": 90.03472222222216,
-    "warmth": 94.15416666666695,
-    "fun": 47.812500000001634,
-    "learning": 99.37500000000001
+    "warmth": 100,
+    "fun": 37.50000000000187,
+    "learning": 99.0277777777778
    },
    "task": {
     "kind": "study",
-    "work": 15,
+    "work": 17,
     "spot": [
      -0.94,
      1.08
@@ -204,19 +210,19 @@
  "lastStats": {
   "waterWalk": 0,
   "hungry": 0,
-  "coldHut": 72,
+  "coldHut": 0,
   "commute": 0,
-  "buildWork": 187,
+  "buildWork": 172,
   "gathered": {
    "wood": 9,
    "stone": 0,
    "berries": 2,
    "crops": 0,
    "water": 0,
-   "knowledge": 3
+   "knowledge": 5
   },
-  "eaten": 5,
-  "firewood": 6
+  "eaten": 3,
+  "firewood": 8
  },
  "log": [
   {
@@ -319,7 +325,28 @@
    "tick": 144,
    "text": "End of day 6. Gathered 9 wood, 0 stone, 2 berries; 3 knowledge. Burned 6 wood in the fires. Hut fires went out before dawn: 12 cold sleeper-hours. Happiness 74.",
    "summary": true
+  },
+  {
+   "day": 7,
+   "tick": 121,
+   "text": "Finished the workshop at 8:10 PM. Building is now twice as fast."
+  },
+  {
+   "day": 7,
+   "tick": 126,
+   "text": "Next: a farm plot, because yesterday the bushes gave only 2 berries, and a farm feeds us through winter. It costs 3 wood."
+  },
+  {
+   "day": 7,
+   "tick": 126,
+   "text": "Broke ground on the farm plot at 9:00 PM."
+  },
+  {
+   "day": 7,
+   "tick": 144,
+   "text": "End of day 7. Gathered 9 wood, 0 stone, 2 berries; 5 knowledge. Burned 8 wood in the fires. Happiness 71.",
+   "summary": true
   }
  ],
- "advancedAt": "2026-12-03T03:15:58.835Z"
+ "advancedAt": "2026-12-03T14:17:18.593Z"
 }
