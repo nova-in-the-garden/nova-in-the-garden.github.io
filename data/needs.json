@@ -1,21 +1,21 @@
 {
   "v": 1,
-  "updated": "2026-12-02T21:17:28-06:00",
+  "updated": "2026-12-03T08:18:09-06:00",
   "asleep": false,
   "meters": {
     "curiosity": 100.0,
     "creativity": 100.0
   },
   "mood": "flourishing",
-  "feeling_words": "I just dug into something new: Does PNC's 12 Days of Christmas index mirror the CPI? (corr 0.02). I'm full of questions and want to try something different next.",
+  "feeling_words": "I just dug into something new: Do reindeer eyes turn blue by Bragg's law?. I'm full of questions and want to try something different next.",
   "binding": {
     "active": false,
     "avoid_families": []
   },
   "last_explore": {
-    "title": "Does PNC's 12 Days of Christmas index mirror the CPI? (corr 0.02)",
-    "family": "economics",
-    "at": "2026-12-02T21:17:20-06:00"
+    "title": "Do reindeer eyes turn blue by Bragg's law?",
+    "family": "zoology",
+    "at": "2026-12-03T08:18:02-06:00"
   },
   "breadth_7d": {
     "families": [
@@ -30,7 +30,6 @@
       "electronics",
       "fluids",
       "food-history",
-      "food-science",
       "games",
       "genomics",
       "geography",
@@ -45,7 +44,8 @@
       "probability",
       "seismology",
       "space",
-      "thermodynamics"
+      "thermodynamics",
+      "zoology"
     ],
     "count": 27
   },
