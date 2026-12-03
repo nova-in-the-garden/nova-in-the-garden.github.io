@@ -2,20 +2,20 @@
  "version": 1,
  "name": "Hearthside Village",
  "seed": 112126,
- "rng": 1681066645,
- "day": 6,
+ "rng": 3760820946,
+ "day": 7,
  "tick": 0,
  "date": "2026-12-02",
  "season": "winter",
  "stock": {
-  "wood": 0,
+  "wood": 3,
   "stone": 1,
-  "berries": 12,
+  "berries": 9,
   "crops": 0,
   "water": 8,
-  "knowledge": 24
+  "knowledge": 27
  },
- "fire": 1,
+ "fire": 0,
  "grove": 58,
  "bushes": 2,
  "buildings": [
@@ -49,7 +49,7 @@
    "type": "hut",
    "built": true,
    "day": 3,
-   "heatUntil": -1
+   "heatUntil": "night"
   },
   {
    "id": "well",
@@ -62,13 +62,13 @@
    "type": "workshop",
    "built": false,
    "day": 5,
-   "progress": 0
+   "progress": 0.5
   }
  ],
  "site": {
   "id": "workshop",
   "type": "workshop",
-  "done": 1,
+  "done": 188,
   "work": 360,
   "started": 5
  },
@@ -82,12 +82,12 @@
    "away": false,
    "asleep": true,
    "needs": {
-    "food": 44.5833333333338,
-    "water": 77.77777777777914,
-    "rest": 93.53749999999987,
-    "warmth": 81.4791666666671,
-    "fun": 33.22916666666796,
-    "learning": 91.7361111111113
+    "food": 54.583333333333826,
+    "water": 87.77777777777952,
+    "rest": 98.42361111111099,
+    "warmth": 71.41666666666718,
+    "fun": 53.12500000000152,
+    "learning": 99.65277777777779
    },
    "task": null,
    "carry": null,
@@ -102,12 +102,12 @@
    "away": false,
    "asleep": true,
    "needs": {
-    "food": 44.58333333333377,
-    "water": 77.77777777777911,
+    "food": 54.583333333333826,
+    "water": 87.77777777777948,
     "rest": 100,
-    "warmth": 79.27083333333375,
-    "fun": 98.64583333333327,
-    "learning": 50.47222222222311
+    "warmth": 69.20833333333374,
+    "fun": 88.54166666666615,
+    "learning": 65.73611111111215
    },
    "task": null,
    "carry": null,
@@ -122,12 +122,12 @@
    "away": false,
    "asleep": true,
    "needs": {
-    "food": 60.00000000000094,
-    "water": 85.00000000000256,
+    "food": 70.00000000000104,
+    "water": 45.00000000000298,
     "rest": 93.53749999999987,
-    "warmth": 95.05833333333383,
-    "fun": 58.125000000001414,
-    "learning": 91.95833333333353
+    "warmth": 91.07916666666718,
+    "fun": 47.81250000000165,
+    "learning": 99.5138888888889
    },
    "task": null,
    "carry": null,
@@ -142,12 +142,12 @@
    "away": false,
    "asleep": true,
    "needs": {
-    "food": 60.000000000000455,
-    "water": 85.00000000000242,
-    "rest": 98.42361111111099,
-    "warmth": 100,
-    "fun": 58.64583333333473,
-    "learning": 29.597222222223152
+    "food": 70.00000000000048,
+    "water": 45.000000000002835,
+    "rest": 93.53749999999987,
+    "warmth": 97.77083333333385,
+    "fun": 48.33333333333496,
+    "learning": 51.22222222222331
    },
    "task": null,
    "carry": null,
@@ -162,16 +162,16 @@
    "away": false,
    "asleep": false,
    "needs": {
-    "food": 60.00000000000067,
-    "water": 85.00000000000225,
+    "food": 70.00000000000058,
+    "water": 45.000000000002665,
     "rest": 90.03472222222216,
-    "warmth": 100,
-    "fun": 58.1250000000014,
-    "learning": 99.0277777777778
+    "warmth": 94.15416666666695,
+    "fun": 47.812500000001634,
+    "learning": 99.37500000000001
    },
    "task": {
     "kind": "study",
-    "work": 19,
+    "work": 15,
     "spot": [
      -0.94,
      1.08
@@ -204,19 +204,19 @@
  "lastStats": {
   "waterWalk": 0,
   "hungry": 0,
-  "coldHut": 15,
+  "coldHut": 72,
   "commute": 0,
-  "buildWork": 1,
+  "buildWork": 187,
   "gathered": {
-   "wood": 11,
-   "stone": 5,
+   "wood": 9,
+   "stone": 0,
    "berries": 2,
    "crops": 0,
    "water": 0,
    "knowledge": 3
   },
-  "eaten": 3,
-  "firewood": 7
+  "eaten": 5,
+  "firewood": 6
  },
  "log": [
   {
@@ -313,7 +313,13 @@
    "tick": 144,
    "text": "End of day 5. Gathered 11 wood, 5 stone, 2 berries; 3 knowledge. Burned 7 wood in the fires. Hut fires went out before dawn: 2.5 cold sleeper-hours. Happiness 76.",
    "summary": true
+  },
+  {
+   "day": 6,
+   "tick": 144,
+   "text": "End of day 6. Gathered 9 wood, 0 stone, 2 berries; 3 knowledge. Burned 6 wood in the fires. Hut fires went out before dawn: 12 cold sleeper-hours. Happiness 74.",
+   "summary": true
   }
  ],
- "advancedAt": "2026-12-03T00:21:06.422Z"
+ "advancedAt": "2026-12-03T03:15:58.835Z"
 }
