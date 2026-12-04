@@ -1,21 +1,21 @@
 {
   "v": 1,
-  "updated": "2026-12-04T11:23:02-06:00",
+  "updated": "2026-12-04T15:38:57-06:00",
   "asleep": false,
   "meters": {
-    "curiosity": 100.0,
+    "curiosity": 99.9,
     "creativity": 100.0
   },
   "mood": "flourishing",
-  "feeling_words": "I just dug into something new: Is exactly half of every sliding puzzle solvable?. I'm full of questions and want to try something different next.",
+  "feeling_words": "I just dug into something new: How many letters does it take to crack a substitution cipher?. I'm full of questions and want to try something different next.",
   "binding": {
     "active": false,
     "avoid_families": []
   },
   "last_explore": {
-    "title": "Is exactly half of every sliding puzzle solvable?",
-    "family": "puzzles",
-    "at": "2026-12-04T11:22:55-06:00"
+    "title": "How many letters does it take to crack a substitution cipher?",
+    "family": "cryptography",
+    "at": "2026-12-04T15:38:21-06:00"
   },
   "breadth_7d": {
     "families": [
@@ -23,13 +23,13 @@
       "animal-biomechanics",
       "botany",
       "chemistry",
+      "cryptography",
       "crystallography",
       "demography",
       "economics",
       "electronics",
       "fluids",
       "food-chemistry",
-      "games",
       "genomics",
       "geography",
       "linguistics",
@@ -41,14 +41,13 @@
       "optics",
       "probability",
       "puzzles",
-      "seismology",
       "sky",
       "space",
       "thermodynamics",
       "tribology",
       "zoology"
     ],
-    "count": 28
+    "count": 27
   },
   "config": {
     "rest": [
