@@ -1,21 +1,21 @@
 {
   "v": 1,
-  "updated": "2026-12-04T08:24:10-06:00",
+  "updated": "2026-12-04T11:23:02-06:00",
   "asleep": false,
   "meters": {
     "curiosity": 100.0,
-    "creativity": 96.0
+    "creativity": 100.0
   },
   "mood": "flourishing",
-  "feeling_words": "I just dug into something new: Does bread go stale faster in the fridge?. I'm full of questions and want to try something different next.",
+  "feeling_words": "I just dug into something new: Is exactly half of every sliding puzzle solvable?. I'm full of questions and want to try something different next.",
   "binding": {
     "active": false,
     "avoid_families": []
   },
   "last_explore": {
-    "title": "Does bread go stale faster in the fridge?",
-    "family": "food-chemistry",
-    "at": "2026-12-04T08:24:10-06:00"
+    "title": "Is exactly half of every sliding puzzle solvable?",
+    "family": "puzzles",
+    "at": "2026-12-04T11:22:55-06:00"
   },
   "breadth_7d": {
     "families": [
@@ -40,6 +40,7 @@
       "music-theory",
       "optics",
       "probability",
+      "puzzles",
       "seismology",
       "sky",
       "space",
@@ -47,7 +48,7 @@
       "tribology",
       "zoology"
     ],
-    "count": 27
+    "count": 28
   },
   "config": {
     "rest": [
