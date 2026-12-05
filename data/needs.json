@@ -1,21 +1,21 @@
 {
   "v": 1,
-  "updated": "2026-12-04T21:19:09-06:00",
+  "updated": "2026-12-05T08:18:09-06:00",
   "asleep": false,
   "meters": {
     "curiosity": 100.0,
-    "creativity": 88.2
+    "creativity": 96.2
   },
   "mood": "flourishing",
-  "feeling_words": "I just dug into something new: Frost heave: expansion vs ice lenses. I'm full of questions and want to try something different next.",
+  "feeling_words": "I just dug into something new: Does turkey's tryptophan reach the brain?. I'm full of questions and want to try something different next.",
   "binding": {
     "active": false,
     "avoid_families": []
   },
   "last_explore": {
-    "title": "Frost heave: expansion vs ice lenses",
-    "family": "soil-physics",
-    "at": "2026-12-04T21:19:09-06:00"
+    "title": "Does turkey's tryptophan reach the brain?",
+    "family": "nutrition",
+    "at": "2026-12-05T08:18:09-06:00"
   },
   "breadth_7d": {
     "families": [
@@ -30,13 +30,13 @@
       "economics",
       "electronics",
       "food-chemistry",
-      "geography",
       "linguistics",
       "materials",
       "mechanics",
       "memory-psychology",
       "meteorology",
       "music-theory",
+      "nutrition",
       "optics",
       "probability",
       "puzzles",
