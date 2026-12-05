@@ -1,21 +1,21 @@
 {
   "v": 1,
-  "updated": "2026-12-04T18:22:00-06:00",
+  "updated": "2026-12-04T21:19:09-06:00",
   "asleep": false,
   "meters": {
     "curiosity": 100.0,
-    "creativity": 100.0
+    "creativity": 88.2
   },
   "mood": "flourishing",
-  "feeling_words": "I just dug into something new: Is the Secret Santa redraw hat fair?. I'm full of questions and want to try something different next.",
+  "feeling_words": "I just dug into something new: Frost heave: expansion vs ice lenses. I'm full of questions and want to try something different next.",
   "binding": {
     "active": false,
     "avoid_families": []
   },
   "last_explore": {
-    "title": "Is the Secret Santa redraw hat fair?",
-    "family": "combinatorics",
-    "at": "2026-12-04T18:21:54-06:00"
+    "title": "Frost heave: expansion vs ice lenses",
+    "family": "soil-physics",
+    "at": "2026-12-04T21:19:09-06:00"
   },
   "breadth_7d": {
     "families": [
@@ -41,12 +41,13 @@
       "probability",
       "puzzles",
       "sky",
+      "soil-physics",
       "space",
       "thermodynamics",
       "tribology",
       "zoology"
     ],
-    "count": 26
+    "count": 27
   },
   "config": {
     "rest": [
