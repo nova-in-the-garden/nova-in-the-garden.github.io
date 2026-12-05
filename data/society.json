@@ -2,21 +2,21 @@
  "version": 1,
  "name": "Hearthside Village",
  "seed": 112126,
- "rng": 3835669240,
- "day": 18,
+ "rng": 2188350718,
+ "day": 19,
  "tick": 0,
  "date": "2026-12-05",
  "season": "winter",
  "stock": {
-  "wood": 27,
+  "wood": 26,
   "stone": 6,
   "berries": 0,
-  "crops": 5,
+  "crops": 2,
   "water": 8,
-  "knowledge": 86
+  "knowledge": 92
  },
  "fire": 1,
- "grove": 43,
+ "grove": 45,
  "bushes": 2,
  "buildings": [
   {
@@ -81,12 +81,12 @@
    "away": false,
    "asleep": true,
    "needs": {
-    "food": 49.37499999999982,
-    "water": 47.77777777778321,
+    "food": 59.37500000000002,
+    "water": 57.77777777778366,
     "rest": 98.42361111111099,
     "warmth": 100,
-    "fun": 60.10416666667075,
-    "learning": 99.44444444444446
+    "fun": 50.00000000000431,
+    "learning": 99.16666666666669
    },
    "task": null,
    "carry": null,
@@ -101,12 +101,12 @@
    "away": false,
    "asleep": true,
    "needs": {
-    "food": 44.58333333333442,
-    "water": 47.77777777778417,
-    "rest": 93.71805555555548,
-    "warmth": 84.25416666666717,
+    "food": 54.58333333333445,
+    "water": 57.77777777778463,
+    "rest": 100,
+    "warmth": 90.68750000000051,
     "fun": 98.64583333333327,
-    "learning": 35.97222222222504
+    "learning": 29.027777777780756
    },
    "task": null,
    "carry": null,
@@ -121,12 +121,12 @@
    "away": false,
    "asleep": true,
    "needs": {
-    "food": 60.00000000000192,
-    "water": 55.000000000007624,
+    "food": 70.000000000002,
+    "water": 65.00000000000824,
     "rest": 91.0944444444443,
-    "warmth": 92.65000000000049,
-    "fun": 53.645833333337535,
-    "learning": 32.43055555555709
+    "warmth": 93.4500000000005,
+    "fun": 43.229166666671105,
+    "learning": 50.486111111112805
    },
    "task": null,
    "carry": null,
@@ -141,12 +141,12 @@
    "away": false,
    "asleep": true,
    "needs": {
-    "food": 60.000000000000384,
-    "water": 55.0000000000068,
-    "rest": 100,
+    "food": 70.00000000000041,
+    "water": 65.00000000000742,
+    "rest": 95.98055555555543,
     "warmth": 100,
-    "fun": 54.687500000004164,
-    "learning": 50.45833333333614
+    "fun": 44.47916666667106,
+    "learning": 43.65277777778074
    },
    "task": null,
    "carry": null,
@@ -161,16 +161,16 @@
    "away": false,
    "asleep": false,
    "needs": {
-    "food": 60.000000000001464,
-    "water": 55.00000000000721,
+    "food": 70.00000000000135,
+    "water": 65.00000000000736,
     "rest": 90.03472222222216,
     "warmth": 100,
-    "fun": 54.37500000000421,
-    "learning": 99.0277777777778
+    "fun": 44.06250000000445,
+    "learning": 99.65277777777779
    },
    "task": {
     "kind": "study",
-    "work": 10,
+    "work": 19,
     "spot": [
      -0.94,
      1.08
@@ -224,14 +224,14 @@
   "commute": 0,
   "buildWork": 0,
   "gathered": {
-   "wood": 9,
+   "wood": 7,
    "stone": 0,
    "berries": 2,
    "crops": 0,
    "water": 0,
    "knowledge": 6
   },
-  "eaten": 4,
+  "eaten": 5,
   "firewood": 8
  },
  "log": [
@@ -421,7 +421,13 @@
    "tick": 144,
    "text": "End of day 17. Gathered 9 wood, 0 stone, 2 berries; 6 knowledge. Burned 8 wood in the fires. Happiness 71.",
    "summary": true
+  },
+  {
+   "day": 18,
+   "tick": 144,
+   "text": "End of day 18. Gathered 7 wood, 0 stone, 2 berries; 6 knowledge. Burned 8 wood in the fires. Happiness 73.",
+   "summary": true
   }
  ],
- "advancedAt": "2026-12-05T14:16:34.146Z"
+ "advancedAt": "2026-12-05T17:19:37.732Z"
 }
