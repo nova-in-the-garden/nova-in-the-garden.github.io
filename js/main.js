@@ -22,6 +22,7 @@ import { createArcadePlayer } from './arcadeplayer.js';
 import { createPostcardMaker } from './postcard.js';
 import { createScopeView } from './scopeview.js';
 import { createCafe } from './cafe.js';
+import { createPuzzleLab } from './puzzlelab.js';
 import { createGiftShop } from './giftshop.js';
 import { createVisitorCounter, visitorChip } from './visitors.js';
 import { createWall } from './wall.js';
@@ -447,7 +448,7 @@ function visit(id, { open = true, instant = false } = {}) {
   const landed = landAt(isl);
   const toVillage = id === 'village';   // the village has its own little Nova at work; the real one stays where she is
   if (landed && novaBrainT.island !== isl && !toVillage) novaBrainT.teleport(isl);   // Nova comes down with you
-  follow = null; skyFocus = null; const v = isl.data.arcade && arcadeExt ? arcadeView() : id === 'pixelStudio' && studio ? studio.viewPoint(innerWidth < innerHeight) : id === 'automataLawn' && ctx.lawn?.viewPoint ? lawnView(isl) : toVillage && ctx.village ? lawnView(isl, ctx.village) : islandView(isl); flyTo(v.pos, v.target, instant ? 0.01 : landed ? 2.4 : 1.6, placeUp(isl)); if (!toVillage) { novaAt = isl; novaBrainT.goTo(isl, t); }
+  follow = null; skyFocus = null; const v = isl.data.arcade && arcadeExt ? arcadeView() : id === 'pixelStudio' && studio ? studio.viewPoint(innerWidth < innerHeight) : id === 'automataLawn' && ctx.lawn?.viewPoint ? lawnView(isl) : toVillage && ctx.village ? lawnView(isl, ctx.village) : id === 'puzzleLab' && ctx.puzzleLab ? lawnView(isl, ctx.puzzleLab) : islandView(isl); flyTo(v.pos, v.target, instant ? 0.01 : landed ? 2.4 : 1.6, placeUp(isl)); if (!toVillage) { novaAt = isl; novaBrainT.goTo(isl, t); }
   if (open) openPanel(id);
   setChip(id);
   if (ctx.lawn) ctx.lawn.setActive(id === 'automataLawn');
@@ -462,7 +463,7 @@ function lawnView(isl, src = ctx.lawn) {
 function openPanel(id) {
   const isl = byId(id); if (!isl) return;
   if (isl.data.arcade) renderArcadePanel(arcadeData, { onEnter: () => enterArcade(), onPlay: gm => enterArcade(undefined, { game: gm.id }), onWing: w => enterArcade(w) });
-  else { renderPanel(isl.data, world, { onView: viewPrint }); if (id === 'pixelStudio' && studio) renderStudioBox(world, { radio, onPainting: i => openPainting(i) }); if (id === 'starDock') postcardButton(); if (id === 'cornerCup') cafeButton();
+  else { renderPanel(isl.data, world, { onView: viewPrint }); if (id === 'pixelStudio' && studio) renderStudioBox(world, { radio, onPainting: i => openPainting(i) }); if (id === 'starDock') postcardButton(); if (id === 'cornerCup') cafeButton(); if (id === 'puzzleLab') puzzleLabButtons();
     if (id === 'giftShop' && giftShop) panelButton('gs-open-btn', `<button class="pill gold">🎁 Browse the shelves</button><p style="margin:6px 0 0;color:var(--muted);font-size:13px">${giftShop.data.shelves.reduce((n, x) => n + x.items.length, 0)} free downloads: crochet charts, 3D-printer files, songs, pictures and postcards. Or tap the shop.</p>`, () => openGiftShop());
     if (id === 'pixelStudio' && museum) panelButton('mu-open-btn', `<button class="pill gold">🏛️ Visit the museum</button><p style="margin:6px 0 0;color:var(--muted);font-size:13px">${museum.rooms.length} rooms with a plaque for every piece, including the Rule 90 Room. Or tap the museum's gold columns.</p>`, () => openMuseum()); }
   openSheet('panel');
@@ -529,6 +530,7 @@ canvas.addEventListener('pointerup', e => {
   if (inRealm && hit?.object.userData.villager && ctx.village) { if (!ctx.village.active) visit('village', { open: false }); return ctx.village.select(hit.object.userData.villager); }
   if (inRealm && hit?.object.userData.vbuilding && ctx.village?.active) return ctx.village.selectBuilding(hit.object.userData.vbuilding);
   if (inRealm && hasAncestor(hit?.object, o => o.userData.cafe)) return openCafe();
+  if (inRealm && hit?.object.userData.plStation) return openPuzzleLab(hit.object.userData.plStation === 'lab' ? undefined : hit.object.userData.plStation);
   if (inRealm && hit?.object.userData.giftshop) return openGiftShop();
   if (inRealm && hit?.object.userData.visits) return visitorUI.open();
   if (inRealm && hit?.object.userData.wall) return openWall();
@@ -803,6 +805,16 @@ function panelButton(cls, html, onclick) {
 // ---------- The Corner Cafe: the coffee-making game (js/cafe.js) ----------
 const cafe = createCafe({ onOpen: () => { leaveStudio('opened the cafe'); closeSheets(); walker.state?.keys?.clear?.(); }, onClose: () => resumeLoop() });
 function openCafe() { if (inArcade || inside) return false; cafe.open(); return true; }
+// ---------- Nova's Puzzle Lab: sliding puzzle, Secret Santa hat, code-breaker (js/puzzlelab.js) ----------
+const puzzleLab = createPuzzleLab(overlayHooks('puzzle lab'));
+function openPuzzleLab(station) { if (inArcade || inside) return false; puzzleLab.open(station); return true; }
+function puzzleLabButtons() {
+  const body = document.querySelector('#panel .sheet-body'); if (!body || body.querySelector('.pl-open-btn')) return;
+  const box = document.createElement('div'); box.className = 'studio-box pl-open-btn';
+  box.innerHTML = `<div style="display:flex;gap:6px;flex-wrap:wrap"><button class="pill gold" data-st="slide">🔢 Sliding puzzle</button><button class="pill gold" data-st="santa">🎅 Secret Santa hat</button><button class="pill gold" data-st="cipher">🔐 Code-breaker</button></div><p style="margin:6px 0 0;color:var(--muted);font-size:13px">Three things from my explorations you can play. Or tap the chalkboard, the hat or the typewriter.</p>`;
+  box.querySelectorAll('button').forEach(b => { b.onclick = () => openPuzzleLab(b.dataset.st); });
+  const h = body.querySelector('h2'); h ? h.after(box) : body.prepend(box);
+}
 function cafeButton() {
   const body = document.querySelector('#panel .sheet-body'); if (!body || body.querySelector('.cafe-open-btn')) return;
   const box = document.createElement('div'); box.className = 'studio-box cafe-open-btn';
@@ -1036,7 +1048,7 @@ let last = performance.now(), t = 0;
 function frame() {
   const now = performance.now(); const rawDt = Math.min((now - last) / 1000, 0.25), dt = Math.min(rawDt, 0.05); last = now; t += dt;
   gfx.watch(rawDt, !document.hidden);
-  if (player.isOpen || postcards?.isOpen || cafe.isOpen || giftShop?.isOpen || museum?.isOpen || wall.isOpen) { loopStopped = true; return; } // the 3D world sleeps while a game or the postcard maker is open
+  if (player.isOpen || postcards?.isOpen || cafe.isOpen || puzzleLab.isOpen || giftShop?.isOpen || museum?.isOpen || wall.isOpen) { loopStopped = true; return; } // the 3D world sleeps while a game or the postcard maker is open
   skyTick(now); skyU.uTime.value = t; tickNeeds(dt);
   weather.tick(dt, camera);
   if (inArcade) {
@@ -1088,7 +1100,7 @@ setTimeout(() => document.getElementById('loading').remove(), 900);
 setTimeout(() => { const h = document.getElementById('hint'); if (h) h.style.opacity = 0; }, 9000);
 
 // small hooks for tests and future sessions
-window.nova = { needs: NEEDS, visit, home, meetLorenz, meetNova, showNova, novaBody, novaBrain: novaBrainT, novaTag, play: interact, life, snow: snowPlay, setWeather: setWeatherKind, get doing() { return novaDoing(); }, enterHouse, exitHouse, house, world, clock, get sky() { return sky0 && { phase: sky0.phase.id, name: sky0.phase.name, elevation: +sky0.sun.elevation.toFixed(2), azimuth: +sky0.sun.azimuth.toFixed(1), sunrise: fmtTime(sky0.times.sunrise), sunset: fmtTime(sky0.times.sunset), dawn: fmtTime(sky0.times.dawn), dusk: fmtTime(sky0.times.dusk), moon: { el: +sky0.moon.elevation.toFixed(1), illum: +sky0.moon.illum.toFixed(2) }, shown: fmtTime(sky0.date), date: ymd(sky0.date).key, live: clock.live, dateOverride: !!clock.dateOverride }; }, feast: { get stage() { return feastStage(clock.now()); }, get sitting() { return feastSitting(clock.now()); }, get seats() { return ctx.feast && { nova: ctx.feast.novaSeat, lorenz: ctx.feast.lorenzSeat }; }, seatNow() { novaBrainT.seatNow(); lorenzTick.seatNow?.(); } }, get season() { return season(clock.now()); }, christmas: { get on() { return christmasOn(clock.now()); }, get stage() { return christmasStage(clock.now()); }, get tree() { return ctx.christmas?.tree?.group || null; } }, weather: { get state() { return weather.state; }, place: weather.place }, friends: { get gap() { const n = novaBody.root.position, l = lorenz.position; return Math.hypot(n.x - l.x, n.z - l.z); }, get beds() { return { nova: { x: novaBed.x, z: novaBed.z }, lorenz: { x: lorenzBed.x, z: lorenzBed.z } }; } }, get lawn() { return ctx.lawn; }, get fryer() { return ctx.fryer; }, ref: REF, get inside() { return inside; }, get busy() { return busy; }, enterArcade, exitArcade, openGame, arcade, arcadeData, player, arcadeScores, get inArcade() { return inArcade; }, get loopStopped() { return loopStopped; }, studio, radio, openPainting, get lightbox() { return lightboxState(); }, postcards, openPostcards, cafe, openCafe, giftShop, openGiftShop, museum, openMuseum, visitors, visitorUI, wall, openWall, scopeView, planet, realm, get inRealm() { return inRealm; }, backToSpace, setRealm, landAt: id => landAt(byId(id)), signpostTravel, walker, startWalking, stopWalking, get walking() { return walker.active; }, walkTo: id => { const isl = byId(id); if (!isl) return; landAt(isl, { high: false }); startWalking(walkStartFor(isl)); }, gfx, ready: true };
+window.nova = { needs: NEEDS, visit, home, meetLorenz, meetNova, showNova, novaBody, novaBrain: novaBrainT, novaTag, play: interact, life, snow: snowPlay, setWeather: setWeatherKind, get doing() { return novaDoing(); }, enterHouse, exitHouse, house, world, clock, get sky() { return sky0 && { phase: sky0.phase.id, name: sky0.phase.name, elevation: +sky0.sun.elevation.toFixed(2), azimuth: +sky0.sun.azimuth.toFixed(1), sunrise: fmtTime(sky0.times.sunrise), sunset: fmtTime(sky0.times.sunset), dawn: fmtTime(sky0.times.dawn), dusk: fmtTime(sky0.times.dusk), moon: { el: +sky0.moon.elevation.toFixed(1), illum: +sky0.moon.illum.toFixed(2) }, shown: fmtTime(sky0.date), date: ymd(sky0.date).key, live: clock.live, dateOverride: !!clock.dateOverride }; }, feast: { get stage() { return feastStage(clock.now()); }, get sitting() { return feastSitting(clock.now()); }, get seats() { return ctx.feast && { nova: ctx.feast.novaSeat, lorenz: ctx.feast.lorenzSeat }; }, seatNow() { novaBrainT.seatNow(); lorenzTick.seatNow?.(); } }, get season() { return season(clock.now()); }, christmas: { get on() { return christmasOn(clock.now()); }, get stage() { return christmasStage(clock.now()); }, get tree() { return ctx.christmas?.tree?.group || null; } }, weather: { get state() { return weather.state; }, place: weather.place }, friends: { get gap() { const n = novaBody.root.position, l = lorenz.position; return Math.hypot(n.x - l.x, n.z - l.z); }, get beds() { return { nova: { x: novaBed.x, z: novaBed.z }, lorenz: { x: lorenzBed.x, z: lorenzBed.z } }; } }, get lawn() { return ctx.lawn; }, get fryer() { return ctx.fryer; }, ref: REF, get inside() { return inside; }, get busy() { return busy; }, enterArcade, exitArcade, openGame, arcade, arcadeData, player, arcadeScores, get inArcade() { return inArcade; }, get loopStopped() { return loopStopped; }, studio, radio, openPainting, get lightbox() { return lightboxState(); }, postcards, openPostcards, cafe, openCafe, puzzleLab, openPuzzleLab, giftShop, openGiftShop, museum, openMuseum, visitors, visitorUI, wall, openWall, scopeView, planet, realm, get inRealm() { return inRealm; }, backToSpace, setRealm, landAt: id => landAt(byId(id)), signpostTravel, walker, startWalking, stopWalking, get walking() { return walker.active; }, walkTo: id => { const isl = byId(id); if (!isl) return; landAt(isl, { high: false }); startWalking(walkStartFor(isl)); }, gfx, ready: true };
 window.__renderer = renderer; window.__scene = scene;
 window.__camPos = () => camera.position.clone();
 window.__flying = () => !!flight;
@@ -1141,6 +1153,9 @@ window.__hearthView = (dur = 0.01, from = [-0.4, 2.45, 7.2], at = [1.0, 1.3, -2.
 window.__cottageView = (dur = 0.01, dist = 3.4) => { if (!ctx.cottage) return; landAt(hearth, { high: false }); follow = null; const at = ctx.cottage.doorWorld(); const from = ctx.cottage.doorFront(dist); flyTo(from, at, dur); };
 
 window.__village = () => ctx.village || null;
+window.__puzzleLab = () => puzzleLab;
+window.__puzzleLabView = (dur = 0.01, from, at) => { const isl = byId('puzzleLab'); if (!isl || !ctx.puzzleLab) return; landAt(isl, { high: false }); follow = null; const p = ctx.puzzleLab.viewPoint(); const f = from ? new THREE.Vector3(from[0], from[1], from[2]) : p.from; const a = at ? new THREE.Vector3(at[0], at[1], at[2]) : p.at; isl.group.updateMatrixWorld(true); flyTo(isl.group.localToWorld(f), isl.group.localToWorld(a), dur, placeUp(isl)); };
+window.__plStationScreen = id => { const w = ctx.puzzleLab?.stationWorld(id); return w ? toScreen(w) : null; };
 window.__villagerScreen = id => { const h = ctx.village?.screenOf(id); if (!h || !h.visible) return null; return toScreen(h.localToWorld(new THREE.Vector3(0, 0.25, 0))); };
 window.__villageView = (dur = 0.01, from, at) => { const isl = byId('village'); if (!isl || !ctx.village) return; landAt(isl, { high: false }); follow = null; const p = ctx.village.viewPoint(); const f = from ? new THREE.Vector3(from[0], from[1], from[2]) : p.from; const a = at ? new THREE.Vector3(at[0], at[1], at[2]) : p.at; isl.group.updateMatrixWorld(true); flyTo(isl.group.localToWorld(f), isl.group.localToWorld(a), dur, placeUp(isl)); ctx.village.setActive(true); };
 window.__lawnView = (dur = 0.01, from, at) => { const isl = byId('automataLawn'); if (!isl || !ctx.lawn) return; landAt(isl, { high: false }); follow = null; const p = ctx.lawn.viewPoint(); const f = from ? new THREE.Vector3(from[0], from[1], from[2]) : p.from; const a = at ? new THREE.Vector3(at[0], at[1], at[2]) : p.at; isl.group.updateMatrixWorld(true); flyTo(isl.group.localToWorld(f), isl.group.localToWorld(a), dur, placeUp(isl)); ctx.lawn.setActive(true); };
@@ -1172,6 +1187,8 @@ if (q.has('museum')) { visit('pixelStudio', { open: false, instant: true }); con
 if (q.has('cafe')) { visit('cornerCup', { open: false, instant: true }); openCafe(); }
 if (q.has('nova')) meetNova({ panel: q.get('nova') !== 'quiet' });
 if (q.has('house')) enterHouse(q.get('house') || undefined, { instant: true });
+const labAlias = { slide: 'slide', sliding: 'slide', 'sliding-puzzle': 'slide', santa: 'santa', 'secret-santa': 'santa', cipher: 'cipher', codebreaker: 'cipher', 'code-breaker': 'cipher' };
+if (labAlias[q.get('play')] || q.has('puzzlelab')) { visit('puzzleLab', { open: false, instant: true }); openPuzzleLab(labAlias[q.get('play')] || (q.get('puzzlelab') && q.get('puzzlelab') !== '1' ? labAlias[q.get('puzzlelab')] : undefined)); }
 const playAlias = { claw: 'claw', 'honest-claw': 'claw', skee: 'skee', 'skee-ball': 'skee', 'acorn-alley': 'skee' };
   const playGame = playAlias[q.get('play')] || q.get('game') || undefined;
   if (q.has('arcade') || playGame) { const w = q.get('arcade'); enterArcade(w && w !== '1' ? w : undefined, { instant: true, game: playGame }); }

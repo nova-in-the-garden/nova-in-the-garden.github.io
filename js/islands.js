@@ -10,9 +10,10 @@ import { trackFoliage, trackGrass, trackBlossoms, trackSnowCap } from './seasons
 import { decorateCottage, decorateTree } from './christmas.js';
 import { buildLawn } from './lawn.js';
 import { buildVillage } from './village.js';
+import { buildPuzzleLab } from './puzzlelab3d.js';
 import { buildFryer, FRYER_POS } from './fryer.js';
 
-export const GRASS = { village: 0x26442e, giftShop: 0x2a3a2e, hearth: 0x23402f, emergence: 0x1d3b2a, starDock: 0x1d2645, pixelStudio: 0x2a2347, wordWell: 0x24324a, workshop: 0x2f2a24, cornerCup: 0x3a2a22, printShop: 0x22283e, arcade: 0x24422c, automataLawn: 0x1d3a28 };
+export const GRASS = { puzzleLab: 0x2c3a2a, village: 0x26442e, giftShop: 0x2a3a2e, hearth: 0x23402f, emergence: 0x1d3b2a, starDock: 0x1d2645, pixelStudio: 0x2a2347, wordWell: 0x24324a, workshop: 0x2f2a24, cornerCup: 0x3a2a22, printShop: 0x22283e, arcade: 0x24422c, automataLawn: 0x1d3a28 };
 
 export function islandBase(isl, r, seed) {
   const R = rng(seed);
@@ -714,6 +715,10 @@ const DECOR = {
   village(g, isl, ctx) {
     const v = buildVillage(g, ctx);
     return (t, dt) => v.update(t, dt);
+  },
+  puzzleLab(g, isl, ctx) {   // js/puzzlelab3d.js: the cottage and its three stations (games in js/puzzlelab.js)
+    const lab = buildPuzzleLab(g); ctx.puzzleLab = lab;
+    return t => lab.update(t);
   },
 };
 

@@ -135,6 +135,13 @@
       "yaw": 0,
       "biome": "meadow",
       "note": "Hearthside Village (2026-12-01): the society sim, north-west of the Hearth on the road to Emergence Grove"
+    },
+    "puzzleLab": {
+      "lat": 2,
+      "lon": -12,
+      "yaw": 0,
+      "biome": "meadow",
+      "note": "Nova's Puzzle Lab (2026-12-05): a cottage of playable puzzles just south of the Hearth, on the road to the Corner Cup"
     }
   },
   "paths": [
@@ -209,6 +216,14 @@
     [
       "village",
       "emergence"
+    ],
+    [
+      "hearth",
+      "puzzleLab"
+    ],
+    [
+      "puzzleLab",
+      "cornerCup"
     ]
   ],
   "changelog": [
