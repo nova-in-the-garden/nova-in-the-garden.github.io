@@ -56,5 +56,5 @@ export function solve(T, ctText, { restarts = 300, stale = 1500, seed = 7, agree
   }
   return { ...best, restarts: Math.min(r, restarts), hits, letters: ct.length, ms: Date.now() - t0 };
 }
-// mean score per quadgram: about -3.4 for real English with this table, much lower for gibberish
+// mean score per quadgram: about -4.1 to -4.9 for everyday English with this table, far lower for gibberish
 export const perGram = (T, text) => { const ct = Array.from(lettersOnly(text), ch => ch.charCodeAt(0) - 65); return ct.length > 3 ? scoreKey(T, ct, [...Array(26).keys()]) / (ct.length - 3) : -99; };

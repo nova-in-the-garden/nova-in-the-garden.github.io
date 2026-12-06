@@ -687,3 +687,4 @@ body.plab-open #hud-title,body.plab-open #btn-upto,body.plab-open #hint,body.pla
   .pl-tabs .pill{padding:7px 10px;font-size:13px}
   .pl-main,.pl-side{padding:12px}
 }
+#plab [hidden]{display:none!important}

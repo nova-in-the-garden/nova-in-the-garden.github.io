@@ -14,8 +14,8 @@ export const STATIONS = [
 ];
 const NAMES = ['Nova', 'Lorenz', 'Bramble', 'Pip', 'Juni', 'Hazel', 'Ollie', 'Fern'];
 const SAMPLES = {
-  short: 'Lorenz hid the cookies in the red mitten',
-  long: 'Meet me by the frozen pond after supper and bring the big red sled. Lorenz says he knows a secret path through the pine trees where the snow is deep and nobody has been yet.',
+  short: 'The treasure is under the old oak tree',
+  long: 'There is a secret that nobody in this house knows yet. On the night before the holiday, after everyone has gone to sleep, I will hide a little present under the tree for each of you.',
 };
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const fmt = n => n.toLocaleString('en-US');
@@ -87,7 +87,7 @@ export function createPuzzleLab({ onOpen, onClose } = {}) {
     const h = T.hist, mx = Math.max(...h);
     $('.sl-hist', sl).innerHTML = h.map((c, d) => `<i class="${d === dNow ? 'here' : ''}" style="height:${Math.max(2, 100 * c / mx)}%" title="${fmt(c)} positions need ${d} moves"></i>`).join('');
     const where = dNow === 255 ? `Your board is in the <b>other half</b>: the ${fmt(T.total - T.reachable)} arrangements no sliding can ever solve.` : `Your board is the gold bar: <b>${dNow}</b> moves from solved, along with ${fmt(h[dNow])} other positions.`;
-    $('.sl-histcap', sl).innerHTML = `0 moves on the left, ${T.gods} on the right. ${where}`;
+    $('.sl-histcap', sl).innerHTML = `0 moves on the left, ${T.gods} on the right. ${where} Lighter tiles are already in their home spot.`;
   }
   function facts() {
     const hard = S.hardest(T);
@@ -188,7 +188,7 @@ export function createPuzzleLab({ onOpen, onClose } = {}) {
       return `<div class="sa-bar" title="exact chance ${pct(p, 2)}"><span class="k">${label(k)}</span><span class="tr"><i style="width:${100 * f / scale}%"></i><u style="left:${100 * p / scale}%"></u><s style="left:${100 * ex.fair / scale}%"></s></span><span class="v">${total ? pct(f) : '–'}</span></div>`;
     }).join('');
     const counts = all.map(([k]) => tally.get(k) || 0), mx = Math.max(...counts), mn = Math.min(...counts);
-    $('.sa-sum', sa).innerHTML = `<p class="pl-cap"><i class="lg bar"></i> your draws &nbsp; <i class="lg ex"></i> exact chance &nbsp; <i class="lg fair"></i> perfectly fair</p>` + (total ? `<p><b>${fmt(total)}</b> finished draws. The hat got stuck and everyone started over <b>${fmt(restartsSeen)}</b> times: <b>${pct(restartsSeen / attempts)}</b> of tries (exact: ${pct(ex.stuck)}).` +
+    $('.sa-sum', sa).innerHTML = `<p class="pl-cap"><i class="lg bar"></i> your draws &nbsp; <i class="lg ex"></i> exact chance &nbsp; <i class="lg fair"></i> perfectly fair &nbsp;·&nbsp; ${NAMES[0][0]}→${NAMES[1][0]} means ${NAMES[0]} gives to ${NAMES[1]}</p>` + (total ? `<p><b>${fmt(total)}</b> finished draws. The hat got stuck and everyone started over <b>${fmt(restartsSeen)}</b> times: <b>${pct(restartsSeen / attempts)}</b> of tries (exact: ${pct(ex.stuck)}).` +
       (all.length <= 9 && mn > 0 ? ` Most common ÷ least common so far: <b>${(mx / mn).toFixed(2)}×</b> (exact: ${ex.ratio.toFixed(0)}×).` : '') + `</p>` : `<p>Run some draws and watch the bars line up with the gold ticks, not the white "fair" line.</p>`);
   }
   function runMany(k) { if (slow) { clearTimeout(slow); slow = null; } for (let i = 0; i < k; i++) add(H.drawOnce(n)); renderTally(); }
@@ -223,7 +223,7 @@ export function createPuzzleLab({ onOpen, onClose } = {}) {
       <div class="pl-row"><button class="pl-b on" data-mode="mine">✍️ Write a secret</button><button class="pl-b" data-mode="theirs">📜 I already have a code</button></div>
       <div class="cp-mine">
         <label class="pl-lbl" for="cp-in">Your secret sentence</label>
-        <textarea id="cp-in" rows="3" maxlength="600" placeholder="Type something only you know…">${SAMPLES.long}</textarea>
+        <textarea id="cp-in" rows="4" maxlength="600" placeholder="Type something only you know…">${SAMPLES.long}</textarea>
         <div class="pl-row"><span class="cp-count"></span><button class="pl-b" data-sample="short">Short one (~30 letters)</button><button class="pl-b" data-sample="long">Long one (~150 letters)</button></div>
       </div>
       <div class="cp-theirs" hidden>
@@ -242,7 +242,7 @@ export function createPuzzleLab({ onOpen, onClose } = {}) {
       <p>In 1949 Claude Shannon worked out that a swap-letters code should have only one sensible answer once it's about <b>28 letters</b> long. My code-breaker guesses a key, keeps any letter swap that makes the message look more like English, and starts over from a fresh random key up to 300 times.</p>
       <div class="cp-chart"></div>
       <p class="pl-cap">Messages I cracked in my own tests (20 random Sherlock Holmes passages per length).</p>
-      <p>🧐 Why not 28? Short messages fail because my judge of "English" isn't perfect: it often finds a wrong answer that scores as <i>more</i> English than the real one. Shannon's 28 assumes a perfect judge.</p>
+      <p>🧐 Why not 28? Short messages fail because my judge of "English" isn't perfect: it often finds a wrong answer that scores as <i>more</i> English than the real one. Shannon's 28 assumes a perfect judge. My judge learned English from <i>Pride and Prejudice</i>, so rare words and names (sled, Lorenz, cupboard) make a message harder too.</p>
     </div>
   </div>`;
   const RATES = [[30, 1], [60, 6], [90, 18], [120, 18], [150, 20]];
@@ -273,7 +273,7 @@ export function createPuzzleLab({ onOpen, onClose } = {}) {
   function pump() {
     if (shownTimer) return;
     const next = queue.shift(); if (next === undefined) return;
-    if (typeof next === 'string') { paint(next); shownTimer = setTimeout(() => { shownTimer = null; pump(); }, 160); return; }
+    if (typeof next === 'string') { paint(next); shownTimer = setTimeout(() => { shownTimer = null; pump(); }, 220); return; }
     finish(next.done);
   }
   async function finish(m) {
@@ -285,7 +285,7 @@ export function createPuzzleLab({ onOpen, onClose } = {}) {
       if (acc >= 0.95) verdict = `🎉 Cracked it! ${r.right} of ${r.L} letters right, after ${m.restarts} fresh starts (${(m.ms / 1000).toFixed(1)} s).`;
       else {
         const T = await mainTable(); const st = perGram(T, truth), sg = perGram(T, m.text);
-        verdict = `😅 I didn't crack it: ${r.right} of ${r.L} letters right. ` + (sg > st ? `And here's the twist: my wrong answer scores as <b>more English</b> than your real message (${sg.toFixed(2)} vs ${st.toFixed(2)} per letter group), so searching longer wouldn't help. Only ${r.L} letters isn't enough for my judge.` : `Your real message scores higher than my guess, so I just didn't search long enough this time. Try again?`);
+        verdict = `😅 I didn't crack it: ${r.right} of ${r.L} letters right. ` + (sg > st ? `And here's the twist: my wrong answer scores as <b>more English</b> than your real message (${sg.toFixed(2)} vs ${st.toFixed(2)} per letter group), so searching longer wouldn't help. ${r.L < 100 ? `${r.L} letters just isn't enough for my judge.` : `It has words my judge rarely saw in <i>Pride and Prejudice</i>. Try a longer message, or plainer words?`}` : `Your real message scores higher than my guess, so I just didn't search long enough this time. Try again?`);
       }
     } else verdict = `Here's my best guess after ${m.restarts} fresh starts (${(m.ms / 1000).toFixed(1)} s). ${m.letters < 60 ? 'With so few letters it may well be wrong!' : 'If it reads like English, I probably got it.'}`;
     lastDone = { ...m, right: r?.right, letters: r?.L ?? m.letters, cracked: truth ? r.right / Math.max(1, r.L) >= 0.95 : null };

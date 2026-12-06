@@ -447,7 +447,7 @@ function visit(id, { open = true, instant = false } = {}) {
   if (id !== 'pixelStudio') leaveStudio('left the studio');
   const landed = landAt(isl);
   const toVillage = id === 'village';   // the village has its own little Nova at work; the real one stays where she is
-  if (landed && novaBrainT.island !== isl && !toVillage) novaBrainT.teleport(isl);   // Nova comes down with you
+  if (landed && novaBrainT.island !== isl && !toVillage) novaBrainT.teleport(isl, id === 'puzzleLab' ? ctx.puzzleLab?.novaSpot() : undefined);   // at the Puzzle Lab she waits beside the stations, not in front of one
   follow = null; skyFocus = null; const v = isl.data.arcade && arcadeExt ? arcadeView() : id === 'pixelStudio' && studio ? studio.viewPoint(innerWidth < innerHeight) : id === 'automataLawn' && ctx.lawn?.viewPoint ? lawnView(isl) : toVillage && ctx.village ? lawnView(isl, ctx.village) : id === 'puzzleLab' && ctx.puzzleLab ? lawnView(isl, ctx.puzzleLab) : islandView(isl); flyTo(v.pos, v.target, instant ? 0.01 : landed ? 2.4 : 1.6, placeUp(isl)); if (!toVillage) { novaAt = isl; novaBrainT.goTo(isl, t); }
   if (open) openPanel(id);
   setChip(id);

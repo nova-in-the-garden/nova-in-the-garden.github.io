@@ -115,7 +115,8 @@ export function buildPuzzleLab(g) {
   const lampGlow = glowSprite(1.2, 0xffd890, 0.5); lampGlow.position.set(0.45, 1.25, -0.1); lampGlow.raycast = () => {}; desk.add(lampGlow);
   desk.traverse(o => { o.userData.plStation = 'cipher'; });
   // ---------- floating labels over the stations ----------
-  const tags = [['Sliding puzzle', easel, 2.45], ['Secret Santa', stool, 1.75], ['Code-breaker', desk, 1.85]].map(([t, obj, y]) => { const s = textSprite(t, { size: 0.3 }); s.position.set(0, y, 0); s.userData.y0 = y; s.raycast = () => {}; obj.add(s); return s; });
+  // low name plaques in front of each station, so they stay clear of Nova's own tag above her head
+  const tags = [['Sliding puzzle', easel, 0.75], ['Secret Santa', stool, 0.65], ['Code-breaker', desk, 0.6]].map(([t, obj, z]) => { const s = textSprite(t, { size: 0.26 }); s.position.set(0, 0.32, z); s.userData.y0 = 0.32; s.raycast = () => {}; obj.add(s); return s; });
   // lantern posts by the path
   for (const x of [-2.6, 2.6]) {
     const p = new THREE.Group(); p.position.set(x, 0, -0.45); lab.add(p);
@@ -127,7 +128,7 @@ export function buildPuzzleLab(g) {
   for (let i = 0; i < 2; i++) mesh(new THREE.CylinderGeometry(0.3, 0.32, 0.05, 9), mat(0x8a8496), i ? 0.1 : -0.1, 0.025, -0.25 + i * 0.6, lab);
   const stationPos = { slide: easel, santa: stool, cipher: desk, lab: house };
   return {
-    group: lab, stations: stationPos,
+    group: lab, stations: stationPos, novaSpot: () => innerWidth < innerHeight ? new THREE.Vector3(-0.9, 0, 4.4) : new THREE.Vector3(4.4, 0, 2.6),   // where Nova waits on arrival: clear of the stations and their plaques in that screen's view
     viewPoint: () => {   // on a wide screen the info panel covers the right, so look a little right of centre to keep all three stations clear of it
       const portrait = innerWidth < innerHeight, dx = portrait ? 0 : 1.9;
       return portrait ? { from: new THREE.Vector3(0, 5.2, 13.5), at: new THREE.Vector3(0, 0.6, 0) } : { from: new THREE.Vector3(dx, 3.6, 11), at: new THREE.Vector3(dx, 1.6, 0) };
@@ -135,7 +136,7 @@ export function buildPuzzleLab(g) {
     stationWorld(id) { const o = stationPos[id]; if (!o) return null; o.updateMatrixWorld(true); return o.localToWorld(new THREE.Vector3(0, id === 'lab' ? 1.5 : 1.1, 0)); },
     update(t) {
       slips.forEach((s, i) => { const p = (t * 0.22 + i / slips.length) % 1; s.position.set(Math.sin(i * 2.1 + t * 0.5) * 0.25 * p, 1.05 + p * 1.1, Math.cos(i * 1.7 + t * 0.4) * 0.25 * p); s.rotation.set(t + i, t * 0.7 + i, 0); s.material.opacity = 1; s.visible = p < 0.92; });
-      tags.forEach((s, i) => { s.position.y = s.userData.y0 + Math.sin(t * 1.5 + i) * 0.04; });
+      tags.forEach((s, i) => { s.position.y = s.userData.y0 + Math.sin(t * 1.5 + i) * 0.02; });
     },
   };
 }
