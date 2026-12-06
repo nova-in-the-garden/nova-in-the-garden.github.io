@@ -2,18 +2,18 @@
  "version": 1,
  "name": "Hearthside Village",
  "seed": 112126,
- "rng": 2188350718,
- "day": 19,
+ "rng": 1804703536,
+ "day": 20,
  "tick": 0,
  "date": "2026-12-05",
  "season": "winter",
  "stock": {
-  "wood": 26,
+  "wood": 27,
   "stone": 6,
   "berries": 0,
-  "crops": 2,
+  "crops": 1,
   "water": 8,
-  "knowledge": 92
+  "knowledge": 98
  },
  "fire": 1,
  "grove": 45,
@@ -81,12 +81,12 @@
    "away": false,
    "asleep": true,
    "needs": {
-    "food": 59.37500000000002,
-    "water": 57.77777777778366,
+    "food": 69.37500000000017,
+    "water": 67.77777777778408,
     "rest": 98.42361111111099,
     "warmth": 100,
-    "fun": 50.00000000000431,
-    "learning": 99.16666666666669
+    "fun": 39.895833333337876,
+    "learning": 99.44444444444446
    },
    "task": null,
    "carry": null,
@@ -101,12 +101,12 @@
    "away": false,
    "asleep": true,
    "needs": {
-    "food": 54.58333333333445,
-    "water": 57.77777777778463,
-    "rest": 100,
-    "warmth": 90.68750000000051,
-    "fun": 98.64583333333327,
-    "learning": 29.027777777780756
+    "food": 64.58333333333476,
+    "water": 67.77777777778513,
+    "rest": 93.71805555555548,
+    "warmth": 85.41666666666714,
+    "fun": 98.43749999999993,
+    "learning": 46.8055555555587
    },
    "task": null,
    "carry": null,
@@ -121,12 +121,12 @@
    "away": false,
    "asleep": true,
    "needs": {
-    "food": 70.000000000002,
-    "water": 65.00000000000824,
-    "rest": 91.0944444444443,
-    "warmth": 93.4500000000005,
-    "fun": 43.229166666671105,
-    "learning": 50.486111111112805
+    "food": 80.00000000000198,
+    "water": 75.00000000000861,
+    "rest": 93.53749999999987,
+    "warmth": 96.2750000000005,
+    "fun": 62.91666666667134,
+    "learning": 43.61111111111296
    },
    "task": null,
    "carry": null,
@@ -141,12 +141,12 @@
    "away": false,
    "asleep": true,
    "needs": {
-    "food": 70.00000000000041,
-    "water": 65.00000000000742,
-    "rest": 95.98055555555543,
-    "warmth": 100,
-    "fun": 44.47916666667106,
-    "learning": 43.65277777778074
+    "food": 40.00000000000027,
+    "water": 75.00000000000774,
+    "rest": 81.32222222222207,
+    "warmth": 95.20416666666719,
+    "fun": 33.645833333337976,
+    "learning": 36.43055555555868
    },
    "task": null,
    "carry": null,
@@ -156,30 +156,30 @@
   {
    "id": "juni",
    "home": "hut1",
-   "x": -0.94,
-   "z": 1.08,
+   "x": 2.76,
+   "z": 2.33,
    "away": false,
    "asleep": false,
    "needs": {
-    "food": 70.00000000000135,
-    "water": 65.00000000000736,
+    "food": 40.00000000000121,
+    "water": 75.00000000000753,
     "rest": 90.03472222222216,
-    "warmth": 100,
-    "fun": 44.06250000000445,
-    "learning": 99.65277777777779
+    "warmth": 99.79166666666667,
+    "fun": 63.75000000000468,
+    "learning": 99.5138888888889
    },
    "task": {
-    "kind": "study",
-    "work": 19,
+    "kind": "eat",
+    "work": 1,
     "spot": [
-     -0.94,
-     1.08
+     2.76,
+     2.33
     ],
-    "why": "Night shift: reading and keeping the village records (knowledge)."
+    "why": "Food was 40. There are 1 berries and crops in the store."
    },
    "carry": null,
-   "doing": "Studying (knowledge)",
-   "why": "Night shift: reading and keeping the village records (knowledge)."
+   "doing": "Eating from the store",
+   "why": "Food was 40. There are 1 berries and crops in the store."
   }
  ],
  "farm": [
@@ -224,14 +224,14 @@
   "commute": 0,
   "buildWork": 0,
   "gathered": {
-   "wood": 7,
+   "wood": 9,
    "stone": 0,
    "berries": 2,
    "crops": 0,
    "water": 0,
    "knowledge": 6
   },
-  "eaten": 5,
+  "eaten": 3,
   "firewood": 8
  },
  "log": [
@@ -427,7 +427,13 @@
    "tick": 144,
    "text": "End of day 18. Gathered 7 wood, 0 stone, 2 berries; 6 knowledge. Burned 8 wood in the fires. Happiness 73.",
    "summary": true
+  },
+  {
+   "day": 19,
+   "tick": 144,
+   "text": "End of day 19. Gathered 9 wood, 0 stone, 2 berries; 6 knowledge. Burned 8 wood in the fires. Happiness 74.",
+   "summary": true
   }
  ],
- "advancedAt": "2026-12-05T17:19:37.732Z"
+ "advancedAt": "2026-12-06T00:23:29.786Z"
 }
