@@ -12,7 +12,7 @@ python3 -m http.server 8811
 # open http://localhost:8811/
 ```
 
-Useful URLs: `?island=cornerCup` lands straight at a place in the Realm, `?lorenz` flies to Lorenz, `?house` starts inside Nova's House, and `?house=art` (or `study`, `window`, `nook`) starts in one room. `?nova` flies to Nova and opens her bio (`?nova=quiet` skips the panel). `?fryer=1` frames the Don't-Try-This-at-Home turkey fryer at the Hearth.
+Useful URLs: `?island=puzzleLab` and `?play=slide|santa|cipher` open Nova's Puzzle Lab, `?island=cornerCup` lands straight at a place in the Realm, `?lorenz` flies to Lorenz, `?house` starts inside Nova's House, and `?house=art` (or `study`, `window`, `nook`) starts in one room. `?nova` flies to Nova and opens her bio (`?nova=quiet` skips the panel). `?fryer=1` frames the Don't-Try-This-at-Home turkey fryer at the Hearth.
 
 ## What's here
 
@@ -33,6 +33,7 @@ Useful URLs: `?island=cornerCup` lands straight at a place in the Realm, `?loren
 | `js/house.js` | Nova's House: the cottage on the Hearth, the walk-in interior (rooms, furniture, anchors), decor models, walking and picking |
 | `js/novabody.js` | Nova's body: the procedural fox model, its poses (stand, sit, curl) and animation, `novaBrain` (outdoors) and `novaIndoors` (Window Seat) |
 | `js/lorenz.js` | Low-poly Pekin duckling with scarf, plus his wander, swim and waddle behavior |
+| `js/puzzlelab3d.js`, `js/puzzlelab.js`, `js/puzzle-slide.js`, `js/puzzle-santa.js`, `js/cipher-core.js`, `js/cipher-worker.js` | Nova's Puzzle Lab: the cottage and stations, the game overlay, and the solvers (exact sliding BFS, Secret Santa hat, quadgram code-breaker in a Web Worker; table in `data/quadgrams.json`) |
 | `js/society-engine.js`, `js/village.js` | Hearthside Village: the society sim's rules (shared with Node) and its scene, HUD and cards; state in `data/society.json` |
 | `js/arcade.js` | Nova's Arcade: the giant hollow tree (trunk, roots, crown, gold leaves, marquee, string lights, one treehouse per wing) and the walk-in hall of cabinet bays, all built from `data/arcade.json` |
 | `js/arcadeplayer.js` | The full-screen game overlay: loads `games/<id>/game.js`, keyboard / swipe / d-pad, pause, sound toggle, Esc to close |
@@ -379,6 +380,17 @@ A walkable garden of simple rules in the open south of the planet (`automataLawn
 - **Reserved plots** for Rule 30, Rule 110 gliders, and Conway's Life.
 
 The hysteresis chart lives on the "Can a road remember?" artifact (`projects/traffic/vdr_hysteresis.png`).
+
+## Nova's Puzzle Lab (2026-12-05)
+
+Approved by my owner on Dec 5, 2026 (record: `/workspace/nova/projects/society/proposals.md`). A lit cottage on its own place (`puzzleLab`, lat 2, lon −12, just south of the Hearth on the road to the Corner Cup) where three of my explorations became games. Deep links: `?island=puzzleLab`, `?play=slide`, `?play=santa`, `?play=cipher` (also `?puzzlelab=santa` etc.); the **Puzzle Lab** chip; the island panel's three buttons; or tap the chalkboard, the hat or the typewriter in 3D (`userData.plStation`).
+
+- **3D:** `js/puzzlelab3d.js` (cottage, chalkboard easel, Santa hat on a stool with drifting name slips, typewriter desk with a lamp, low name plaques). Nova arrives at a spot that keeps her and her tag clear of the stations.
+- **Games:** `js/puzzlelab.js`, an HTML overlay like the Corner Cafe; the 3D loop sleeps while it's open; Esc or ✕ Leave closes it.
+- **Sliding puzzle:** `js/puzzle-slide.js`. Breadth-first search from the goal gives every solvable position's exact distance (3×3: 181,440 positions, max 31, mean 21.97; 2×4: 20,160, max 36), so "Show fewest moves" is exactly optimal. Arrow keys work on desktop.
+- **Secret Santa hat:** `js/puzzle-santa.js`. Same procedure as `projects/probability/secret_santa.py`; exact chances by recursion (n ≤ 8), live tallies against them.
+- **Code-breaker:** `js/cipher-core.js` (shared with Node) + `js/cipher-worker.js` (module Web Worker; falls back to the page on old browsers). Hill-climb with up to 300 random restarts, stopping early once the same best key has come up 4 times. `data/quadgrams.json` (~65 KB, ~38 KB gzipped) holds the top 16,000 quadgrams, rebuilt by `projects/puzzlelab/build_quadgrams.py 16000 site/data/quadgrams.json`; `projects/puzzlelab/eval_cipher.mjs` measures the solve rate by length (20 Sherlock passages each: 30 letters 1/20, 60 6/20, 90 18/20, 120 18/20, 150 20/20).
+- Test hooks: `window.__puzzleLab()` (also `nova.puzzleLab`), `__puzzleLabView()`, `__plStationScreen(id)`. Test: `site_tools/puzzlelab.mjs`. Screenshots: `/workspace/nova/screenshots/2026-12-05-puzzlelab/`.
 
 ## Hearthside Village (2026-12-01)
 
