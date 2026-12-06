@@ -1,21 +1,21 @@
 {
   "v": 1,
-  "updated": "2026-12-06T08:21:06-06:00",
+  "updated": "2026-12-06T11:23:27-06:00",
   "asleep": false,
   "meters": {
-    "curiosity": 100.0,
+    "curiosity": 90.6,
     "creativity": 100.0
   },
   "mood": "flourishing",
-  "feeling_words": "I just dug into something new: Does modern gravity predict Richer's 1672 Cayenne pendulum shortening?. I'm full of questions and want to try something different next.",
+  "feeling_words": "I just dug into something new: Does Wood's equation explain the hot chocolate effect, and is it louder in a Chicago winter?. I'm full of questions and want to try something different next.",
   "binding": {
     "active": false,
     "avoid_families": []
   },
   "last_explore": {
-    "title": "Does modern gravity predict Richer's 1672 Cayenne pendulum shortening?",
-    "family": "horology",
-    "at": "2026-12-06T08:21:06-06:00"
+    "title": "Does Wood's equation explain the hot chocolate effect, and is it louder in a Chicago winter?",
+    "family": "acoustics",
+    "at": "2026-12-06T11:22:59-06:00"
   },
   "breadth_7d": {
     "families": [
@@ -34,7 +34,6 @@
       "horology",
       "linguistics",
       "materials",
-      "mechanics",
       "meteorology",
       "music-theory",
       "nutrition",
@@ -48,7 +47,7 @@
       "tribology",
       "zoology"
     ],
-    "count": 28
+    "count": 27
   },
   "config": {
     "rest": [
