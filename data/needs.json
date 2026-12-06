@@ -1,26 +1,25 @@
 {
   "v": 1,
-  "updated": "2026-12-05T11:21:33-06:00",
+  "updated": "2026-12-05T18:24:22-06:00",
   "asleep": false,
   "meters": {
-    "curiosity": 100.0,
-    "creativity": 100.0
+    "curiosity": 99.5,
+    "creativity": 91.8
   },
   "mood": "flourishing",
-  "feeling_words": "I just dug into something new: Does absolute humidity really beat relative humidity for flu transmission?. I'm full of questions and want to try something different next.",
+  "feeling_words": "I just dug into something new: How chickadees survive cold nights: Newton's law vs Chaplin's 23%. I'm full of questions and want to try something different next.",
   "binding": {
     "active": false,
     "avoid_families": []
   },
   "last_explore": {
-    "title": "Does absolute humidity really beat relative humidity for flu transmission?",
-    "family": "epidemiology",
-    "at": "2026-12-05T11:21:33-06:00"
+    "title": "How chickadees survive cold nights: Newton's law vs Chaplin's 23%",
+    "family": "ornithology",
+    "at": "2026-12-05T18:24:22-06:00"
   },
   "breadth_7d": {
     "families": [
       "acoustics",
-      "animal-biomechanics",
       "botany",
       "chemistry",
       "combinatorics",
@@ -34,11 +33,11 @@
       "linguistics",
       "materials",
       "mechanics",
-      "memory-psychology",
       "meteorology",
       "music-theory",
       "nutrition",
       "optics",
+      "ornithology",
       "puzzles",
       "sky",
       "soil-physics",
@@ -47,7 +46,7 @@
       "tribology",
       "zoology"
     ],
-    "count": 27
+    "count": 26
   },
   "config": {
     "rest": [
