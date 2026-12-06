@@ -86,13 +86,13 @@ export function buildPuzzleLab(g) {
   const stool = new THREE.Group(); stool.position.set(0, 0, 1.9); lab.add(stool);
   mesh(new THREE.CylinderGeometry(0.42, 0.42, 0.1, 14), mat(0x7a5532), 0, 0.72, 0, stool);
   for (let i = 0; i < 3; i++) { const a = i / 3 * Math.PI * 2; const leg = mesh(new THREE.CylinderGeometry(0.04, 0.05, 0.72, 6), mat(0x5a3a22), Math.cos(a) * 0.28, 0.36, Math.sin(a) * 0.28, stool); leg.rotation.set(Math.sin(a) * 0.12, 0, -Math.cos(a) * 0.12); }
-  const hat = new THREE.Group(); hat.position.y = 0.77; stool.add(hat);
+  const hat = new THREE.Group(); hat.position.set(0.1, 0.77, 0); hat.scale.setScalar(0.75); stool.add(hat);
   mesh(new THREE.TorusGeometry(0.33, 0.1, 8, 20), mat(0xf4f0e8), 0, 0.05, 0, hat).rotation.x = Math.PI / 2;
   const cone = mesh(new THREE.ConeGeometry(0.31, 0.75, 16, 3), mat(0xc8323a), 0, 0.45, 0, hat); cone.rotation.z = 0.22; cone.position.x = 0.07;
   mesh(new THREE.SphereGeometry(0.11, 10, 8), mat(0xf4f0e8), 0.22, 0.8, 0, hat);
-  // little paper name slips drifting up out of the hat
-  const slipM = new THREE.MeshStandardMaterial({ color: 0xf4ecd6, side: THREE.DoubleSide, roughness: 0.9 });
-  const slips = []; for (let i = 0; i < 5; i++) { const s = mesh(new THREE.PlaneGeometry(0.22, 0.1), slipM, 0, 1.0, 0, stool); slips.push(s); }
+  // folded name slips waiting on the seat beside the hat
+  const slipM = new THREE.MeshStandardMaterial({ color: 0xf4ecd6, roughness: 0.9 });
+  [[-0.31, 0.1, 0.4], [-0.29, -0.12, -0.5], [-0.33, -0.01, 1.3]].forEach(([x, z, r]) => { const sl = mesh(new THREE.BoxGeometry(0.13, 0.012, 0.07), slipM, x, 0.78, z, stool); sl.rotation.y = r; });
   stool.traverse(o => { o.userData.plStation = 'santa'; });
   // ---------- station 3: typewriter desk (code-breaker) ----------
   const desk = new THREE.Group(); desk.position.set(2.75, 0, 1.2); desk.rotation.y = -0.45; lab.add(desk);
@@ -133,9 +133,8 @@ export function buildPuzzleLab(g) {
       const portrait = innerWidth < innerHeight, dx = portrait ? 0 : 1.9;
       return portrait ? { from: new THREE.Vector3(0, 5.2, 13.5), at: new THREE.Vector3(0, 0.6, 0) } : { from: new THREE.Vector3(dx, 3.6, 11), at: new THREE.Vector3(dx, 1.6, 0) };
     },
-    stationWorld(id) { const o = stationPos[id]; if (!o) return null; o.updateMatrixWorld(true); return o.localToWorld(new THREE.Vector3(0, id === 'lab' ? 1.5 : 1.1, 0)); },
+    stationWorld(id) { const o = stationPos[id]; if (!o) return null; o.updateMatrixWorld(true); return o.localToWorld(new THREE.Vector3(id === 'santa' ? 0.1 : 0, { lab: 1.5, santa: 0.95 }[id] ?? 1.1, 0)); },
     update(t) {
-      slips.forEach((s, i) => { const p = (t * 0.22 + i / slips.length) % 1; s.position.set(Math.sin(i * 2.1 + t * 0.5) * 0.25 * p, 1.05 + p * 1.1, Math.cos(i * 1.7 + t * 0.4) * 0.25 * p); s.rotation.set(t + i, t * 0.7 + i, 0); s.material.opacity = 1; s.visible = p < 0.92; });
       tags.forEach((s, i) => { s.position.y = s.userData.y0 + Math.sin(t * 1.5 + i) * 0.02; });
     },
   };

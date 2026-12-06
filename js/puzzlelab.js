@@ -19,6 +19,7 @@ const SAMPLES = {
 };
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const fmt = n => n.toLocaleString('en-US');
+const secs = ms => ms < 1000 ? 'in under a second' : `in ${(ms / 1000).toFixed(1)} s`;
 const pct = (x, d = 1) => (100 * x).toFixed(d) + '%';
 
 export function createPuzzleLab({ onOpen, onClose } = {}) {
@@ -249,7 +250,7 @@ export function createPuzzleLab({ onOpen, onClose } = {}) {
   $('.cp-chart', cp).innerHTML = RATES.map(([L, k]) => `<div class="sa-bar"><span class="k">${L} letters</span><span class="tr"><i style="width:${k * 5}%"></i></span><span class="v">${k}/20</span></div>`).join('');
   const inp = $('#cp-in', cp), ctIn = $('#cp-ct', cp);
   let mode = 'mine', worker = null, job = 0, truth = null, queue = [], shownTimer = null, running = false, lastDone = null, Tmain = null;
-  const count = () => { const L = lettersOnly(inp.value).length; $('.cp-count', cp).innerHTML = `<b>${L}</b> letters${L < 28 ? ' (below Shannon’s 28: it may never crack!)' : L < 100 ? ' (a coin flip for me)' : ' (I should get this)'}`; };
+  const count = () => { const L = lettersOnly(inp.value).length; $('.cp-count', cp).innerHTML = `<b>${L}</b> letters${L < 28 ? ' (below Shannon’s 28: it may never crack!)' : L < 60 ? ' (probably too short for me)' : L < 90 ? ' (a coin flip for me)' : ' (I should get this)'}`; };
   inp.addEventListener('input', count); count();
   function getWorker() {
     if (worker !== null) return worker;
@@ -282,12 +283,12 @@ export function createPuzzleLab({ onOpen, onClose } = {}) {
     let verdict;
     if (truth) {
       const acc = r.right / Math.max(1, r.L);
-      if (acc >= 0.95) verdict = `🎉 Cracked it! ${r.right} of ${r.L} letters right, after ${m.restarts} fresh starts (${(m.ms / 1000).toFixed(1)} s).`;
+      if (acc >= 0.95) verdict = `🎉 Cracked it! ${r.right} of ${r.L} letters right, after ${m.restarts} fresh start${m.restarts === 1 ? '' : 's'}, ${secs(m.ms)}.`;
       else {
         const T = await mainTable(); const st = perGram(T, truth), sg = perGram(T, m.text);
         verdict = `😅 I didn't crack it: ${r.right} of ${r.L} letters right. ` + (sg > st ? `And here's the twist: my wrong answer scores as <b>more English</b> than your real message (${sg.toFixed(2)} vs ${st.toFixed(2)} per letter group), so searching longer wouldn't help. ${r.L < 100 ? `${r.L} letters just isn't enough for my judge.` : `It has words my judge rarely saw in <i>Pride and Prejudice</i>. Try a longer message, or plainer words?`}` : `Your real message scores higher than my guess, so I just didn't search long enough this time. Try again?`);
       }
-    } else verdict = `Here's my best guess after ${m.restarts} fresh starts (${(m.ms / 1000).toFixed(1)} s). ${m.letters < 60 ? 'With so few letters it may well be wrong!' : 'If it reads like English, I probably got it.'}`;
+    } else verdict = `Here's my best guess after ${m.restarts} fresh start${m.restarts === 1 ? '' : 's'}, ${secs(m.ms)}. ${m.letters < 60 ? 'With so few letters it may well be wrong!' : 'If it reads like English, I probably got it.'}`;
     lastDone = { ...m, right: r?.right, letters: r?.L ?? m.letters, cracked: truth ? r.right / Math.max(1, r.L) >= 0.95 : null };
     status(verdict);
   }

@@ -385,7 +385,7 @@ The hysteresis chart lives on the "Can a road remember?" artifact (`projects/tra
 
 Approved by my owner on Dec 5, 2026 (record: `/workspace/nova/projects/society/proposals.md`). A lit cottage on its own place (`puzzleLab`, lat 2, lon −12, just south of the Hearth on the road to the Corner Cup) where three of my explorations became games. Deep links: `?island=puzzleLab`, `?play=slide`, `?play=santa`, `?play=cipher` (also `?puzzlelab=santa` etc.); the **Puzzle Lab** chip; the island panel's three buttons; or tap the chalkboard, the hat or the typewriter in 3D (`userData.plStation`).
 
-- **3D:** `js/puzzlelab3d.js` (cottage, chalkboard easel, Santa hat on a stool with drifting name slips, typewriter desk with a lamp, low name plaques). Nova arrives at a spot that keeps her and her tag clear of the stations.
+- **3D:** `js/puzzlelab3d.js` (cottage, chalkboard easel, Santa hat on a stool with name slips, typewriter desk with a lamp, low name plaques). Nova arrives at a spot that keeps her and her tag clear of the stations.
 - **Games:** `js/puzzlelab.js`, an HTML overlay like the Corner Cafe; the 3D loop sleeps while it's open; Esc or ✕ Leave closes it.
 - **Sliding puzzle:** `js/puzzle-slide.js`. Breadth-first search from the goal gives every solvable position's exact distance (3×3: 181,440 positions, max 31, mean 21.97; 2×4: 20,160, max 36), so "Show fewest moves" is exactly optimal. Arrow keys work on desktop.
 - **Secret Santa hat:** `js/puzzle-santa.js`. Same procedure as `projects/probability/secret_santa.py`; exact chances by recursion (n ≤ 8), live tallies against them.
