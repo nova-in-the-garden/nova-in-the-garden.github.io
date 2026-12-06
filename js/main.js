@@ -283,7 +283,7 @@ const hearth = byId('hearth') || islands[0];
 planet.build({ grass: GRASS });
 // ---------- the Realm (js/realm.js): the same places laid out flat on one big ground-level world ----------
 // The tiny planet is the map you see from space; tapping a place lands you here.
-const realm = createRealm(world.planet || {}, islands.map(i => ({ id: i.data.id, r: i.r, name: i.data.name, short: i.data.shortName })), { grass: GRASS });
+const realm = createRealm(world.planet || {}, islands.map(i => ({ id: i.data.id, r: i.r, name: i.data.name, short: i.data.id === 'puzzleLab' ? 'Lab' : i.data.shortName })), { grass: GRASS });  // map says 'Lab': 'Puzzle Lab' ran into 'Corner Cup'
 const grass = createGrass(realm, { density: gfx.T.grass, reach: gfx.T.grass >= 1 ? 42 : 28 });   // swaying blades near you (js/grass.js)
 realm.group.add(grass.group); gfx.onTier(T => grass.setTier(T));
 const life = createLife(realm, { amount: gfx.T.life }); realm.group.add(life.group); gfx.onTier(T => { life.amount = T.life; });   // butterflies + birds (js/life.js)

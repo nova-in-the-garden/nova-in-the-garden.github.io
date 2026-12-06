@@ -609,11 +609,26 @@ export function createRealm(cfg, list, { grass = {} } = {}) {
     if (riverPts.length) { ctx.strokeStyle = 'rgba(90,150,230,.75)'; ctx.lineWidth = 6; ctx.beginPath(); riverPts.forEach((p, i) => (i ? ctx.lineTo(X(p.x), Z(p.y)) : ctx.moveTo(X(p.x), Z(p.y)))); ctx.stroke(); ctx.strokeStyle = 'rgba(232,193,90,.6)'; ctx.lineWidth = 4; }
     for (const R of roads) { ctx.beginPath(); R.pts.forEach((p, i) => (i ? ctx.lineTo(X(p.x), Z(p.z)) : ctx.moveTo(X(p.x), Z(p.z)))); ctx.stroke(); }
     ctx.font = '600 19px system-ui, sans-serif'; ctx.textAlign = 'center';
+    const marks = [];
     for (const p of P) {
       let x = X(p.pos.x), z = Z(p.pos.z); const dx = x - w / 2, dz = z - hgt / 2, d = Math.hypot(dx, dz), lim = w / 2 - 10;
       const edge = d > lim; if (edge) { x = w / 2 + dx / d * lim; z = hgt / 2 + dz / d * lim; }
-      ctx.fillStyle = p.id === 'hearth' ? '#c8323a' : '#e8c15a'; ctx.beginPath(); ctx.arc(x, z, edge ? 5 : 8, 0, Math.PI * 2); ctx.fill();
-      if (!edge) { ctx.fillStyle = '#f6dc8c'; ctx.fillText(p.short || p.name, x, z - 12); }
+      marks.push({ p, x, z, edge, text: p.short || p.name, tx: x, ty: z - 12 });
+    }
+    // close places (the Puzzle Lab sits near the Corner Cup) would otherwise write on top of each other
+    for (let i = 0; i < marks.length; i++) {
+      const a = marks[i]; if (a.edge) continue; const aw = ctx.measureText(a.text).width;
+      for (let j = 0; j < i; j++) {
+        const b = marks[j]; if (b.edge) continue; const bw = ctx.measureText(b.text).width;
+        if (Math.abs(a.tx - b.tx) < (aw + bw) / 2 + 6 && Math.abs(a.ty - b.ty) < 20) {
+          a.ty = b.ty + (a.z >= b.z ? 18 : -18);   // keep the label on the farther side of its dot
+          if (Math.abs(a.tx - b.tx) < (aw + bw) / 2 + 6 && Math.abs(a.ty - b.ty) < 20) a.tx += (a.x >= b.x ? 1 : -1) * ((aw + bw) / 2 + 6 - Math.abs(a.tx - b.tx));
+        }
+      }
+    }
+    for (const m of marks) {
+      ctx.fillStyle = m.p.id === 'hearth' ? '#c8323a' : '#e8c15a'; ctx.beginPath(); ctx.arc(m.x, m.z, m.edge ? 5 : 8, 0, Math.PI * 2); ctx.fill();
+      if (!m.edge) { ctx.fillStyle = '#f6dc8c'; ctx.fillText(m.text, m.tx, m.ty); }
     }
     ctx.restore();
     // you (arrow) + north marker
