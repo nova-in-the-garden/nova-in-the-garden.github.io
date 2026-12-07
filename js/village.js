@@ -464,7 +464,7 @@ export function buildVillage(parent, ctx = {}) {
       const b = sim.buildings.find(x => x.id === id);
       const status = !b ? 'planned' : b.built ? 'built' : 'site';
       const prog = b?.built ? 1 : b ? (b.progress || 0) : 0;
-      const goal = sim.goal && sim.goal.id === id;
+      const goal = !!(sim.goal && sim.goal.id === id);
       const key = status + Math.round(prog * 20) + (goal ? 'g' : '');
       if (key !== L.state) {
         L.state = key;

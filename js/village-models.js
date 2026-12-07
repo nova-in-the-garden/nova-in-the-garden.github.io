@@ -83,8 +83,8 @@ export function squirrel() {   // Fern, gatherer
   }
   mesh(new THREE.SphereGeometry(0.018, 6, 5), mat(0x2a1a10), 0, 0.35, 0.19, g);
   // the big bushy tail, a curl of overlapping puffs
-  const pts = [[0, 0.12, -0.16], [0, 0.22, -0.3], [0, 0.38, -0.34], [0, 0.52, -0.28], [0, 0.58, -0.16]];
-  pts.forEach(([x, y, z], i) => mesh(new THREE.SphereGeometry(0.085 + (i === 2 ? 0.02 : 0), 8, 6), mat(i % 2 ? 0xc0602e : 0xb4522a), x, y, z, g));
+  const pts = [[0, 0.14, -0.17, 0.09], [0, 0.25, -0.27, 0.11], [0, 0.38, -0.31, 0.125], [0, 0.51, -0.27, 0.115], [0, 0.6, -0.18, 0.1], [0, 0.63, -0.08, 0.075]];
+  pts.forEach(([x, y, z, r], i) => mesh(new THREE.SphereGeometry(r, 9, 7), mat(i % 2 ? 0xc0602e : 0xb4522a), x, y, z, g).scale.set(0.85, 1.15, 1));
   for (const sx of [-1, 1]) mesh(new THREE.SphereGeometry(0.05, 6, 5), fur, sx * 0.08, 0.04, 0.06, g).scale.set(0.8, 0.5, 1.5);
   return g;
 }
