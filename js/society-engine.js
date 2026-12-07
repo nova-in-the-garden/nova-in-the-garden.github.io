@@ -16,6 +16,8 @@ export const LEAVE_HOME = 117, BACK = 45;      // commuters leave 19:30, are bac
 export const COMMUTE_OFFSTAGE = 12;            // ticks each way on the road to the Hearth
 export const NEEDS = ['food', 'water', 'rest', 'warmth', 'fun', 'learning'];
 export const RES = ['wood', 'stone', 'berries', 'crops', 'water', 'knowledge'];
+export const VERSION = 2;          // save schema; migrate() upgrades older saves in place
+export const MAX_NEWCOMERS = 4;    // 5 founders + 4 newcomers = 9 (four huts' worth of beds)
 
 // where things are (village-local metres)
 export const SPOTS = {
@@ -32,6 +34,12 @@ export const LOTS = {
   woodshed: { pos: [-6.4, 3.6], door: [-5.1, 4.6] },
   hut2: { pos: [-1.8, -6.6], door: [-1.8, -4.9] },
   workshop: { pos: [3.6, -7.4], door: [3.6, -5.6] },
+  // phase 2
+  library: { pos: [-8.7, -0.4], door: [-7.0, 0.2] },
+  cellar: { pos: [7.3, -0.3], door: [5.95, 0.15] },
+  hut3: { pos: [-5.6, -10.3], door: [-4.9, -8.75] },
+  hut4: { pos: [0.6, -10.7], door: [0.5, -9.0] },
+  farm2: { pos: [7.8, -7.7], door: [5.75, -7.2] },
 };
 
 export const CATALOG = {
@@ -42,7 +50,26 @@ export const CATALOG = {
   farm: { name: 'Farm plot', cost: { wood: 3 }, work: 96, does: 'Four beds of crops: steadier food than wild berries' },
   woodshed: { name: 'Woodshed', cost: { wood: 5 }, work: 132, does: 'Dry firewood, so the hut fires last all night; +10 wood storage' },
   workshop: { name: 'Workshop', cost: { wood: 8, stone: 4 }, work: 360, unlock: 5, does: 'Builders work twice as fast; needed for bigger buildings' },
+  library: { name: 'Library', cost: { wood: 12, stone: 8 }, work: 432, unlock: 20, does: 'Villagers study here and spend the village\'s knowledge on upgrades, one at a time' },
+  cellar: { name: 'Root cellar', cost: { stone: 10, wood: 4 }, work: 288, research: 'cellar', does: 'Cool, dark storage: crops stop going soft and berries keep far longer; the store holds more food' },
 };
+// phase 2 (owner said yes 2026-12-07): buildings the planner may pick once the phase 1 plan is done
+export const PLANNED2 = [
+  { id: 'library', type: 'library' }, { id: 'cellar', type: 'cellar' },
+  { id: 'hut3', type: 'hut' }, { id: 'hut4', type: 'hut' }, { id: 'farm2', type: 'farm' },
+];
+// library research: knowledge is spent at the library, 2 per 2-hour session, in the order the planner picks.
+// Tier 2 is only offered once all of tier 1 is known.
+export const RESEARCH = {
+  cellar: { name: 'Cellar design', cost: 24, tier: 1, does: 'Unlocks the root cellar' },
+  warmth: { name: 'Warmer huts', cost: 30, tier: 1, does: 'Banked fires: a campfire log lasts 4.5 hours instead of 3, and hut fires last all night' },
+  tools: { name: 'Better tools', cost: 36, tier: 1, does: 'Every trip brings back more: +1 wood, +1 stone, +1 berry' },
+  rotation: { name: 'Crop rotation', cost: 36, tier: 1, does: 'Each ripe farm bed gives 6 crops instead of 4' },
+  festival: { name: 'Festival songs', cost: 60, tier: 2, does: 'Every seventh evening the whole village gathers at the campfire to sing (+40 fun each)' },
+  almanac: { name: 'Weather almanac', cost: 80, tier: 2, does: 'Knowing when frost comes: crops ripen a day sooner in every season' },
+  masonry: { name: 'Stone masonry', cost: 100, tier: 2, does: 'Builders work a quarter faster' },
+};
+const FESTIVAL_TICK = 108;   // 6 PM
 // the phase 1 plan the owner approved: which lot each planned building goes on
 export const PLANNED = [
   { id: 'well', type: 'well' }, { id: 'farm', type: 'farm' }, { id: 'woodshed', type: 'woodshed' },
@@ -56,6 +83,16 @@ export const RESIDENTS = [
   { id: 'pip', name: 'Pip', species: 'field mouse', job: 'gatherer', title: 'Gatherer; carries a lot for her size' },
   { id: 'juni', name: 'Juni', species: 'owl', job: 'librarian', title: 'Night-shift librarian and record keeper', night: true },
 ];
+// people who might hear about Hearthside and move in (phase 2). Who comes is the seeded generator's pick.
+export const NEWCOMERS = [
+  { id: 'hazel', name: 'Hazel', species: 'badger', job: 'mason', title: 'Stonemason; digs, hauls and stacks', bio: 'Came down from the hill quarries when she heard a village was short of stone. Hums while she works.' },
+  { id: 'clover', name: 'Clover', species: 'rabbit', job: 'farmer', title: 'Farmer; quick hands at planting time', bio: 'Grew up on a big warren farm and missed small fields. Thinks every bed can give one more crop.' },
+  { id: 'wren', name: 'Wren', species: 'wren', job: 'scholar', title: 'Scholar; reads fast and remembers everything', bio: 'A tiny songbird who followed the smell of old books. Happiest in the library, by day.' },
+  { id: 'moss', name: 'Moss', species: 'tortoise', job: 'builder', title: 'Builder; slow, steady, never drops a beam', bio: 'Has built barns in three valleys. Says a wall should outlast whoever built it.' },
+  { id: 'fern', name: 'Fern', species: 'red squirrel', job: 'gatherer', title: 'Gatherer; up a tree before you can blink', bio: 'Knows where every good log and berry is. Keeps a secret stash, but always shares.' },
+];
+const PROFILES = Object.fromEntries([...RESIDENTS, ...NEWCOMERS].map(r => [r.id, r]));
+export const profile = id => PROFILES[id];
 
 // ---------- small helpers ----------
 const clamp = (v, a = 0, b = 100) => Math.max(a, Math.min(b, v));
@@ -77,13 +114,37 @@ export const built = (s, id) => !!s.buildings.find(b => b.id === id && b.built);
 const hutIds = s => s.buildings.filter(b => b.type === 'hut' && b.built).map(b => b.id);
 const woodCap = s => 20 + (built(s, 'woodshed') ? 10 : 0);
 const CAPS = { stone: 20, berries: 30, crops: 40, water: 8 };
+export function caps(s) {
+  const c = built(s, 'cellar');
+  return { wood: woodCap(s), stone: CAPS.stone, berries: c ? 45 : CAPS.berries, crops: c ? 60 : CAPS.crops, water: CAPS.water, knowledge: Infinity };
+}
+export const researched = (s, k) => !!(s.research && s.research.done.includes(k));
 const food = s => s.stock.berries + s.stock.crops;
-function freshStats() { return { waterWalk: 0, hungry: 0, coldHut: 0, commute: 0, buildWork: 0, gathered: { wood: 0, stone: 0, berries: 0, crops: 0, water: 0, knowledge: 0 }, eaten: 0, firewood: 0 }; }
+const farmOf = bed => (bed < 4 ? 'farm' : 'farm2');
+function freshStats() { return { waterWalk: 0, hungry: 0, coldHut: 0, commute: 0, outdoors: 0, buildWork: 0, gathered: { wood: 0, stone: 0, berries: 0, crops: 0, water: 0, knowledge: 0 }, eaten: 0, firewood: 0, spoiled: 0, researched: 0 }; }
+// places a worn footpath can run between (village-local metres)
+export function places() {
+  const p = { campfire: SPOTS.campfire, store: SPOTS.stockpile, books: SPOTS.bookcrate, grove: SPOTS.grove, rocks: SPOTS.rocks, pond: SPOTS.pond, road: SPOTS.road };
+  for (const [id, L] of Object.entries(LOTS)) if (id !== 'campfire') p[id] = L.door;
+  return p;
+}
+const PLACES = places();
+function nearestPlace(x, z, within = 2.6) {
+  let best = null, bd = within;
+  for (const [id, q] of Object.entries(PLACES)) { const d = Math.hypot(q[0] - x, q[1] - z); if (d < bd) { bd = d; best = id; } }
+  return best;
+}
+function wearPath(s, v, spot) {
+  const a = nearestPlace(v.x, v.z), b = nearestPlace(spot[0], spot[1]);
+  if (!a || !b || a === b || dist(PLACES[a], PLACES[b]) < 3) return;
+  const key = a < b ? `${a}|${b}` : `${b}|${a}`;
+  s.wear[key] = r1((s.wear[key] || 0) + 1);
+}
 
 // ---------- a new village (day 0) ----------
 export function createVillage({ seed = 112126, date = '2026-12-01' } = {}) {
   const s = {
-    version: 1, name: 'Hearthside Village', seed, rng: seed >>> 0, day: 0, tick: 0, date, season: seasonOf(date),
+    version: VERSION, name: 'Hearthside Village', seed, rng: seed >>> 0, day: 0, tick: 0, date, season: seasonOf(date),
     stock: { wood: 8, stone: 2, berries: 6, crops: 0, water: 4, knowledge: 0 },
     fire: 18,                                // campfire fuel, ticks
     grove: 60, bushes: 10,                   // wood standing in the grove; berries on the bushes
@@ -99,7 +160,10 @@ export function createVillage({ seed = 112126, date = '2026-12-01' } = {}) {
       const [x, z] = away ? SPOTS.road : LOTS.hut1.door;
       return { id: r.id, home, x, z, away, asleep: !r.night, needs: { food: 80, water: 75, rest: r.night ? 70 : 90, warmth: 70, fun: 60, learning: 50 }, task: null, carry: null, doing: away ? 'At home at the Hearth' : (r.night ? 'Awake: the night shift' : 'Asleep'), why: '' };
     }),
-    farm: null,                              // [{ planted: day, ready: day } | null] x4 once built
+    farm: null,                              // [{ planted: day, ready: day } | null] x4 once built (x8 with a second plot)
+    research: { done: [], current: null, progress: 0 },
+    arrivals: { good: 0, last: null, due: null, count: 0 },
+    wear: {},                                // footpath wear between places: trips, fading 15% a day
     stats: freshStats(), lastStats: null,
     log: [{ day: 0, text: 'We founded Hearthside Village: a campfire, one hut and a berry patch. Nobody knows yet what we need most, so today we just live and keep count.' }],
   };
@@ -108,8 +172,8 @@ export function createVillage({ seed = 112126, date = '2026-12-01' } = {}) {
 }
 
 // ---------- needs ----------
-function isNight(s, v) { const R = RESIDENTS.find(r => r.id === v.id); const t = s.tick; return R.night ? (t >= OWL_SLEEP && t < OWL_WAKE) : (t >= BEDTIME || t < WAKE); }
-function commuting(s, v) { return RESIDENTS.find(r => r.id === v.id).commuter && !v.home; }
+function isNight(s, v) { const R = profile(v.id); const t = s.tick; return R.night ? (t >= OWL_SLEEP && t < OWL_WAKE) : (t >= BEDTIME || t < WAKE); }
+function commuting(s, v) { return !!profile(v.id).commuter && !v.home; }
 
 function decay(s, v) {
   if (v.away) return;
@@ -120,7 +184,7 @@ function decay(s, v) {
   const hut = v.asleep && v.home ? s.buildings.find(b => b.id === v.home) : null;
   if (hut) { if (hut.heatUntil != null && hutWarm(s, hut)) loss = -1.4; else { loss *= 0.5; } }
   else if (dist([v.x, v.z], SPOTS.campfire) < 2.2 && s.fire > 0) loss = -0.4;
-  else if (v.asleep) loss *= 1.6;          // sleeping out in the open
+  else if (v.asleep) { loss *= 1.6; if (!commuting(s, v)) s.stats.outdoors++; }   // sleeping out in the open
   n.warmth -= loss;
   if (v.asleep) n.rest += hut ? 2.2 : 1.1;
   for (const key of NEEDS) n[key] = clamp(n[key]);
@@ -156,52 +220,85 @@ function needAction(s, v) {
   if (n.warmth < 45 && s.fire > 0) add('warmth', SPOTS.campfire, { kind: 'warm', work: 2 }, `Warmth was ${fmt(n.warmth)} (it's ${s.season}). The campfire is lit.`);
   if (n.rest < 22) add('rest', [v.x, v.z], { kind: 'nap', work: 6 }, `Rest was ${fmt(n.rest)}: a nap right here.`);
   if (n.fun < 35) add('fun', v.id === 'lorenz' ? SPOTS.pond : SPOTS.campfire, { kind: 'play', work: 2 }, `Fun was ${fmt(n.fun)}. ${v.id === 'lorenz' ? 'A paddle in the pond.' : 'Stories by the campfire.'}`);
-  if (n.learning < 30) add('learning', SPOTS.bookcrate, { kind: 'read', work: 3 }, `Learning was ${fmt(n.learning)}: a book from Nova's crate.`);
+  if (n.learning < 30) {
+    if (built(s, 'library')) add('learning', LOTS.library.door, { kind: 'read', work: 3 }, `Learning was ${fmt(n.learning)}: a book from the library.`);
+    else add('learning', SPOTS.bookcrate, { kind: 'read', work: 3 }, `Learning was ${fmt(n.learning)}: a book from Nova's crate.`);
+  }
   opts.sort((a, b) => b.score - a.score || NEEDS.indexOf(a.need) - NEEDS.indexOf(b.need));
   return opts[0] || null;
 }
 
+function claimed(s, v, kind, bed) { return s.villagers.some(o => o !== v && o.task && o.task.kind === kind && o.task.bed === bed); }
+function studyAction(s, v, why) {
+  // at the library with an upgrade being researched (and knowledge to spend): research; otherwise study (+knowledge)
+  if (built(s, 'library')) {
+    const R = s.research && s.research.current && RESEARCH[s.research.current];
+    if (R && s.stock.knowledge > 0) return { spot: LOTS.library.door, task: { kind: 'research', work: 12 }, why: `${why} The library is researching ${R.name.toLowerCase()} (${s.research.progress} of ${R.cost} knowledge spent).` };
+    return { spot: LOTS.library.door, task: { kind: 'study', work: 24 }, why: `${why} Studying in the library adds 2 knowledge a session.` };
+  }
+  return { spot: SPOTS.bookcrate, task: { kind: 'study', work: 24 }, why: `${why} Studying adds to the village's knowledge.` };
+}
+function farmAction(s, v) {
+  if (!s.farm) return null;
+  const ripe = s.farm.findIndex((b, i) => b && b.ready <= s.day && !claimed(s, v, 'harvest', i));
+  if (ripe >= 0) return { spot: LOTS[farmOf(ripe)].door, task: { kind: 'harvest', bed: ripe, work: 2 }, why: `Bed ${ripe + 1} is ripe.` };
+  const empty = s.farm.findIndex((b, i) => !b && !claimed(s, v, 'plant', i));
+  if (empty >= 0) return { spot: LOTS[farmOf(empty)].door, task: { kind: 'plant', bed: empty, work: 2 }, why: `Bed ${empty + 1} is empty: planting.` };
+  return null;
+}
+
 function jobAction(s, v) {
   const site = s.site, spotOf = id => LOTS[id].door;
-  const g = s.goal;
+  const g = s.goal, cap = caps(s);
   const need = r => g ? Math.max(0, (CATALOG[g.type].cost[r] || 0) - (s.stock[r] || 0)) : 0;
   const woodLow = s.stock.wood < Math.min(woodCap(s), 10 + need('wood'));
   const goWood = why => ({ spot: SPOTS.grove, task: { kind: 'chop', work: 3 }, why });
   const goStone = why => ({ spot: SPOTS.rocks, task: { kind: 'quarry', work: 5 }, why });
   const build = why => ({ spot: spotOf(site.id), task: { kind: 'build', work: 6 }, why });
-  if (v.id === 'nova') {
+  const job = profile(v.id).job;
+  if (job === 'builder') {
     if (site) return build(`My job is building, and the ${CATALOG[site.type].name.toLowerCase()} is ${Math.round(site.done / site.work * 100)}% done.`);
     if (need('stone') > 0) return goStone(`We're saving for the ${CATALOG[g.type].name.toLowerCase()} and need ${need('stone')} more stone.`);
     if (need('wood') > 0 || s.stock.wood < 6) return goWood(need('wood') > 0 ? `We're saving for the ${CATALOG[g.type].name.toLowerCase()} and need ${need('wood')} more wood.` : `Only ${s.stock.wood} wood left for the fires.`);
     if (s.stock.stone < 6) return goStone('Nothing to build right now, so I\'m putting stone by for the next thing.');
-    return { spot: SPOTS.bookcrate, task: { kind: 'study', work: 24 }, why: 'Nothing urgent: I\'m studying, which adds to the village\'s knowledge.' };
+    return studyAction(s, v, 'Nothing urgent.');
   }
-  if (v.id === 'pip') {
+  if (job === 'mason') {
+    if (s.stock.stone < Math.min(cap.stone, 8 + need('stone'))) return goStone(need('stone') > 0 ? `The ${CATALOG[g.type].name.toLowerCase()} needs ${need('stone')} more stone, and stone is my trade.` : `Stone is my trade; the pile has ${s.stock.stone}.`);
+    if (site) return build(`The stone pile is healthy (${s.stock.stone}), so I'm laying it on the ${CATALOG[site.type].name.toLowerCase()}.`);
+    if (s.stock.stone < cap.stone) return goStone('Filling the stone pile for whatever comes next.');
+    if (woodLow) return goWood(`The stone pile is full; wood is low (${s.stock.wood}).`);
+    return { spot: SPOTS.campfire, task: { kind: 'idle', work: 3 }, why: 'The stone pile is full: a sit by the fire.' };
+  }
+  if (job === 'gatherer') {
     if (site && s.stock.wood >= 6) return build(`The ${CATALOG[site.type].name.toLowerCase()} needs hands and there's enough wood in the store (${s.stock.wood}).`);
     if (need('stone') > 0 && s.stock.wood >= 10) return goStone(`Wood is fine (${s.stock.wood}); the plan still needs ${need('stone')} stone.`);
     if (s.stock.wood < woodCap(s)) return goWood(woodLow ? `Wood is low (${s.stock.wood}); the fires burn about 8 a day.` : 'Gathering is my job: filling the woodpile.');
+    if (s.bushes >= 2 && s.stock.berries < cap.berries - 3) return { spot: LOTS.berries.door, task: { kind: 'pick', work: 2 }, why: 'The woodpile is full, so I\'m picking berries.' };
     return { spot: SPOTS.campfire, task: { kind: 'idle', work: 3 }, why: 'The woodpile is full, so a rest by the fire.' };
   }
-  if (v.id === 'bramble') {
-    if (s.farm) {
-      const empty = s.farm.findIndex(b => !b), ripe = s.farm.findIndex(b => b && b.ready <= s.day);
-      if (ripe >= 0) return { spot: LOTS.farm.door, task: { kind: 'harvest', bed: ripe, work: 2 }, why: `Bed ${ripe + 1} is ripe.` };
-      if (empty >= 0) return { spot: LOTS.farm.door, task: { kind: 'plant', bed: empty, work: 2 }, why: `Bed ${empty + 1} is empty: planting.` };
-    }
+  if (job === 'farmer') {
+    const f = farmAction(s, v); if (f) return f;
     if (s.bushes >= 2 && s.stock.berries < 20) return { spot: LOTS.berries.door, task: { kind: 'pick', work: 2 }, why: `There are ${s.bushes} berries on the bushes and ${food(s)} food in the store.` };
     if (site) return build('Nothing to pick, so I\'m helping build.');
     if (need('stone') > 0) return goStone(`The bushes are bare; the plan needs ${need('stone')} stone.`);
     return { spot: LOTS.berries.door, task: { kind: 'tend', work: 4 }, why: 'Waiting for the berries to come back, and tending the bushes.' };
   }
-  if (v.id === 'lorenz') {
+  if (job === 'water') {
     if (!built(s, 'well') && s.stock.water < CAPS.water) return { spot: SPOTS.pond, task: { kind: 'fetch', work: 1 }, why: `The barrel has ${s.stock.water} of ${CAPS.water}. No well yet, so I carry water from the pond.` };
     if (s.tick >= 72 && s.tick < 84) return { spot: SPOTS.pond, task: { kind: 'nap', work: 6 }, why: 'Noon nap by the pond. It\'s tradition.' };
+    if (built(s, 'well') && s.farm) {   // watering: a watered bed ripens a day sooner
+      const bed = s.farm.findIndex((b, i) => b && !b.watered && b.ready - s.day >= 2 && !claimed(s, v, 'water', i));
+      if (bed >= 0) return { spot: LOTS.well.door, task: { kind: 'fill', bed, work: 1 }, why: `Bed ${bed + 1} hasn't been watered. A watered bed ripens a day sooner, so I fill a bucket at the well.` };
+    }
     if (s.bushes >= 2 && s.stock.berries < 12) return { spot: LOTS.berries.door, task: { kind: 'pick', work: 2 }, why: 'The water is sorted, so I help pick berries.' };
     if (site) return build('The water is sorted, so I\'m helping build.');
     return { spot: SPOTS.pond, task: { kind: 'play', work: 4 }, why: 'Water is sorted. Paddling.' };
   }
-  if (v.id === 'juni') {
-    return { spot: SPOTS.bookcrate, task: { kind: 'study', work: 24 }, why: 'Night shift: reading and keeping the village records (knowledge).' };
+  if (job === 'librarian') return studyAction(s, v, 'Night shift: reading and keeping the village records.');
+  if (job === 'scholar') {
+    if (!built(s, 'library') && site) return build('There\'s no library yet, so I\'m helping build.');
+    return studyAction(s, v, 'Study is my job.');
   }
   return null;
 }
@@ -213,7 +310,7 @@ function bedFor(s, v) {
 }
 
 function choose(s, v) {
-  const R = RESIDENTS.find(r => r.id === v.id);
+  const R = profile(v.id);
   // commuters without a bed here walk home to the Hearth in the evening
   if (commuting(s, v) && (s.tick >= LEAVE_HOME || s.tick < BACK)) {
     return { spot: SPOTS.road, task: { kind: 'gohome', work: 1 }, why: 'Evening: no bed in the village yet, so it\'s the long road home to the Hearth.' };
@@ -245,17 +342,30 @@ function finish(s, v, task) {
     case 'nap': n.rest += 14; break;
     case 'play': n.fun += 30; break;
     case 'read': n.learning += 25; break;
-    case 'study': { n.learning += 12; const k = v.id === 'juni' ? 1 : 1; s.stock.knowledge += k; st.gathered.knowledge += k; break; }
+    case 'study': { n.learning += 12; const k = built(s, 'library') ? 2 : 1; s.stock.knowledge += k; st.gathered.knowledge += k; break; }
+    case 'research': {
+      n.learning += 10; const R = s.research.current && RESEARCH[s.research.current]; if (!R) break;
+      const k = Math.min(2, s.stock.knowledge, R.cost - s.research.progress);
+      s.stock.knowledge -= k; s.research.progress += k; st.researched += k;
+      if (s.research.progress >= R.cost) completeResearch(s);
+      break;
+    }
     case 'chop': {
-      const k = Math.min(v.id === 'pip' ? 3 : 2, s.grove, woodCap(s) - s.stock.wood);
+      const k = Math.min((profile(v.id).job === 'gatherer' ? 3 : 2) + (researched(s, 'tools') ? 1 : 0), s.grove, woodCap(s) - s.stock.wood);
       if (k > 0) { s.grove -= k; v.carry = { res: 'wood', n: k }; } break;
     }
-    case 'quarry': { const k = Math.min(1, CAPS.stone - s.stock.stone); if (k > 0) v.carry = { res: 'stone', n: k }; break; }
-    case 'pick': { const k = Math.min(3, s.bushes, CAPS.berries - s.stock.berries); if (k > 0) { s.bushes -= k; s.stock.berries += k; st.gathered.berries += k; } break; }
+    case 'quarry': { const k = Math.min(researched(s, 'tools') ? 2 : 1, CAPS.stone - s.stock.stone); if (k > 0) v.carry = { res: 'stone', n: k }; break; }
+    case 'pick': { const k = Math.min(researched(s, 'tools') ? 4 : 3, s.bushes, caps(s).berries - s.stock.berries); if (k > 0) { s.bushes -= k; v.carry = { res: 'berries', n: k }; } break; }
+    case 'fill': {   // a full bucket from the well, carried to the farm bed
+      const bed = s.farm && s.farm[task.bed];
+      if (bed && !bed.watered) { v.task = { kind: 'water', bed: task.bed, spot: LOTS[farmOf(task.bed)].door, work: 2, why: `Carrying a bucket from the well to bed ${task.bed + 1}.`, label: 'Carrying a bucket of water' }; v.doing = v.task.label; v.why = v.task.why; return; }
+      break;
+    }
+    case 'water': { const bed = s.farm && s.farm[task.bed]; if (bed && !bed.watered) { bed.watered = true; bed.ready = Math.max(s.day + 1, bed.ready - 1); } break; }
     case 'fetch': v.carry = { res: 'water', n: Math.min(4, CAPS.water - s.stock.water) }; break;
-    case 'stoke': if (s.stock.wood > 0) { s.stock.wood--; s.fire += 18; st.firewood++; n.warmth += 30; } break;
-    case 'plant': if (s.farm && !s.farm[task.bed]) s.farm[task.bed] = { planted: s.day, ready: s.day + GROW_DAYS[s.season] }; break;
-    case 'harvest': if (s.farm && s.farm[task.bed] && s.farm[task.bed].ready <= s.day) { s.farm[task.bed] = null; const k = Math.min(4, CAPS.crops - s.stock.crops); s.stock.crops += k; st.gathered.crops += k; } break;
+    case 'stoke': if (s.stock.wood > 0) { s.stock.wood--; s.fire += logBurn(s); st.firewood++; n.warmth += 30; } break;
+    case 'plant': if (s.farm && !s.farm[task.bed]) s.farm[task.bed] = { planted: s.day, ready: s.day + Math.max(2, GROW_DAYS[s.season] - (researched(s, 'almanac') ? 1 : 0)) }; break;
+    case 'harvest': if (s.farm && s.farm[task.bed] && s.farm[task.bed].ready <= s.day) { s.farm[task.bed] = null; const k = Math.min(researched(s, 'rotation') ? 6 : 4, caps(s).crops - s.stock.crops); if (k > 0) v.carry = { res: 'crops', n: k }; } break;
     case 'gohome': v.away = true; v.asleep = false; v.task = null; v.doing = 'At home at the Hearth'; st.commute += COMMUTE_OFFSTAGE; return;
     default: break;
   }
@@ -277,6 +387,7 @@ const LABEL = {
   quarry: () => 'Quarrying stone', pick: () => 'Picking berries', fetch: () => 'Fetching water from the pond', stoke: () => 'Stoking the campfire',
   plant: () => 'Planting', harvest: () => 'Harvesting', tend: () => 'Tending the berry bushes', idle: () => 'Resting by the fire',
   build: () => 'Building', sleep: () => 'Going to bed', gohome: () => 'Walking home to the Hearth', deliver: t => `Carrying ${t.n} ${t.res}`,
+  research: () => 'Researching in the library', fill: () => 'Filling a bucket at the well', water: () => 'Watering the farm', arrive: () => 'Arriving in Hearthside',
 };
 
 function act(s, v) {
@@ -304,6 +415,7 @@ function act(s, v) {
     const spot = [Math.round((c.spot[0] + Math.cos(a) * rr) * 100) / 100, Math.round((c.spot[1] + Math.sin(a) * rr) * 100) / 100];
     const work = c.task.work + (c.task.work >= 3 && rand(s) < 0.3 ? 1 : 0);   // a little seeded variety
     v.task = { ...c.task, work, spot, why: c.why };
+    wearPath(s, v, spot);
     v.why = c.why; v.doing = (LABEL[c.task.kind] || (() => c.task.kind))(c.task);
   }
   const t = v.task, d = dist([v.x, v.z], t.spot);
@@ -316,14 +428,14 @@ function act(s, v) {
     return;
   }
   if (t.kind === 'deliver') {
-    s.stock[t.res] += t.n; st.gathered[t.res] += t.n; v.task = null;
-    if (t.res === 'wood') s.stock.wood = Math.min(s.stock.wood, woodCap(s));
+    const room = Math.max(0, caps(s)[t.res] - s.stock[t.res]), k = Math.min(t.n, room);
+    s.stock[t.res] += k; st.gathered[t.res] += k; v.task = null;
     return act(s, v);   // dropped it off: straight on to the next thing
   }
   if (t.kind === 'sleep') { v.asleep = true; v.task = null; v.doing = 'Asleep'; return; }
   if (t.kind === 'build') {
     if (!s.site) { v.task = null; return; }
-    const rate = built(s, 'workshop') ? 2 : 1;
+    const rate = (built(s, 'workshop') ? 2 : 1) * (researched(s, 'masonry') ? 1.25 : 1);
     s.site.done += rate; st.buildWork += rate; v.needs.learning = clamp(v.needs.learning + 0.5);
     if (s.site.done >= s.site.work) completeSite(s);
   }
@@ -332,15 +444,16 @@ function act(s, v) {
 }
 
 // ---------- fires, huts, regrowth ----------
+const logBurn = s => (researched(s, 'warmth') ? 27 : 18);   // ticks one campfire log lasts
 function fires(s) {
   const awake = s.tick >= WAKE && s.tick < BEDTIME + 6;
   if (s.fire > 0) s.fire--;
-  if (awake && s.fire <= 0 && s.stock.wood > 0) { s.stock.wood--; s.fire = 18; s.stats.firewood++; }   // someone always tosses a log on
+  if (awake && s.fire <= 0 && s.stock.wood > 0) { s.stock.wood--; s.fire = logBurn(s); s.stats.firewood++; }   // someone always tosses a log on
   if (s.tick === BEDTIME) {
     for (const id of hutIds(s)) {
       const hut = s.buildings.find(b => b.id === id); const sleepers = s.villagers.filter(v => v.home === id).length;
       if (!sleepers) { hut.heatUntil = -1; continue; }
-      if (s.stock.wood > 0) { s.stock.wood--; s.stats.firewood++; hut.heatUntil = built(s, 'woodshed') ? 'night' : 18; }
+      if (s.stock.wood > 0) { s.stock.wood--; s.stats.firewood++; hut.heatUntil = built(s, 'woodshed') || researched(s, 'warmth') ? 'night' : 18; }
       else hut.heatUntil = -1;
     }
   }
@@ -358,17 +471,98 @@ function completeSite(s) {
   b.built = true; b.day = s.day; delete b.progress;
   s.site = null; s.stock.knowledge += 2; s.stats.gathered.knowledge += 2;
   let extra = '';
-  if (site.type === 'farm') s.farm = [null, null, null, null];
+  if (site.type === 'farm') s.farm = s.farm ? s.farm.concat([null, null, null, null]) : [null, null, null, null];
   if (site.type === 'hut') {
     b.heatUntil = -1;
     const homeless = s.villagers.filter(v => !v.home).slice(0, CATALOG.hut.beds);
     homeless.forEach(v => { v.home = site.id; });
-    if (homeless.length) extra = ` ${homeless.map(v => RESIDENTS.find(r => r.id === v.id).name).join(' and ')} move in, so no more long walks home every night.`;
+    const commuters = homeless.some(v => profile(v.id).commuter);
+    if (homeless.length) extra = ` ${homeless.map(v => profile(v.id).name).join(' and ')} ${homeless.length > 1 ? 'move' : 'moves'} in, so ${commuters ? 'no more long walks home every night' : 'no more nights out by the campfire'}.`;
   }
+  if (site.type === 'library') extra = ' The village can finally spend its knowledge: research starts tonight.';
+  if (site.type === 'cellar') extra = ' Food goes down into the cool dark now: crops stop going soft, and the store holds more.';
   if (site.type === 'well') extra = ' Lorenz can retire from carrying water.';
   if (site.type === 'workshop') extra = ' Building is now twice as fast.';
   s.events.push({ kind: 'built', id: site.id });
-  s.log.push({ day: s.day, tick: s.tick, text: `Finished the ${CATALOG[site.type].name.toLowerCase()} at ${clock(s.tick)}.${extra}` });
+  s.log.push({ day: s.day, tick: s.tick, text: `Finished the ${buildingName(site.id, site.type)} at ${clock(s.tick)}.${extra}` });
+}
+const ORD = { hut2: 'second', hut3: 'third', hut4: 'fourth', farm2: 'second' };
+export function buildingName(id, type = (LOTS[id] && id.replace(/\d+$/, '')) || id) {
+  const n = CATALOG[type] ? CATALOG[type].name.toLowerCase() : id;
+  return ORD[id] ? `${ORD[id]} ${n}` : n;
+}
+
+// ---------- the library: research ----------
+export function researchOptions(s, st = s.lastStats || freshStats()) {
+  const pop = s.villagers.length, out = [];
+  const tier1 = Object.entries(RESEARCH).every(([id, R]) => R.tier > 1 || s.research.done.includes(id));
+  for (const [id, R] of Object.entries(RESEARCH)) {
+    if (s.research.done.includes(id) || (R.tier > 1 && !tier1)) continue;
+    let score = 0, why = '';
+    if (id === 'cellar') { score = 1.5 + st.spoiled + st.hungry / 6; why = `${st.spoiled ? `${st.spoiled} food went soft in the open store yesterday, and ` : ''}winter crops come in lumps, so food needs somewhere to keep`; }
+    if (id === 'warmth') { score = st.firewood / 4 + st.coldHut / 6; why = `the fires burned ${st.firewood} wood yesterday`; }
+    if (id === 'tools') { const g = s.goal && CATALOG[s.goal.type]; const short = g ? Object.entries(g.cost).reduce((a, [r, n]) => a + Math.max(0, n - (s.stock[r] || 0)), 0) : 0; score = 1 + short / 3; why = short ? `we're still ${short} short for the ${buildingName(s.goal.id, s.goal.type)}, and every trip brings back too little` : 'every trip to the grove and the rocks brings back too little'; }
+    if (id === 'festival') { const h = happiness(s) ?? 70; score = 0.5 + Math.max(0, 80 - h) / 5; why = `happiness is ${h}, and a village that sings together is happier`; }
+    if (id === 'almanac') { const hist = s.history || [], gap = hist.length ? hist.reduce((a, x) => a + x.eaten - x.grown, 0) / hist.length : 0; score = 0.6 + Math.max(0, gap); why = `crops take ${GROW_DAYS[s.season]} days to ripen in ${s.season}`; }
+    if (id === 'masonry') { score = 0.4; why = 'every future building goes up a quarter faster'; }
+    if (id === 'rotation') { score = 0.5 + st.hungry / 6 + Math.max(0, pop - 5) * 0.5; why = `${pop} mouths to feed${st.hungry ? ` and ${r1(st.hungry / 6)} hungry hours yesterday` : ''}`; }
+    out.push({ id, name: R.name, score: r1(score), why, cost: R.cost });
+  }
+  out.sort((a, b) => b.score - a.score || Object.keys(RESEARCH).indexOf(a.id) - Object.keys(RESEARCH).indexOf(b.id));
+  return out;
+}
+function planResearch(s) {
+  if (!built(s, 'library') || s.research.current) return;
+  const top = researchOptions(s)[0]; if (!top) return;
+  s.research.current = top.id; s.research.progress = 0;
+  s.log.push({ day: s.day, tick: s.tick, text: `The library starts researching ${top.name.toLowerCase()} (${top.cost} knowledge), because ${top.why}. ${RESEARCH[top.id].does}.` });
+}
+function completeResearch(s) {
+  const id = s.research.current, R = RESEARCH[id];
+  s.research.done.push(id); s.research.current = null; s.research.progress = 0;
+  s.events.push({ kind: 'researched', id });
+  s.log.push({ day: s.day, tick: s.tick, text: `Research done: ${R.name.toLowerCase()}. ${R.does}.` });
+  planResearch(s);
+}
+
+export const festivalDay = s => researched(s, 'festival') && s.day % 7 === 0;
+function festival(s) {
+  const here = s.villagers.filter(v => !v.away && !v.asleep);
+  for (const v of here) v.needs.fun = clamp(v.needs.fun + 40);
+  s.events.push({ kind: 'festival' });
+  s.log.push({ day: s.day, tick: s.tick, text: `Festival night: ${here.length} villagers sang round the campfire.` });
+}
+
+// ---------- newcomers ----------
+function bedsFree(s) {
+  let free = 0;
+  for (const id of hutIds(s)) free += Math.max(0, CATALOG.hut.beds - s.villagers.filter(v => v.home === id && !profile(v.id).night).length);
+  return free;
+}
+export function arrivalCheck(s, st = s.lastStats) {
+  // checked at the end of each day: good days in a row bring the next newcomer
+  const pop = s.villagers.length, h = happiness(s) ?? 0, f = food(s);
+  const homeless = s.villagers.filter(v => !v.home && !profile(v.id).commuter).length;
+  const reasons = [];
+  if (s.arrivals.count >= MAX_NEWCOMERS) reasons.push('the village is full for now');
+  if (!built(s, 'hut2')) reasons.push('the founders still have no beds');
+  if (f < pop * 2) reasons.push(`food in store is ${f} (wants ${pop * 2}, 2 per villager)`);
+  if (h < 68) reasons.push(`happiness is ${h} (wants 68)`);
+  if (st && st.hungry >= 6) reasons.push('someone went hungry');
+  if (homeless) reasons.push('someone is still sleeping out by the campfire');
+  return { ok: !reasons.length, reasons, pop, food: f, happiness: h };
+}
+function arriveNewcomer(s) {
+  const taken = new Set(s.villagers.map(v => v.id));
+  const pool = NEWCOMERS.filter(r => !taken.has(r.id)); if (!pool.length) return;
+  const R = pool[Math.floor(rand(s) * pool.length)];
+  const free = hutIds(s).find(id => s.villagers.filter(v => v.home === id && !profile(v.id).night).length < CATALOG.hut.beds) || null;
+  const [x, z] = SPOTS.road;
+  s.villagers.push({ id: R.id, home: free, x, z, away: false, asleep: false, arrived: s.day, needs: { food: 70, water: 65, rest: 70, warmth: 60, fun: 70, learning: 55 }, task: null, carry: null, doing: 'Arriving in Hearthside', why: 'Just walked in from the road with everything they own in one bag.' });
+  s.arrivals.count++; s.arrivals.last = s.day; s.arrivals.due = null; s.arrivals.good = 0;
+  const she = ['hazel', 'clover', 'wren', 'fern'].includes(R.id) ? ['She', 'her'] : ['He', 'his'];
+  s.events.push({ kind: 'arrived', id: R.id });
+  s.log.push({ day: s.day, tick: s.tick, text: `A newcomer! ${R.name} the ${R.species} walked in from the road at ${clock(s.tick)}. ${R.bio} ${she[0]}'ll work as our ${R.job}. ${free ? `${she[0]} takes the spare bed in the ${buildingName(free, 'hut')}.` : `There's no bed free, so ${she[1]} first nights are out by the campfire.`}` });
 }
 
 // ---------- deciding what to build ----------
@@ -376,7 +570,8 @@ function completeSite(s) {
 export function shortfalls(s, st = s.lastStats) {
   if (!st) return [];
   const out = [];
-  const open = PLANNED.filter(p => !s.buildings.find(b => b.id === p.id && b.built) && !(s.site && s.site.id === p.id));
+  const isOpen = p => !s.buildings.find(b => b.id === p.id && b.built) && !(s.site && s.site.id === p.id);
+  const open = PLANNED.filter(isOpen);
   for (const p of open) {
     let hours = 0, why = '';
     if (p.type === 'well') { hours = st.waterWalk / 6; why = `${r1(hours)} hours went on walking to the pond for water yesterday`; }
@@ -384,10 +579,38 @@ export function shortfalls(s, st = s.lastStats) {
     if (p.type === 'woodshed') { hours = st.coldHut / 6; why = `yesterday there were ${r1(hours)} sleeper-hours in a hut whose fire had gone out before dawn`; }
     if (p.type === 'hut') { hours = st.commute / 6; why = `Nova and Lorenz spent ${r1(hours)} hours yesterday walking to and from the Hearth`; }
     if (p.type === 'workshop') { hours = 1.5 + open.length * 0.25; why = 'every build after it goes twice as fast'; }
-    const c = CATALOG[p.type]; const locked = c.unlock && s.stock.knowledge < c.unlock;
+    const c = CATALOG[p.type]; const locked = !!(c.unlock && s.stock.knowledge < c.unlock);
     out.push({ id: p.id, type: p.type, hours: r1(hours), why, locked, unlock: c.unlock || 0 });
   }
-  out.sort((a, b) => (a.locked - b.locked) || b.hours - a.hours || PLANNED.findIndex(p => p.id === a.id) - PLANNED.findIndex(p => p.id === b.id));
+  if (!open.length) {   // phase 2: the phase 1 plan is all built
+    const pop = s.villagers.length;
+    const homeless = s.villagers.filter(v => !v.home && !profile(v.id).commuter).length;
+    const hist = s.history || [], avg = k => hist.length ? hist.reduce((a, x) => a + x[k], 0) / hist.length : 0;
+    let hutSeen = false;
+    for (const p of PLANNED2.filter(isOpen)) {
+      let hours = 0, why = '', locked = false, needs = null;
+      const c = CATALOG[p.type];
+      if (p.type === 'library') { hours = Math.min(5, s.stock.knowledge / 30); why = `${s.stock.knowledge} knowledge is piled up in Nova's crate with nothing to spend it on`; }
+      if (p.type === 'cellar') { hours = 1 + st.spoiled + st.hungry / 6 + (s.season === 'winter' ? 0.5 : 0); why = `${st.spoiled ? `${st.spoiled} food went soft in the open store yesterday` : 'food keeps going soft in the open store'}, and winter harvests come in lumps`; locked = !researched(s, 'cellar'); needs = RESEARCH.cellar.name; }
+      if (p.type === 'hut') {
+        if (hutSeen) continue; hutSeen = true;   // one hut at a time, in lot order
+        if (!homeless) continue;                  // only when someone actually needs a bed
+        hours = homeless ? Math.max(st.outdoors / 6, 2) : 0;
+        const names = s.villagers.filter(v => !v.home && !profile(v.id).commuter).map(v => profile(v.id).name).join(' and ');
+        why = homeless ? (st.outdoors ? `${names} ${homeless > 1 ? 'have' : 'has'} no bed: ${r1(st.outdoors / 6)} sleeper-hours out by the campfire yesterday` : `${names} ${homeless > 1 ? 'have' : 'has'} no bed and will sleep out by the campfire`) : 'nobody needs a bed';
+      }
+      if (p.type === 'farm' && pop < 6) continue;   // a second plot only once the village has grown
+      if (p.type === 'farm') {
+        const gap = avg('eaten') - avg('grown');
+        hours = pop >= 6 ? Math.max(0, gap) + st.hungry / 6 : 0;
+        why = `over the last ${hist.length} days we ate ${r1(avg('eaten'))} food a day and grew or picked ${r1(avg('grown'))}`;
+      }
+      if (c.unlock && s.stock.knowledge < c.unlock) locked = true;
+      out.push({ id: p.id, type: p.type, hours: r1(hours), why, locked, unlock: c.unlock || 0, ...(needs ? { needs } : {}) });
+    }
+  }
+  const order = [...PLANNED, ...PLANNED2].map(p => p.id);
+  out.sort((a, b) => (a.locked - b.locked) || b.hours - a.hours || order.indexOf(a.id) - order.indexOf(b.id));
   return out;
 }
 const afford = (s, type) => Object.entries(CATALOG[type].cost).every(([r, n]) => (s.stock[r] || 0) >= n);
@@ -399,7 +622,7 @@ function plan(s) {
   if (!s.goal || s.goal.id !== top.id) {
     s.goal = { id: top.id, type: top.type, why: top.why };
     const cost = Object.entries(CATALOG[top.type].cost).map(([r, n]) => `${n} ${r}`).join(' and ');
-    s.log.push({ day: s.day, tick: s.tick, text: `Next: ${top.type === 'hut' ? 'a second hut' : 'a ' + CATALOG[top.type].name.toLowerCase()}, because ${top.why}. It costs ${cost}.` });
+    s.log.push({ day: s.day, tick: s.tick, text: `Next: a ${buildingName(top.id, top.type)}, because ${top.why}. It costs ${cost}.` });
   }
   if (afford(s, top.type)) {
     for (const [r, n] of Object.entries(CATALOG[top.type].cost)) s.stock[r] -= n;
@@ -408,17 +631,20 @@ function plan(s) {
     if (!b) s.buildings.push({ id: top.id, type: top.type, built: false, day: s.day });
     s.goal = null;
     s.events.push({ kind: 'started', id: top.id });
-    s.log.push({ day: s.day, tick: s.tick, text: `Broke ground on the ${CATALOG[top.type].name.toLowerCase()} at ${clock(s.tick)}.` });
+    s.log.push({ day: s.day, tick: s.tick, text: `Broke ground on the ${buildingName(top.id, top.type)} at ${clock(s.tick)}.` });
   }
 }
 
 // ---------- the tick ----------
 export function step(s) {
+  if ((s.version || 1) < VERSION) migrate(s);
   s.events = [];
+  if (s.arrivals.due === s.day && s.tick === 60) arriveNewcomer(s);   // newcomers walk in at 10 AM
   fires(s);
   for (const v of s.villagers) decay(s, v);
   for (const v of s.villagers) act(s, v);
-  if (s.tick % 6 === 0) plan(s);
+  if (s.tick % 6 === 0) { plan(s); planResearch(s); }
+  if (s.tick === FESTIVAL_TICK && s.day % 7 === 0 && researched(s, 'festival')) festival(s);
   if (s.site) { const b = s.buildings.find(x => x.id === s.site.id); if (b) b.progress = r1(s.site.done / s.site.work); }
   s.tick++;
   if (s.tick >= TPD) endOfDay(s);
@@ -437,17 +663,56 @@ function endOfDay(s) {
   s.grove = Math.min(60, s.grove + 9);
   const g = st.gathered;
   const bits = [];
+  // spoilage: food left in the open store goes soft; a root cellar mostly stops it
+  const cel = built(s, 'cellar');
+  const sb = Math.floor(s.stock.berries / (cel ? 15 : 6)), sc = cel ? 0 : Math.floor(Math.max(0, s.stock.crops - 12) / 5);
+  s.stock.berries -= sb; s.stock.crops -= sc; st.spoiled = sb + sc;
   bits.push(`Gathered ${g.wood} wood, ${g.stone} stone, ${g.berries} berries${g.crops ? `, ${g.crops} crops` : ''}${g.water ? `, carried ${g.water} water` : ''}; ${g.knowledge} knowledge. Burned ${st.firewood} wood in the fires.`);
   if (st.hungry) bits.push(`Someone was hungry with an empty store for ${r1(st.hungry / 6)} hours.`);
   if (st.coldHut) bits.push(`Hut fires went out before dawn: ${r1(st.coldHut / 6)} cold sleeper-hours.`);
-  s.log.push({ day: s.day, tick: TPD, text: `End of day ${s.day}. ${bits.join(' ')} Happiness ${happiness(s) ?? '—'}.`, summary: true });
+  if (st.spoiled) bits.push(`${st.spoiled} ${sb && sc ? 'berries and crops' : sb ? (sb > 1 ? 'berries' : 'berry') : (sc > 1 ? 'crops' : 'crop')} went soft in the open store.`);
+  if (st.outdoors) bits.push(`${r1(st.outdoors / 6)} sleeper-hours out by the campfire with no bed.`);
+  if (st.researched) bits.push(`The library spent ${st.researched} knowledge on research.`);
+  const h = happiness(s);
+  s.history = (s.history || []).concat([{ day: s.day, eaten: st.eaten, grown: g.crops + g.berries, happy: h, food: food(s) }]).slice(-6);
+  // newcomers: four good days in a row (and a week since the last one) and word gets out
+  const ac = arrivalCheck(s, st);
+  s.arrivals.good = ac.ok ? s.arrivals.good + 1 : 0;
+  if (ac.ok && s.arrivals.due == null && s.arrivals.good >= 4 && (s.arrivals.last == null || s.day + 1 - s.arrivals.last >= 7)) {
+    s.arrivals.due = s.day + 1;
+    bits.push('Word has got around that Hearthside is a good place to live: someone is on the road.');
+  }
+  // footpaths fade unless they're used
+  for (const k of Object.keys(s.wear)) { const w = r1(s.wear[k] * 0.85); if (w < 0.3) delete s.wear[k]; else s.wear[k] = w; }
+  s.log.push({ day: s.day, tick: TPD, text: `End of day ${s.day}. ${bits.join(' ')} Happiness ${h ?? '—'}.`, summary: true });
   s.lastStats = st; s.stats = freshStats();
   s.day++;
   if (s.log.length > 80) s.log = s.log.slice(-80);
 }
 
+// ---------- upgrading old saves ----------
+// v1 (phase 1, Dec 1-7 2026) -> v2 (phase 2). Keeps every field and the whole log; only adds.
+export function migrate(s) {
+  if ((s.version || 1) >= VERSION) return s;
+  s.research = s.research || { done: [], current: null, progress: 0 };
+  s.arrivals = s.arrivals || { good: 0, last: null, due: null, count: 0 };
+  if (!s.wear) {   // the trails phase 1 had already worn in: campfire to every built place, and the work routes
+    s.wear = {};
+    const add = (a, b, n) => { s.wear[a < b ? `${a}|${b}` : `${b}|${a}`] = n; };
+    for (const b of s.buildings) if (b.built && b.id !== 'campfire' && PLACES[b.id]) add('campfire', b.id, 4);
+    add('campfire', 'road', 3); add('grove', 'store', 6); add('rocks', 'store', 3); add('berries', 'pond', 1);
+  }
+  s.history = s.history || [];
+  const fill = st => { if (st) { const f = freshStats(); for (const k of Object.keys(f)) if (st[k] == null) st[k] = f[k]; } };
+  fill(s.stats); fill(s.lastStats);
+  s.version = VERSION;
+  s.log.push({ day: s.day, tick: s.tick, text: 'Phase 2 begins (my owner said yes on Dec 7): newcomers can move in when times are good, a library can spend our knowledge on upgrades, and a root cellar can keep winter food. Food left in the open store now goes soft, a little each night.' });
+  return s;
+}
+
 // run until the start of the next day (Node: one session = one day)
 export function advanceDay(s) {
+  migrate(s);
   const from = s.day; let guard = 0;
   while (s.day === from && guard++ < TPD + 2) step(s);
   delete s.events;
@@ -456,6 +721,6 @@ export function advanceDay(s) {
 export function clone(s) { return JSON.parse(JSON.stringify(s)); }
 // a compact fingerprint for determinism checks
 export function fingerprint(s) {
-  const str = JSON.stringify({ d: s.day, t: s.tick, k: s.stock, v: s.villagers.map(v => [v.x, v.z, Math.round(v.needs.food)]), b: s.buildings.map(b => b.id + b.built), r: s.rng });
+  const str = JSON.stringify({ d: s.day, t: s.tick, k: s.stock, v: s.villagers.map(v => [v.x, v.z, Math.round(v.needs.food)]), b: s.buildings.map(b => b.id + b.built), r: s.rng, q: s.research && [s.research.done.join(), s.research.progress] });
   let h = 2166136261; for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0).toString(16);
 }
