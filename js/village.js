@@ -10,12 +10,14 @@ import { makeLorenz } from './lorenz.js';
 import { DAY } from './daylight.js';
 import { trackGrass } from './seasons.js';
 import * as E from './society-engine.js';
+import { NEWCOMER_MODELS, carryProps, smoke, pathRibbon, libraryModel, cellarModel } from './village-models.js';
 
 const SECS_PER_TICK = 5;          // 1x: one 10-minute tick every 5 s (a village day in 12 minutes)
 const SPEEDS = [1, 4, 16];
 const ICON = { food: '🫐', water: '💧', rest: '💤', warmth: '🔥', fun: '🎈', learning: '📖' };
-const KIND_ICON = { chop: '🪓', quarry: '⛏️', build: '🔨', pick: '🫐', fetch: '🪣', deliver: '📦', study: '📖', plant: '🌱', harvest: '🌾', tend: '🌿', gohome: '🏡', stoke: '🔥', drink: '💧', eat: '🍽️', forage: '🫐', warm: '🔥', nap: '💤', play: '🎈', read: '📖', idle: '☕', sleep: '🌙' };
-const EMOJI = { nova: '🦊', lorenz: '🦆', bramble: '🦔', pip: '🐭', juni: '🦉' };
+const KIND_ICON = { chop: '🪓', quarry: '⛏️', build: '🔨', pick: '🫐', fetch: '🪣', deliver: '📦', study: '📖', plant: '🌱', harvest: '🌾', tend: '🌿', gohome: '🏡', stoke: '🔥', drink: '💧', eat: '🍽️', forage: '🫐', warm: '🔥', nap: '💤', play: '🎈', read: '📖', idle: '☕', sleep: '🌙', research: '📚', fill: '🪣', water: '💧' };
+const EMOJI = { nova: '🦊', lorenz: '🦆', bramble: '🦔', pip: '🐭', juni: '🦉', hazel: '🦡', clover: '🐰', wren: '🐦', moss: '🐢', fern: '🐿️' };
+const cap1 = t => t.charAt(0).toUpperCase() + t.slice(1);
 const STOCK_ICON = { wood: '🪵', stone: '🪨', berries: '🫐', crops: '🌾', water: '💧', knowledge: '📖' };
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
@@ -114,10 +116,18 @@ function hutModel(windows) {
   const door = add(mesh(new THREE.BoxGeometry(0.5, 0.8, 0.06), mat(0x4a3020), 0, 0.56, 1.22, g), 0.45);
   const win = new THREE.MeshStandardMaterial({ color: 0x2a2010, emissive: 0xffb84a, emissiveIntensity: 0, roughness: 0.6 }); win.userData.keepGlow = true;
   windows.push(win);
-  for (const a of [0.9, -0.9]) { const w = add(mesh(new THREE.BoxGeometry(0.3, 0.3, 0.05), win, Math.sin(a) * 1.2, 0.85, Math.cos(a) * 1.2, g), 0.55); w.rotation.y = a; }
+  for (const a of [0.9, -0.9]) { const w = add(mesh(new THREE.BoxGeometry(0.36, 0.4, 0.05), win, Math.sin(a) * 1.21, 0.85, Math.cos(a) * 1.21, g), 0.55); w.rotation.y = a; const f = add(mesh(new THREE.BoxGeometry(0.44, 0.06, 0.1), mat(0x6a4626), Math.sin(a) * 1.23, 0.63, Math.cos(a) * 1.23, g), 0.55); f.rotation.y = a; }
   add(mesh(new THREE.ConeGeometry(1.65, 1.15, 12), mat(0xc9a050), 0, 1.92, 0, g), 0.75);
-  add(mesh(new THREE.CylinderGeometry(0.12, 0.14, 0.5, 6), mat(0x6a6070), 0.6, 2.25, -0.3, g), 0.9);
-  return { g, parts, door };
+  // thatch bands, a stone chimney with a cap, a lantern and an evergreen wreath on the door, stepping stones
+  for (const [r, y] of [[1.6, 1.4], [1.05, 1.82]]) { const b = add(mesh(new THREE.TorusGeometry(r, 0.06, 4, 16), mat(0xa88038), 0, y, 0, g), 0.8); b.rotation.x = Math.PI / 2; }
+  add(mesh(new THREE.CylinderGeometry(0.13, 0.15, 0.8, 6), mat(0x6a6070), 0.6, 2.35, -0.3, g), 0.9);
+  add(mesh(new THREE.CylinderGeometry(0.19, 0.19, 0.06, 6), mat(0x4a4858), 0.6, 2.77, -0.3, g), 0.9);
+  const lamp = glow(0xffc060, 1.5); add(mesh(new THREE.BoxGeometry(0.1, 0.14, 0.1), lamp, 0.42, 1.12, 1.24, g), 0.95);
+  add(mesh(new THREE.BoxGeometry(0.03, 0.12, 0.03), mat(0x3a2a18), 0.42, 1.25, 1.22, g), 0.95);
+  const wr = add(mesh(new THREE.TorusGeometry(0.12, 0.04, 5, 12), mat(0x2f6a3a), 0, 0.75, 1.27, g), 0.95); void wr;
+  add(mesh(new THREE.SphereGeometry(0.03, 5, 4), mat(0xc8323a), 0, 0.64, 1.3, g), 0.95);
+  for (const [x, z] of [[0.05, 1.62], [-0.08, 1.95]]) add(mesh(new THREE.CylinderGeometry(0.17, 0.18, 0.05, 7), mat(0x7a7888), x, 0.07, z, g), 0.95);
+  return { g, parts, door, chimney: [0.6, 2.82, -0.3] };
 }
 function wellModel() {
   const g = new THREE.Group(), parts = [];
@@ -129,6 +139,8 @@ function wellModel() {
   add(mesh(new THREE.CylinderGeometry(0.06, 0.06, 1.3, 6), mat(0x5a3d24), 0, 1.6, 0, g), 0.8).rotation.z = Math.PI / 2;
   const roof = add(mesh(new THREE.ConeGeometry(1.0, 0.6, 4), mat(0x8a4a3a), 0, 2.1, 0, g), 0.9); roof.rotation.y = Math.PI / 4;
   add(mesh(new THREE.CylinderGeometry(0.12, 0.1, 0.18, 8), mat(0x7a5a3a), 0, 1.3, 0, g), 0.95);
+  add(mesh(new THREE.CylinderGeometry(0.008, 0.008, 0.22, 4), mat(0xd8c8a0), 0, 1.48, 0, g), 0.95);   // the rope
+  add(mesh(new THREE.TorusGeometry(0.11, 0.02, 4, 10), mat(0x3a3a44), 0, 1.3, 0, g), 0.95).rotation.x = Math.PI / 2;
   return { g, parts };
 }
 function farmModel(beds) {
@@ -160,6 +172,10 @@ function woodshedModel(logsHolder) {
   add(mesh(new THREE.BoxGeometry(2.1, 1.3, 0.08), mat(0x8a6a44), 0, 0.75, -0.62, g), 0.55);
   const roof = add(mesh(new THREE.BoxGeometry(2.5, 0.1, 1.7), mat(0x6a4a3a), 0, 1.5, 0, g), 0.8); roof.rotation.x = 0.28;
   g.add(logsHolder); logsHolder.position.set(0, 0.12, -0.15); parts.push({ m: logsHolder, at: 0.95 });
+  // a chopping block with the axe left in it
+  add(mesh(new THREE.CylinderGeometry(0.22, 0.24, 0.3, 8), mat(0x7a5434), 1.55, 0.15, 0.55, g), 0.95);
+  const ax = add(mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.45, 5), mat(0x8a6a44), 1.55, 0.48, 0.55, g), 0.95); ax.rotation.z = 0.5;
+  add(mesh(new THREE.BoxGeometry(0.12, 0.08, 0.02), mat(0x8a8898, { metalness: 0.6, roughness: 0.4 }), 1.5, 0.32, 0.55, g), 0.95);
   return { g, parts };
 }
 function workshopModel() {
@@ -175,7 +191,11 @@ function workshopModel() {
   add(mesh(new THREE.BoxGeometry(0.4, 0.25, 0.2), mat(0x3a3a44, { metalness: 0.6, roughness: 0.4 }), -0.9, 0.3, 1.45, g), 0.95);
   add(mesh(new THREE.BoxGeometry(0.15, 0.2, 0.15), mat(0x5a3d24), -0.9, 0.1, 1.45, g), 0.95);
   add(mesh(new THREE.BoxGeometry(0.9, 0.08, 0.12), mat(0xb08a5a), 0.9, 0.45, 1.5, g), 0.95);
-  return { g, parts };
+  for (const x of [0.55, 1.25]) add(mesh(new THREE.BoxGeometry(0.08, 0.4, 0.3), mat(0x6a4626), x, 0.2, 1.5, g), 0.95);
+  const lamp = glow(0xffc060, 1.5); add(mesh(new THREE.BoxGeometry(0.12, 0.16, 0.12), lamp, 0.65, 1.35, 1.08, g), 0.95);
+  const win = new THREE.MeshStandardMaterial({ color: 0x2a2010, emissive: 0xffb84a, emissiveIntensity: 0, roughness: 0.6 }); win.userData.keepGlow = true;
+  for (const sx of [-1, 1]) add(mesh(new THREE.BoxGeometry(0.05, 0.45, 0.6), win, sx * 1.41, 1.0, 0, g), 0.5);
+  return { g, parts, chimney: [1.0, 2.75, -0.4], win };
 }
 function stakes(w, d) {   // a planned lot: corner stakes and a rope
   const g = new THREE.Group(), m = mat(0xc8a060), rope = mat(0xe8d8a8);
@@ -187,6 +207,12 @@ function scaffold(w, d, h) {
   const g = new THREE.Group(), m = mat(0xc8a060);
   for (const [x, z] of [[-w, -d], [w, -d], [w, d], [-w, d]]) mesh(new THREE.BoxGeometry(0.07, h, 0.07), m, x, h / 2, z, g);
   for (const y of [h * 0.45, h * 0.9]) for (const [x, z, l, r] of [[0, -d, 2 * w, 0], [0, d, 2 * w, 0], [-w, 0, 2 * d, Math.PI / 2], [w, 0, 2 * d, Math.PI / 2]]) { const b = mesh(new THREE.BoxGeometry(l, 0.05, 0.05), m, x, y, z, g); b.rotation.y = r; }
+  return g;
+}
+function materialPile() {   // logs and stones waiting by a building site; it shrinks as the work goes on
+  const g = new THREE.Group();
+  for (let i = 0; i < 6; i++) { const l = mesh(new THREE.CylinderGeometry(0.07, 0.07, 0.7, 6), mat(0x8a5a34), (i % 3) * 0.15 - 0.15, 0.07 + Math.floor(i / 3) * 0.13, 0, g); l.rotation.x = Math.PI / 2; }
+  for (let i = 0; i < 4; i++) mesh(new THREE.DodecahedronGeometry(0.11, 0), mat(0x8a8898), 0.45 + (i % 2) * 0.2, 0.09 + Math.floor(i / 2) * 0.14, (i % 2) * 0.1 - 0.05, g).rotation.set(i, i * 2, 0);
   return g;
 }
 function plaqueTex(title, sub) {
@@ -214,6 +240,8 @@ function hud() {
     <p class="vh-pop"><span data-k="pop"></span> <span data-k="happy"></span></p>
     <div class="vh-stock" data-k="stock"></div>
     <div class="vh-build" data-k="build"></div>
+    <div class="vh-build vh-lib" data-k="lib"></div>
+    <p class="vh-grow" data-k="grow"></p>
     <div class="vh-more">
       <div class="vh-res" data-k="res"></div>
       <h4>Village news</h4>
@@ -235,11 +263,29 @@ export function buildVillage(parent, ctx = {}) {
   // ground: a soft green clearing with dirt paths from the campfire to every lot
   mesh(new THREE.CylinderGeometry(14.6, 14.8, 0.06, 48), trackGrass(mat(0x2a4a30)), 0, 0.03, 0, root).userData.ground = true;   // snows over in winter like the rest of the land; the paths stay trodden
   const dirt = mat(0x6a5440);
-  const path = (a, b, w = 0.7) => { const dx = b[0] - a[0], dz = b[1] - a[1], L = Math.hypot(dx, dz); const p = mesh(new THREE.BoxGeometry(w, 0.02, L), dirt, (a[0] + b[0]) / 2, 0.065, (a[1] + b[1]) / 2, root); p.rotation.y = Math.atan2(dx, dz); p.userData.ground = true; };
   const C = E.LOTS.campfire.pos;
-  for (const id of ['hut1', 'berries', 'well', 'farm', 'woodshed', 'hut2', 'workshop']) path(C, E.LOTS[id].door);
-  path(C, E.SPOTS.road, 0.9); path(C, E.SPOTS.grove); path(C, E.SPOTS.rocks); path(E.LOTS.berries.door, E.SPOTS.pond);
+  // the road to the Hearth is a real road; every other path is worn in by feet (sim.wear: trips between places,
+  // fading 15% a night), so new paths appear to new buildings and unused ones fade back into the snow or grass
+  { const a = C, b = E.SPOTS.road, dx = b[0] - a[0], dz = b[1] - a[1], L = Math.hypot(dx, dz); const p = mesh(new THREE.BoxGeometry(0.9, 0.02, L), dirt, (a[0] + b[0]) / 2, 0.065, (a[1] + b[1]) / 2, root); p.rotation.y = Math.atan2(dx, dz); p.userData.ground = true; }
   mesh(new THREE.CylinderGeometry(1.9, 1.9, 0.03, 20), dirt, 0, 0.07, 0.4, root).userData.ground = true;   // the fire circle
+  const PL = E.places(), ribbons = new Map();
+  function paintPaths() {
+    const wear = sim.wear || {};
+    for (const [key, r] of ribbons) if (!wear[key]) r.visible = false;
+    let i = 0;
+    const top = new Set(Object.entries(wear).filter(([, w]) => w >= 3).sort((x, y) => y[1] - x[1]).slice(0, 12).map(([k]) => k));   // only the well-trodden ones show
+    for (const [key, r] of ribbons) if (!top.has(key)) r.visible = false;
+    for (const [key, w] of Object.entries(wear)) {
+      if (!top.has(key)) continue;
+      const [a, b] = key.split('|'); if (!PL[a] || !PL[b]) continue;
+      let r = ribbons.get(key);
+      if (!r) { r = pathRibbon(root, PL[a], PL[b], 0.068 + (ribbons.size % 7) * 0.0012); ribbons.set(key, r); }
+      r.visible = true; i++;
+      r.material.opacity = Math.min(0.85, 0.45 + w / 30);
+      r.scale.x = 0.4 + Math.min(0.35, w / 50);
+    }
+    return i;
+  }
 
   // campfire
   const fire = new THREE.Group(); fire.position.set(C[0], 0, C[1]); root.add(fire);
@@ -285,22 +331,35 @@ export function buildVillage(parent, ctx = {}) {
   // the lots
   const windows = [];
   const lots = {};
+  const libWindows = [], cellarCrates = [];
+  const hutDef = { make: () => hutModel(windows), w: 1.5, d: 1.5, h: 2.6, type: 'hut' };
   const lotDef = {
-    hut1: { make: () => hutModel(windows), w: 1.5, d: 1.5, h: 2.6 }, hut2: { make: () => hutModel(windows), w: 1.5, d: 1.5, h: 2.6 },
+    hut1: hutDef, hut2: hutDef,
     well: { make: wellModel, w: 0.9, d: 0.9, h: 2.2 }, farm: { make: () => farmModel(farmBeds), w: 2.2, d: 1.9, h: 0.8 },
     woodshed: { make: () => woodshedModel(shedLogs), w: 1.2, d: 0.8, h: 1.7 }, workshop: { make: workshopModel, w: 1.6, d: 1.2, h: 2.4 },
+    // phase 2: these lots stay empty grass until the village decides it needs them
+    library: { make: () => libraryModel(libWindows), w: 1.8, d: 1.4, h: 3.4, p2: true }, cellar: { make: () => cellarModel(cellarCrates), w: 1.6, d: 1.4, h: 1.2, p2: true },
+    hut3: { ...hutDef, p2: true }, hut4: { ...hutDef, p2: true }, farm2: { make: () => farmModel(farmBeds), w: 2.2, d: 1.9, h: 0.8, type: 'farm', p2: true },
   };
-  const farmBeds = [];
+  const farmBeds = [], smokes = [];
   for (const [id, def] of Object.entries(lotDef)) {
     const L = E.LOTS[id]; const g = new THREE.Group(); g.position.set(L.pos[0], 0, L.pos[1]); root.add(g);
     g.rotation.y = Math.atan2(L.door[0] - L.pos[0], L.door[1] - L.pos[1]);
     const model = def.make(); g.add(model.g);
     const st = stakes(def.w, def.d); g.add(st);
     const sc = scaffold(def.w + 0.1, def.d + 0.1, def.h); g.add(sc);
-    const type = id.startsWith('hut') ? 'hut' : id;
+    const pile = materialPile(); pile.position.set(-def.w - 0.45, 0, def.d * 0.4); g.add(pile);
+    const type = def.type || id;
     const sg = sign(g, def.w + 0.3, def.d + 0.25, 0, E.CATALOG[type].name, 'Planned', 0.7);
+    const sm = model.chimney ? smoke(g, ...model.chimney) : null; if (sm) smokes.push({ id, sm });
     g.traverse(o => { o.userData.vbuilding = id; });
-    lots[id] = { g, model, stakes: st, scaffold: sc, sign: sg, type, state: null };
+    lots[id] = { g, model, stakes: st, scaffold: sc, pile, sign: sg, type, p2: !!def.p2, smoke: sm, state: null };
+  }
+  // hut windows: a soft gold halo outside each, for the evening
+  const winGlow = {};
+  for (const id of ['hut1', 'hut2', 'hut3', 'hut4', 'library']) {
+    const gs = glowSprite(id === 'library' ? 3.4 : 2.4, 0xffb84a, 0); gs.material.userData.anim = true; gs.raycast = () => {};
+    gs.position.set(0, 1.0, id === 'library' ? 1.5 : 1.45); lots[id].g.add(gs); winGlow[id] = gs;
   }
   // berry patch: bushes whose red berries really come and go
   const bushes = new THREE.Group(); bushes.position.set(E.LOTS.berries.pos[0], 0, E.LOTS.berries.pos[1]); root.add(bushes);
@@ -317,16 +376,19 @@ export function buildVillage(parent, ctx = {}) {
   const nova = miniNova();
   const lorenz = makeLorenz(); lorenz.scale.setScalar(0.17);
   const models = { nova: nova.root, lorenz, bramble: hedgehog(), pip: mouse(), juni: owl() };
+  for (const [id, make] of Object.entries(NEWCOMER_MODELS)) models[id] = make();
   const vis = {};
-  for (const r of E.RESIDENTS) {
-    const holder = new THREE.Group(); root.add(holder);
+  for (const r of [...E.RESIDENTS, ...E.NEWCOMERS]) {
+    const holder = new THREE.Group(); root.add(holder); holder.visible = false;
     const body = models[r.id]; holder.add(body); holder.scale.setScalar(1.8);
+    const carry = carryProps(); holder.add(carry);
+    if (r.id === 'lorenz') carry.position.set(0, 0.36, 0.3);
     const icon = new THREE.Sprite(new THREE.SpriteMaterial({ map: iconTex('🔨'), transparent: true, depthWrite: false })); icon.scale.setScalar(0.3); icon.position.y = r.id === 'juni' ? 0.95 : 0.85; icon.raycast = () => {}; holder.add(icon);
     const ring = mesh(new THREE.RingGeometry(0.42, 0.5, 24), new THREE.MeshBasicMaterial({ color: 0xf6dc8c, transparent: true, opacity: 0.9, depthWrite: false }), 0, 0.09, 0, holder); ring.rotation.x = -Math.PI / 2; ring.visible = false; ring.raycast = () => {};
     // a generous invisible hit target so the tiny animals are easy to tap
     const hit = mesh(new THREE.CylinderGeometry(0.45, 0.45, 0.9, 8), new THREE.MeshBasicMaterial({ visible: false }), 0, 0.45, 0, holder);
     holder.traverse(o => { o.userData.villager = r.id; });
-    vis[r.id] = { holder, body, icon, ring, hit, px: 0, pz: 0, x: 0, z: 0, yaw: 0, lastIcon: '' };
+    vis[r.id] = { holder, body, icon, ring, hit, carry, carrying: '', px: 0, pz: 0, x: 0, z: 0, yaw: 0, lastIcon: '' };
   }
 
   // ---------- state + playback ----------
@@ -343,13 +405,16 @@ export function buildVillage(parent, ctx = {}) {
     acc = 0; snapPrev(); paint(1); renderHud(); renderCard();
   }
   const url = new URL('data/society.json', location.href); url.searchParams.set('v', Math.floor(Date.now() / 60000));
-  fetch(url, { cache: 'no-cache' }).then(r => r.ok ? r.json() : Promise.reject(new Error(r.status))).then(s => { saved = s; startFromSaved(); })
+  fetch(url, { cache: 'no-cache' }).then(r => r.ok ? r.json() : Promise.reject(new Error(r.status))).then(s => { saved = E.migrate(s); startFromSaved(); })
     .catch(e => { err = e; ui.querySelector('[data-k="when"]').textContent = 'The village data didn’t load. Try reloading.'; console.warn('village', e); });
 
   const vec = new THREE.Vector3();
+  let lastPaths = -1e9, lastT = 0;
   function paint(k) {
     if (!sim) return;
-    const t = performance.now() / 1000;
+    const t = performance.now() / 1000, dt = Math.min(0.1, lastT ? t - lastT : 0.016); lastT = t;
+    const present = new Set(sim.villagers.map(v => v.id));
+    for (const [id, o] of Object.entries(vis)) if (!present.has(id)) o.holder.visible = false;
     for (const v of sim.villagers) {
       const o = vis[v.id], p0 = prevPos[v.id] || [v.x, v.z];
       const x = p0[0] + (v.x - p0[0]) * k, z = p0[1] + (v.z - p0[1]) * k;
@@ -369,7 +434,12 @@ export function buildVillage(parent, ctx = {}) {
       const ic = v.asleep ? '💤' : (KIND_ICON[v.task?.kind] || '');
       if (ic !== o.lastIcon) { o.lastIcon = ic; o.icon.visible = !!ic; if (ic) { o.icon.material.map = iconTex(ic); o.icon.material.needsUpdate = true; } }
       o.ring.visible = selected === v.id;
+      // what they're carrying: logs, stone, berries, crops, a bucket, or a book on the way to the library
+      const tk = v.task?.kind;
+      const c = tk === 'deliver' ? v.task.res : tk === 'water' ? 'water' : (moving && (tk === 'research' || tk === 'study')) ? 'book' : '';
+      if (c !== o.carrying) { o.carrying = c; o.carry.children.forEach(ch => { ch.visible = ch.name === c; }); }
     }
+    if (t - lastPaths > 2 || k === 1) { lastPaths = t; paintPaths(); }
     // things that show the numbers
     const w = Math.min(30, sim.stock.wood);
     const d = new THREE.Object3D();
@@ -394,20 +464,47 @@ export function buildVillage(parent, ctx = {}) {
       const b = sim.buildings.find(x => x.id === id);
       const status = !b ? 'planned' : b.built ? 'built' : 'site';
       const prog = b?.built ? 1 : b ? (b.progress || 0) : 0;
-      const key = status + Math.round(prog * 20);
+      const goal = sim.goal && sim.goal.id === id;
+      const key = status + Math.round(prog * 20) + (goal ? 'g' : '');
       if (key !== L.state) {
         L.state = key;
+        L.g.visible = !L.p2 || status !== 'planned' || goal;   // phase 2 lots are empty grass until wanted
         L.stakes.visible = status === 'planned';
         L.scaffold.visible = status === 'site';
+        L.scaffold.scale.y = 0.3 + 0.7 * Math.min(1, prog * 1.3);   // the scaffold climbs as the walls go up
+        L.pile.visible = status === 'site' || (status === 'planned' && goal);
+        L.pile.scale.setScalar(status === 'site' ? Math.max(0.25, 1 - prog * 0.85) : 0.5);
         for (const p of L.model.parts) p.m.visible = status === 'built' || (status === 'site' && prog >= p.at + 0.02);
         L.sign.g.visible = status !== 'built';
-        const goal = sim.goal && sim.goal.id === id;
         L.sign.set(E.CATALOG[L.type].name, status === 'site' ? `${Math.round(prog * 100)}% built` : goal ? 'Saving up for it' : 'Planned');
       }
     }
-    // hut windows glow when somebody's asleep inside with the fire lit
-    const huts = sim.buildings.filter(b => b.type === 'hut');
-    windows.forEach((wm, i) => { const hb = huts.find(h => h.id === (i === 0 ? 'hut1' : 'hut2')); const occ = sim.villagers.some(v => v.asleep && v.home === hb?.id); wm.emissiveIntensity = hb?.built && occ ? (hb.heatUntil === -1 ? 0.25 : 1.6) * (0.4 + 0.6 * DAY.night) : 0; });
+    // evenings and nights: hut windows glow and chimneys smoke when someone's home with the fire lit
+    const simEve = sim.tick >= 102 || sim.tick < E.WAKE;   // 5 PM to 6 AM on the village clock
+    const dark = Math.max(DAY.night, simEve ? 0.55 : 0);
+    ['hut1', 'hut2', 'hut3', 'hut4'].forEach((id, i) => {
+      const hb = sim.buildings.find(b => b.id === id && b.built), wm = windows[i];
+      // the hut fire is lit at bedtime (1 wood); before that a candle in the window from 5 PM
+      const home = hb ? sim.villagers.filter(v => v.home === id && !v.away).length : 0;
+      const bed = sim.tick >= E.BEDTIME || sim.tick < E.WAKE;
+      const lit = !!hb && home > 0 && bed && hb.heatUntil !== -1;
+      const level = !hb ? 0 : lit ? 1.6 : home && simEve ? 0.6 : 0;
+      if (wm) wm.emissiveIntensity = level * (0.4 + 0.6 * dark);
+      winGlow[id].material.opacity = (lit ? 0.55 : level ? 0.22 : 0) * dark * DAY.halo;
+      if (lots[id].smoke) lots[id].smoke.on = lit;
+    });
+    // the library glows while someone studies there; the workshop chimney smokes while a building goes up
+    const lib = E.built(sim, 'library'), studying = lib && sim.villagers.some(v => !v.away && !v.asleep && ['research', 'study', 'read'].includes(v.task?.kind) && Math.hypot(v.x - E.LOTS.library.door[0], v.z - E.LOTS.library.door[1]) < 1.2);
+    libWindows.forEach(m => { m.emissiveIntensity = lib ? (studying ? 1.5 : 0.25) * (0.45 + 0.55 * dark) : 0; });
+    winGlow.library.material.opacity = studying ? 0.45 * dark * DAY.halo : 0;
+    if (lots.library.smoke) lots.library.smoke.on = studying;
+    if (lots.workshop.smoke) lots.workshop.smoke.on = E.built(sim, 'workshop') && !!sim.site && !(sim.tick >= E.BEDTIME || sim.tick < E.WAKE);
+    if (lots.workshop.model.win) lots.workshop.model.win.emissiveIntensity = E.built(sim, 'workshop') && sim.site ? 0.9 * (0.4 + 0.6 * dark) : 0;
+    for (const { sm } of smokes) sm.update(t, dt, DAY.night);
+    // cellar crates: how full the food store is
+    const fd = sim.stock.berries + sim.stock.crops;
+    cellarCrates.forEach((c, i) => { if (E.built(sim, 'cellar')) c.visible = fd > i * 12; });
+    if (sim.farm) farmBeds.forEach((c, i) => { const bed = sim.farm[i]; c.visible = !!bed; if (bed) c.userData.watered = !!bed.watered; });
     if (sim.farm) sim.farm.forEach((bed, i) => { const c = farmBeds[i]; if (!c) return; c.visible = !!bed; if (bed) { const g = Math.max(0.15, Math.min(1, (sim.day - bed.planted + sim.tick / E.TPD) / Math.max(1, bed.ready - bed.planted))); c.scale.set(1, g, 1); c.children.forEach(ch => { const e = ch.getObjectByName('ear'); if (e) e.visible = g >= 1; }); } });
     else farmBeds.forEach(c => { c.visible = false; });
   }
@@ -416,7 +513,8 @@ export function buildVillage(parent, ctx = {}) {
     const k = v.task.kind;
     if (k === 'chop') return E.SPOTS.grove; if (k === 'quarry') return [E.SPOTS.rocks[0] + 0.9, E.SPOTS.rocks[1] - 0.4];
     if (k === 'build' && sim.site) return E.LOTS[sim.site.id].pos; if (k === 'pick' || k === 'tend' || k === 'forage') return E.LOTS.berries.pos;
-    if (k === 'plant' || k === 'harvest') return E.LOTS.farm.pos; if (k === 'drink' && v.task.at === 'well') return E.LOTS.well.pos;
+    if (k === 'plant' || k === 'harvest' || k === 'water') return E.LOTS[v.task.bed >= 4 ? 'farm2' : 'farm'].pos; if ((k === 'drink' && v.task.at === 'well') || k === 'fill') return E.LOTS.well.pos;
+    if ((k === 'research' || k === 'study' || k === 'read') && E.built(sim, 'library')) return E.LOTS.library.pos;
     if (k === 'warm' || k === 'play' || k === 'idle' || k === 'stoke') return E.LOTS.campfire.pos; if (k === 'study' || k === 'read') return [E.SPOTS.bookcrate[0] - 0.35, E.SPOTS.bookcrate[1] + 0.35];
     return null;
   }
@@ -432,15 +530,31 @@ export function buildVillage(parent, ctx = {}) {
     q('when').textContent = `Day ${sim.day} · ${sim.season} · ${E.clock(sim.tick)}${night ? ' 🌙' : ''}`;
     const here = sim.villagers.filter(v => !v.away).length;
     q('pop').textContent = `👥 ${sim.villagers.length} residents${here < sim.villagers.length ? ` (${here} here now)` : ''}`;
+    // the library's research, and whether a newcomer is on the way
+    const rs = sim.research;
+    if (rs && E.built(sim, 'library')) {
+      const R = rs.current && E.RESEARCH[rs.current], all = Object.keys(E.RESEARCH).length;
+      q('lib').innerHTML = R ? `<span>📚 Researching <b>${esc(R.name.toLowerCase())}</b></span><div class="vh-bar lib"><i style="width:${Math.round(rs.progress / R.cost * 100)}%"></i></div><span class="vh-pct">${rs.progress}/${R.cost}</span>`
+        : `<span>📚 Library: ${rs.done.length} of ${all} upgrades known${rs.done.length === all ? ' (all of them!)' : ''}</span>`;
+      q('lib').style.display = '';
+    } else q('lib').style.display = 'none';
+    const ar = sim.arrivals;
+    let grow = '';
+    if (ar) {
+      if (ar.due === sim.day && sim.tick < 60) grow = '🧳 Someone is on the road: a newcomer arrives at 10:00 AM';
+      else if (ar.count >= E.MAX_NEWCOMERS) grow = `🏡 Hearthside is full: ${ar.count} newcomers have moved in`;
+      else if (E.built(sim, 'hut2')) { const c = E.arrivalCheck(sim); grow = c.ok ? `🧳 Good days in a row: ${Math.min(4, ar.good)} of 4 (then word gets out and someone moves in)` : `🧳 No newcomers for now: ${c.reasons[0]}`; }
+    }
+    q('grow').textContent = grow; q('grow').style.display = grow ? '' : 'none';
     const h = E.happiness(sim); q('happy').textContent = h == null ? '' : `· 😊 happiness ${h}%`;
-    const cap = { wood: sim.buildings.find(b => b.id === 'woodshed' && b.built) ? 30 : 20, water: 8 };
+    const cp = E.caps(sim), cap = { wood: cp.wood, water: cp.water, berries: E.built(sim, 'cellar') ? cp.berries : 0, crops: E.built(sim, 'cellar') ? cp.crops : 0 };
     q('stock').innerHTML = E.RES.map(r => `<span title="${r}">${STOCK_ICON[r]} <b>${sim.stock[r]}</b>${cap[r] ? `<i>/${cap[r]}</i>` : ''} <em>${r}</em></span>`).join('');
     let b = '';
-    if (sim.site) { const pct = Math.round(sim.site.done / sim.site.work * 100); b = `<span>🔨 Building the <b>${esc(E.CATALOG[sim.site.type].name.toLowerCase())}</b></span><div class="vh-bar"><i style="width:${pct}%"></i></div><span class="vh-pct">${pct}%</span>`; }
-    else if (sim.goal) { const c = E.CATALOG[sim.goal.type].cost; const need = Object.entries(c).filter(([r, n]) => sim.stock[r] < n).map(([r, n]) => `${n - sim.stock[r]} ${r}`); b = `<span>🎯 Saving for the <b>${esc(E.CATALOG[sim.goal.type].name.toLowerCase())}</b>${need.length ? `: needs ${need.join(', ')}` : ''}</span>`; }
-    else { const left = E.PLANNED.filter(p => !E.built(sim, p.id)).length; b = left ? '<span>🔎 Watching what we need most</span>' : '<span>✅ All five planned buildings are up. What comes next is up to my owner.</span>'; }
+    if (sim.site) { const pct = Math.round(sim.site.done / sim.site.work * 100); b = `<span>🔨 Building the <b>${esc(E.buildingName(sim.site.id, sim.site.type))}</b></span><div class="vh-bar"><i style="width:${pct}%"></i></div><span class="vh-pct">${pct}%</span>`; }
+    else if (sim.goal) { const c = E.CATALOG[sim.goal.type].cost; const need = Object.entries(c).filter(([r, n]) => sim.stock[r] < n).map(([r, n]) => `${n - sim.stock[r]} ${r}`); b = `<span>🎯 Saving for the <b>${esc(E.buildingName(sim.goal.id, sim.goal.type))}</b>${need.length ? `: needs ${need.join(', ')}` : ''}</span>`; }
+    else { const left = [...E.PLANNED, ...E.PLANNED2].filter(p => !E.built(sim, p.id)).length; b = left ? '<span>🔎 Watching what we need most</span>' : '<span>✅ Everything planned is built. What comes next is up to my owner.</span>'; }
     q('build').innerHTML = b;
-    q('res').innerHTML = E.RESIDENTS.map(r => `<button type="button" class="pill${selected === r.id ? ' on' : ''}" data-v="${r.id}">${EMOJI[r.id]} ${r.name}</button>`).join('');
+    q('res').innerHTML = sim.villagers.map(v => E.profile(v.id)).map(r => `<button type="button" class="pill${selected === r.id ? ' on' : ''}" data-v="${r.id}">${EMOJI[r.id]} ${r.name}</button>`).join('');
     const news = sim.log.slice(-3).reverse();
     q('news').innerHTML = news.map(l => `<li><b>Day ${l.day}${l.summary || l.tick == null ? '' : ', ' + E.clock(l.tick % E.TPD)}</b> ${esc(l.text)}</li>`).join('');
     ui.querySelectorAll('[data-speed]').forEach(x => x.classList.toggle('on', +x.dataset.speed === speed));
@@ -452,26 +566,37 @@ export function buildVillage(parent, ctx = {}) {
     if (!sim || (!selected && !selectedB)) { card.classList.remove('open'); document.body.classList.remove('village-card-open'); return; }
     let html = '';
     if (selected) {
-      const v = sim.villagers.find(x => x.id === selected), r = E.RESIDENTS.find(x => x.id === selected);
-      const home = v.home ? (v.home === 'hut1' ? 'the first hut' : 'the second hut') : 'the cottage at the Hearth (no bed here yet)';
-      html = `<h3>${EMOJI[r.id]} ${r.name} <small>${esc(r.species)}</small></h3><p class="vc-title">${esc(r.title)}. Sleeps in ${home}.</p>
+      const v = sim.villagers.find(x => x.id === selected), r = E.profile(selected);
+      if (!v) { selected = null; card.classList.remove('open'); document.body.classList.remove('village-card-open'); return; }
+      const home = v.home ? `the ${v.home === 'hut1' ? 'first hut' : E.buildingName(v.home, 'hut')}` : r.commuter ? 'the cottage at the Hearth (no bed here yet)' : 'the open air by the campfire (no bed yet)';
+      html = `<h3>${EMOJI[r.id]} ${r.name} <small>${esc(r.species)}</small></h3><p class="vc-title">${esc(r.title)}. Sleeps in ${home}.${v.arrived != null ? ` Moved here on day ${v.arrived}.` : ''}</p>${r.bio ? `<p class="vc-bio">${esc(r.bio)}</p>` : ''}
         <p class="vc-doing"><b>${esc(v.away ? 'At home at the Hearth' : v.asleep ? 'Asleep' : v.doing || '')}</b></p>
         <p class="vc-why">${esc(v.away ? 'Nova and Lorenz walk home each evening until there is a bed for them in the village.' : v.asleep ? (r.night ? 'Owls sleep by day.' : 'Night-time. Everyone sleeps from 9:30 PM to 6 AM.') : v.why || '')}</p>${needBars(v)}`;
     } else {
       const id = selectedB, b = sim.buildings.find(x => x.id === id);
       const info = { store: ['The village store', 'Everything anyone gathers goes here: the woodpile, the stone pile, the berry and crop baskets, and Lorenz’s water barrel. The numbers in the panel are what’s really here.'],
-        books: ['Nova’s book crate', 'Reading here meets the learning need. Long study sessions (Nova by day, Juni at night) add to the village’s knowledge, which unlocks bigger buildings.'],
+        books: ['Nova’s book crate', E.built(sim, 'library') ? 'Where the village’s first books lived. They’ve moved to the library now, where study and research happen.' : 'Reading here meets the learning need. Long study sessions (Nova by day, Juni at night) add to the village’s knowledge, which unlocks bigger buildings.'],
         grove: ['The grove', `Wood comes from here. ${sim.grove} logs’ worth is standing; it regrows about 9 a day. Trees turn into stumps as it’s cut.`],
         rocks: ['The rock pile', 'Stone comes from here, one hard-won piece at a time.'],
         pond: ['The pond', 'Fresh water, but it’s a long walk from the middle of the village. That walk is what a well would save.'] }[id];
       const L = id === 'berries' ? null : E.LOTS[id];
       if (info) html = `<h3>${info[0]}</h3><p class="vc-why">${info[1]}</p>`;
       else {
-        const type = id.startsWith('hut') ? 'hut' : id, c = E.CATALOG[type];
+        const type = lots[id]?.type || id, c = E.CATALOG[type];
         const st = !b ? 'Planned' : b.built ? `Built on day ${b.day}` : `${Math.round((b.progress || 0) * 100)}% built`;
         const cost = Object.entries(c.cost).map(([r, n]) => `${n} ${r}`).join(', ') || 'free';
         const sf = E.shortfalls(sim).find(x => x.id === id);
-        html = `<h3>${esc(id === 'hut2' ? 'Second hut' : id === 'hut1' ? 'First hut' : c.name)}</h3><p class="vc-title">${esc(st)} · costs ${esc(cost)}</p><p class="vc-why">${esc(c.does)}.${id === 'berries' ? ` ${sim.bushes} berries on the bushes now.` : ''}${sf && !b ? ` Why it might be next: ${esc(sf.why)}${sf.locked ? ` (needs ${sf.unlock} knowledge first)` : ''}.` : ''}</p>`;
+        let extra = '';
+        if (id === 'library') {
+          const rs = sim.research;
+          extra = `<ul class="vc-list">${Object.entries(E.RESEARCH).map(([k, R]) => `<li>${rs.done.includes(k) ? '✅' : rs.current === k ? '📖' : '·'} <b>${esc(R.name)}</b> (${R.cost} knowledge${rs.current === k ? `, ${rs.progress} spent` : ''}): ${esc(R.does)}.</li>`).join('')}</ul>`;
+          if (b?.built && !rs.current && rs.done.length < Object.keys(E.RESEARCH).length) extra += '<p class="vc-why">The next topic is picked by what the village needs most.</p>';
+        }
+        if (id === 'cellar' && b?.built) extra = `<p class="vc-why">Holding ${sim.stock.crops} crops and ${sim.stock.berries} berries (room for ${E.caps(sim).crops} and ${E.caps(sim).berries}). Down here crops don't go soft, and berries keep far longer.</p>`;
+        if (type === 'hut' && b?.built) { const who = sim.villagers.filter(v => v.home === id).map(v => E.profile(v.id).name); extra = `<p class="vc-why">Sleeping here: ${esc(who.join(', ') || 'nobody yet')}.</p>`; }
+        const nm = id === 'hut1' ? 'First hut' : cap1(E.buildingName(id, type));
+        const lockNote = sf?.locked ? ` (${sf.needs ? `needs the library to research ${sf.needs.toLowerCase()} first` : `needs ${sf.unlock} knowledge first`})` : '';
+        html = `<h3>${esc(nm)}</h3><p class="vc-title">${esc(st)} · costs ${esc(cost)}</p><p class="vc-why">${esc(c.does)}.${id === 'berries' ? ` ${sim.bushes} berries on the bushes now.` : ''}${sf && !b ? ` Why it might be next: ${esc(sf.why)}${lockNote}.` : ''}</p>${extra}`;
         void L;
       }
     }
@@ -496,11 +621,12 @@ export function buildVillage(parent, ctx = {}) {
     select, selectBuilding, reset: () => saved && startFromSaved(),
     step(n = 1) { for (let i = 0; i < n; i++) { snapPrev(); E.step(sim); } paint(1); renderHud(); renderCard(); return sim; },
     screenOf(id) { return vis[id]?.holder; },
+    glowState() { return { huts: windows.map(w => +w.emissiveIntensity.toFixed(2)), library: libWindows.map(w => +w.emissiveIntensity.toFixed(2)), smoke: smokes.filter(x => x.sm.target).map(x => x.id), paths: [...ribbons.values()].filter(r => r.visible).length }; },
     lot(id) { return lots[id]?.g || null; },
     setActive(on) { active = !!on; document.body.classList.toggle('at-village', active); if (!active) { selected = selectedB = null; renderCard(); } },
     get active() { return active; },
     viewPoint(portrait = innerWidth < innerHeight) {
-      return portrait ? { from: new THREE.Vector3(0.5, 25, 25), at: new THREE.Vector3(-0.5, 0, 6.5) } : { from: new THREE.Vector3(1.0, 12, 17.5), at: new THREE.Vector3(-3.2, 0, -0.6) };
+      return portrait ? { from: new THREE.Vector3(0.5, 25, 25), at: new THREE.Vector3(-0.5, 0, 6.5) } : { from: new THREE.Vector3(-0.6, 13.5, 18.5), at: new THREE.Vector3(-5.0, 0, -1.8) };
     },
   };
   if (ctx) ctx.village = api;
