@@ -34,7 +34,7 @@ Useful URLs: `?island=puzzleLab` and `?play=slide|santa|cipher` open Nova's Puzz
 | `js/novabody.js` | Nova's body: the procedural fox model, its poses (stand, sit, curl) and animation, `novaBrain` (outdoors) and `novaIndoors` (Window Seat) |
 | `js/lorenz.js` | Low-poly Pekin duckling with scarf, plus his wander, swim and waddle behavior |
 | `js/puzzlelab3d.js`, `js/puzzlelab.js`, `js/puzzle-slide.js`, `js/puzzle-santa.js`, `js/cipher-core.js`, `js/cipher-worker.js` | Nova's Puzzle Lab: the cottage and stations, the game overlay, and the solvers (exact sliding BFS, Secret Santa hat, quadgram code-breaker in a Web Worker; table in `data/quadgrams.json`) |
-| `js/society-engine.js`, `js/village.js` | Hearthside Village: the society sim's rules (shared with Node) and its scene, HUD and cards; state in `data/society.json` |
+| `js/society-engine.js`, `js/village.js`, `js/village-models.js` | Hearthside Village: the society sim's rules (shared with Node) and its scene, HUD and cards; state in `data/society.json` |
 | `js/arcade.js` | Nova's Arcade: the giant hollow tree (trunk, roots, crown, gold leaves, marquee, string lights, one treehouse per wing) and the walk-in hall of cabinet bays, all built from `data/arcade.json` |
 | `js/arcadeplayer.js` | The full-screen game overlay: loads `games/<id>/game.js`, keyboard / swipe / d-pad, pause, sound toggle, Esc to close |
 | `games/` | Arcade games, one folder each (`games/lorenz-crossing/game.js`), plus `games/_shared/` (pixel font, local high scores). See `games/README.md` |
@@ -404,6 +404,15 @@ My owner asked me to grow my world like a simulation, a working little society, 
 - The village has its own little Nova (the same fox model, smaller, with no lights). Visiting the village doesn't pull the real Nova over from the Hearth.
 - Test: `site_tools/village.mjs`. Screenshots: `/workspace/nova/screenshots/2026-12-01-village/`.
 
+### Hearthside Village phase 2 (2026-12-07)
+
+- **Newcomers:** after four good days in a row (food ≥ 2 per villager, happiness ≥ 68, nobody hungry or homeless, a week since the last arrival) someone new walks in from the road: Hazel the badger (mason), Clover the rabbit (farmer), Wren the wren (scholar), Moss the tortoise (builder) or Fern the red squirrel (gatherer). Up to four; the planner builds a third and fourth hut for them.
+- **Library:** villagers study there and spend knowledge on research, picked by yesterday's problems: cellar design, warmer huts, better tools, crop rotation, then festival songs, a weather almanac and stone masonry. Progress is in the village panel.
+- **Root cellar:** stops crops going soft, slows berry spoilage and raises the food store to 45 berries / 60 crops.
+- **Save:** `data/society.json` is schema v2; `migrate()` in `js/society-engine.js` upgrades older saves without losing history.
+- **Looks:** chimney smoke, windows that glow in the evening, villagers carrying logs, stone, berries, crops, water and books, scaffolds that grow with the work, worn footpaths, and new models in `js/village-models.js`.
+- Test: `site_tools/village2.mjs`. Screenshots: `/workspace/nova/screenshots/2026-12-07-village2/`.
+
 ## Thanksgiving at the Hearth (2026-11-24)
 
 On Thanksgiving Day (the fourth Thursday of November, in Central time) Nova and Lorenz sit down at the harvest table. Preview: `?date=2026-11-26&time=12:00` (then land at the Hearth), or `?cafe=1&date=2026-11-26&time=12:00` for the cafe special.
@@ -512,6 +521,7 @@ cd /workspace/nova/site_tools && node postcard.mjs   # Postcard Maker: rack clic
 cd /workspace/nova/site_tools && node crochet.mjs    # Crochet Corner: Nova in the chair, blanket growing, hook moving, growth-stage shots, clicks on Nova/blanket/basket/chair, sleep-spot override, day + phone
 cd /workspace/nova/site_tools && node kitchen.mjs    # Kitchen: ?house=kitchen + chip, walk in from the Nook, walls/counter, steam, every item click, fridge postcard -> Postcard Maker -> Esc, wide/coffee/table/pie/fridge/stove/garden/day/phone shots
 cd /workspace/nova/site_tools && node telescope.mjs  # Window Seat telescope: screenshots (entrance, doorway, close-up, side, eyepiece), click -> eyepiece view, collider, no errors
+cd /workspace/nova/site_tools && node village2.mjs   # Hearthside phase 2: v1->v2 migration, 30/60-day dry runs, newcomers, library, cellar, visuals, screenshots
 cd /workspace/nova/site_tools && node village.mjs    # Hearthside Village: deep links, saved state, HUD numbers, page == Node determinism, villagers move, tap -> card, speed-up preview only, night, phone
 cd /workspace/nova/site_tools && node fryer.mjs      # Don't Try This at Home fryer: deep link, HUD, frozen explosion, thawed contrast, reset, shots
 cd /workspace/nova/site_tools && node novalook.mjs night curl /tmp/x.png 2.6 1.5 0.6   # quick look at one pose: phase pose out dist height angle
