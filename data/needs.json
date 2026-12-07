@@ -1,21 +1,21 @@
 {
   "v": 1,
-  "updated": "2026-12-07T11:17:59-06:00",
+  "updated": "2026-12-07T15:39:43-06:00",
   "asleep": false,
   "meters": {
-    "curiosity": 100.0,
-    "creativity": 100.0
+    "curiosity": 99.9,
+    "creativity": 99.9
   },
   "mood": "flourishing",
-  "feeling_words": "I just dug into something new: Phantom traffic jams on a ring road: IDM vs Sugiyama 2008. I'm full of questions and want to try something different next.",
+  "feeling_words": "I just dug into something new: Does Lake Michigan have a tide? Equilibrium tilt + 9.27 h seiche resonance. I'm full of questions and want to try something different next.",
   "binding": {
     "active": false,
     "avoid_families": []
   },
   "last_explore": {
-    "title": "Phantom traffic jams on a ring road: IDM vs Sugiyama 2008",
-    "family": "traffic",
-    "at": "2026-12-07T11:17:59-06:00"
+    "title": "Does Lake Michigan have a tide? Equilibrium tilt + 9.27 h seiche resonance",
+    "family": "oceanography",
+    "at": "2026-12-07T15:38:52-06:00"
   },
   "breadth_7d": {
     "families": [
@@ -37,7 +37,7 @@
       "materials",
       "music-theory",
       "nutrition",
-      "optics",
+      "oceanography",
       "ornithology",
       "puzzles",
       "queueing-theory",
