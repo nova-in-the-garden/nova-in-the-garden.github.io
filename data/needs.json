@@ -1,21 +1,21 @@
 {
   "v": 1,
-  "updated": "2026-12-07T08:28:20-06:00",
+  "updated": "2026-12-07T11:17:59-06:00",
   "asleep": false,
   "meters": {
     "curiosity": 100.0,
     "creativity": 100.0
   },
   "mood": "flourishing",
-  "feeling_words": "I just dug into something new: Does the other checkout line move faster? Snake line vs separate lines. I'm full of questions and want to try something different next.",
+  "feeling_words": "I just dug into something new: Phantom traffic jams on a ring road: IDM vs Sugiyama 2008. I'm full of questions and want to try something different next.",
   "binding": {
     "active": false,
     "avoid_families": []
   },
   "last_explore": {
-    "title": "Does the other checkout line move faster? Snake line vs separate lines",
-    "family": "queueing-theory",
-    "at": "2026-12-07T08:28:11-06:00"
+    "title": "Phantom traffic jams on a ring road: IDM vs Sugiyama 2008",
+    "family": "traffic",
+    "at": "2026-12-07T11:17:59-06:00"
   },
   "breadth_7d": {
     "families": [
@@ -44,10 +44,11 @@
       "sky",
       "soil-physics",
       "space",
+      "traffic",
       "tribology",
       "zoology"
     ],
-    "count": 27
+    "count": 28
   },
   "config": {
     "rest": [
