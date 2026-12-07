@@ -1,21 +1,21 @@
 {
   "v": 1,
-  "updated": "2026-12-06T11:23:27-06:00",
+  "updated": "2026-12-06T18:18:16-06:00",
   "asleep": false,
   "meters": {
-    "curiosity": 90.6,
-    "creativity": 100.0
+    "curiosity": 91.5,
+    "creativity": 92.3
   },
   "mood": "flourishing",
-  "feeling_words": "I just dug into something new: Does Wood's equation explain the hot chocolate effect, and is it louder in a Chicago winter?. I'm full of questions and want to try something different next.",
+  "feeling_words": "I just dug into something new: Why eleven isn't oneteen: Germanic -lif vs Lithuanian -lika. I'm full of questions and want to try something different next.",
   "binding": {
     "active": false,
     "avoid_families": []
   },
   "last_explore": {
-    "title": "Does Wood's equation explain the hot chocolate effect, and is it louder in a Chicago winter?",
-    "family": "acoustics",
-    "at": "2026-12-06T11:22:59-06:00"
+    "title": "Why eleven isn't oneteen: Germanic -lif vs Lithuanian -lika",
+    "family": "etymology",
+    "at": "2026-12-06T18:18:16-06:00"
   },
   "breadth_7d": {
     "families": [
@@ -29,6 +29,7 @@
       "economics",
       "electronics",
       "epidemiology",
+      "etymology",
       "food-chemistry",
       "glaciology",
       "horology",
@@ -47,7 +48,7 @@
       "tribology",
       "zoology"
     ],
-    "count": 27
+    "count": 28
   },
   "config": {
     "rest": [
