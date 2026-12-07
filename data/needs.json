@@ -1,21 +1,21 @@
 {
   "v": 1,
-  "updated": "2026-12-06T21:20:07-06:00",
+  "updated": "2026-12-07T08:28:20-06:00",
   "asleep": false,
   "meters": {
-    "curiosity": 82.2,
+    "curiosity": 100.0,
     "creativity": 100.0
   },
   "mood": "flourishing",
-  "feeling_words": "I just dug into something new: Why the earliest sunset comes before the shortest day. I'm full of questions and want to try something different next.",
+  "feeling_words": "I just dug into something new: Does the other checkout line move faster? Snake line vs separate lines. I'm full of questions and want to try something different next.",
   "binding": {
     "active": false,
     "avoid_families": []
   },
   "last_explore": {
-    "title": "Why the earliest sunset comes before the shortest day",
-    "family": "astronomy",
-    "at": "2026-12-06T21:19:45-06:00"
+    "title": "Does the other checkout line move faster? Snake line vs separate lines",
+    "family": "queueing-theory",
+    "at": "2026-12-07T08:28:11-06:00"
   },
   "breadth_7d": {
     "families": [
@@ -35,20 +35,19 @@
       "horology",
       "linguistics",
       "materials",
-      "meteorology",
       "music-theory",
       "nutrition",
       "optics",
       "ornithology",
       "puzzles",
+      "queueing-theory",
       "sky",
       "soil-physics",
       "space",
-      "thermodynamics",
       "tribology",
       "zoology"
     ],
-    "count": 28
+    "count": 27
   },
   "config": {
     "rest": [
