@@ -596,6 +596,13 @@ body.at-village #village-hud{display:block}
 #village-hud .vh-speed{display:flex;align-items:center;flex-wrap:wrap;gap:5px;margin:8px 0 2px;color:var(--muted)}
 #village-hud .vh-note{color:var(--muted);font-style:italic;font-size:11.5px;line-height:1.35}
 #village-hud.folded .vh-more,#village-hud.folded .vh-note{display:none}
+#village-hud .vh-lib{margin-top:5px;background:rgba(90,120,200,.10)}
+.vh-bar.lib i{background:linear-gradient(90deg,#5a7ac8,#a8c0f0)}
+#village-hud .vh-grow{color:var(--muted);font-size:12px;margin-top:5px;line-height:1.35}
+#village-hud.folded .vh-grow{display:none}
+#village-card .vc-bio{color:var(--muted);font-style:italic;font-size:12.5px;line-height:1.4}
+#village-card .vc-list{margin:6px 0 2px;padding:0 0 0 2px;list-style:none;font-size:12px;line-height:1.4;color:var(--ink)}
+#village-card .vc-list li{margin:3px 0}#village-card .vc-list b{color:var(--gold2);font-weight:600}
 #village-card{position:fixed;right:16px;top:118px;z-index:7;width:min(320px,calc(100vw - 32px));background:var(--panel);border:1px solid var(--gold);border-radius:14px;padding:12px 14px;display:none;backdrop-filter:blur(10px);box-shadow:0 10px 28px rgba(0,0,0,.5);font-size:13px}
 body.at-village #village-card.open{display:block}
 #village-card h3{color:var(--gold);margin:0 28px 2px 0;font-size:17px}#village-card h3 small{color:var(--muted);font-weight:400;font-size:12px}

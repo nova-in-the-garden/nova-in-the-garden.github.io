@@ -35,8 +35,8 @@ export const LOTS = {
   hut2: { pos: [-1.8, -6.6], door: [-1.8, -4.9] },
   workshop: { pos: [3.6, -7.4], door: [3.6, -5.6] },
   // phase 2
-  library: { pos: [-8.7, -0.4], door: [-7.0, 0.2] },
-  cellar: { pos: [7.3, -0.3], door: [5.95, 0.15] },
+  library: { pos: [-8.6, -2.2], door: [-6.95, -1.7] },
+  cellar: { pos: [7.5, 0.3], door: [6.15, 0.7] },
   hut3: { pos: [-5.6, -10.3], door: [-4.9, -8.75] },
   hut4: { pos: [0.6, -10.7], door: [0.5, -9.0] },
   farm2: { pos: [7.8, -7.7], door: [5.75, -7.2] },
@@ -683,7 +683,7 @@ function endOfDay(s) {
     bits.push('Word has got around that Hearthside is a good place to live: someone is on the road.');
   }
   // footpaths fade unless they're used
-  for (const k of Object.keys(s.wear)) { const w = r1(s.wear[k] * 0.85); if (w < 0.3) delete s.wear[k]; else s.wear[k] = w; }
+  for (const k of Object.keys(s.wear)) { const w = r1(s.wear[k] * 0.85); if (w < 1) delete s.wear[k]; else s.wear[k] = w; }
   s.log.push({ day: s.day, tick: TPD, text: `End of day ${s.day}. ${bits.join(' ')} Happiness ${h ?? '—'}.`, summary: true });
   s.lastStats = st; s.stats = freshStats();
   s.day++;
