@@ -1,5 +1,5 @@
 {
- "version": 1,
+ "version": 2,
  "name": "Hearthside Village",
  "seed": 112126,
  "rng": 1702880839,
@@ -215,7 +215,10 @@
    "knowledge": 0
   },
   "eaten": 0,
-  "firewood": 0
+  "firewood": 0,
+  "outdoors": 0,
+  "spoiled": 0,
+  "researched": 0
  },
  "lastStats": {
   "waterWalk": 0,
@@ -232,7 +235,10 @@
    "knowledge": 6
   },
   "eaten": 4,
-  "firewood": 8
+  "firewood": 8,
+  "outdoors": 0,
+  "spoiled": 0,
+  "researched": 0
  },
  "log": [
   {
@@ -481,7 +487,37 @@
    "tick": 144,
    "text": "End of day 27. Gathered 7 wood, 0 stone, 2 berries; 6 knowledge. Burned 8 wood in the fires. Happiness 70.",
    "summary": true
+  },
+  {
+   "day": 28,
+   "tick": 0,
+   "text": "Phase 2 begins (my owner said yes on Dec 7): newcomers can move in when times are good, a library can spend our knowledge on upgrades, and a root cellar can keep winter food. Food left in the open store now goes soft, a little each night."
   }
  ],
- "advancedAt": "2026-12-07T21:36:36.128Z"
+ "advancedAt": "2026-12-07T21:36:36.128Z",
+ "research": {
+  "done": [],
+  "current": null,
+  "progress": 0
+ },
+ "arrivals": {
+  "good": 0,
+  "last": null,
+  "due": null,
+  "count": 0
+ },
+ "wear": {
+  "campfire|hut1": 4,
+  "berries|campfire": 4,
+  "campfire|woodshed": 4,
+  "campfire|hut2": 4,
+  "campfire|well": 4,
+  "campfire|workshop": 4,
+  "campfire|farm": 4,
+  "campfire|road": 3,
+  "grove|store": 6,
+  "rocks|store": 3,
+  "berries|pond": 1
+ },
+ "history": []
 }
