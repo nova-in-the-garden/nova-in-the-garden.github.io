@@ -908,7 +908,7 @@ function riverSpot() {   // a grassy bank of the river near the Hearth, off the 
 }
 var zorp = zorpData ? createZorp(zorpData, {
   place: id => { const i = byId(id); return i ? { group: i.group, r: i.r, solids: i.place?.localSolids || [] } : null; },
-  river: riverSpot, todayKey: () => ymd(clock.now()).key, toScreen: v => toScreen(v), home: ctx.zorpHome,
+  river: riverSpot, todayKey: () => ymd(clock.now()).key, toScreen: v => toScreen(v), home: ctx.zorpHome, camera,
 }) : null;
 if (zorp) pickables.push(...zorp.pickables());
 var zorpFiles = zorpData ? createZorpFiles(zorpData, { todayKey: () => ymd(clock.now()).key, ...overlayHooks('zorp files'), onFind: () => findZorp() }) : null;

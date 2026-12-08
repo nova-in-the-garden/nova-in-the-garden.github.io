@@ -255,7 +255,7 @@ export function buildZorpHome(g) {
   const face = mesh(new THREE.BoxGeometry(1.25, 0.94, 0.05), [wood, wood, wood, wood, new THREE.MeshStandardMaterial({ map: boardTexture(), roughness: 0.95 }), wood], 0, 1.05, 0.04, board);
   board.traverse(o => { if (o.isMesh) o.userData.zorpHome = 'board'; });
   // a little sign: #TheZorpFiles
-  const sign = new THREE.Group(); sign.position.set(1.95, 0, 0.9); sign.rotation.y = -0.5; g.add(sign);
+  const sign = new THREE.Group(); sign.position.set(-0.62, 0, 1.42); sign.rotation.y = 0.0; g.add(sign);   // beside the ramp, left of it: clear of Nova, who waits on the right
   mesh(new THREE.BoxGeometry(0.06, 0.7, 0.06), wood, 0, 0.35, 0, sign);
   mesh(new THREE.BoxGeometry(0.95, 0.3, 0.04), [wood, wood, wood, wood, new THREE.MeshStandardMaterial({ map: canvasTexture(320, 100, (c, w, h) => { c.fillStyle = '#f4ecd6'; c.fillRect(0, 0, w, h); c.fillStyle = '#4e7d12'; c.font = 'bold 44px Georgia, serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('#TheZorpFiles', w / 2, h / 2 + 2); }), roughness: 0.9 }), wood], 0, 0.72, 0.03, sign);
   sign.traverse(o => { if (o.isMesh) o.userData.zorpHome = 'board'; });
@@ -291,7 +291,10 @@ function autoPose(r, solids) {
 //   river()   -> { group, x, y, z, yaw } a spot on the riverbank (Realm only), or null
 //   todayKey() -> 'YYYY-MM-DD' in Central time (the site clock, so ?date= previews work)
 //   toScreen(v) -> {x, y, front} for the speech bubble
-export function createZorp(Z, { place, river, todayKey, toScreen, home }) {
+// Nova stands ~1.6 tall (ear tips ~2.0 including the name tag gap); her mood card is a screen-size sprite ~8.3% of the view height
+const MOOD_SPRITE_W = 0.1 * 520 / 250, MOOD_SPRITE_H = MOOD_SPRITE_W * 208 / 520, TAG_SPRITE_H = 0.026;
+const UP_Y = new THREE.Vector3(0, 1, 0);
+export function createZorp(Z, { place, river, todayKey, toScreen, home, camera: cam }) {
   const homeNova = home?.novaSpot;
   const z = makeZorp();
   const bubble = document.createElement('div'); bubble.id = 'zorp-bubble'; bubble.hidden = true; bubble.setAttribute('role', 'status'); document.body.appendChild(bubble);
@@ -359,6 +362,54 @@ export function createZorp(Z, { place, river, todayKey, toScreen, home }) {
       const right = new THREE.Vector3(fwd.z, 0, -fwd.x);
       const from = worldPos.clone().addScaledVector(fwd, dist).addScaledVector(right, side); from.y += h;
       const at = worldPos.clone(); at.y += look; at.addScaledVector(fwd, -0.15);
+      if (cam) {   // keep Nova's mood card (a screen-size sprite over her name tag) inside the view and clear of the top HUD
+        const bud = this.buddySpot(), pl = bud ? place(bud.id) : null;
+        if (pl) {
+          pl.group.updateMatrixWorld(true);
+          const tag = pl.group.localToWorld(bud.spot.clone()).add(new THREE.Vector3(0, 2.15, 0));   // her name tag (main.js placeNovaTag)
+          const W = innerWidth, H = innerHeight;
+          const tanV = Math.tan(THREE.MathUtils.degToRad(cam.fov) / 2), tanH = tanV * cam.aspect;
+          // card extent relative to the tag, in NDC (sprite scale is a fraction of the view: see three's sprite shader)
+          const cardNdcH = MOOD_SPRITE_H / tanV, belowTag = (TAG_SPRITE_H * 0.5 + 0.006) / tanV, cardNdcW = MOOD_SPRITE_W / tanH;
+          // fixed overlays along the top of the page, in page pixels
+          const hud = [];
+          for (const el of document.querySelectorAll('body *')) {
+            const cs = getComputedStyle(el);
+            if (cs.position !== 'fixed' || cs.display === 'none' || cs.visibility === 'hidden' || +cs.opacity === 0) continue;
+            if (el.closest('canvas') || ['scene', 'fade', 'snow-flash', 'zorp-bubble'].includes(el.id)) continue;
+            const r = el.getBoundingClientRect();
+            if (r.width < 5 || r.height < 5 || r.top > H * 0.3 || r.left >= W || r.right <= 0 || (r.width > W * 0.98 && r.height > H * 0.5)) continue;
+            hud.push(r);
+          }
+          const m = new THREE.Matrix4(), q = new THREE.Quaternion();
+          const su = new THREE.Vector3(), sr = new THREE.Vector3(), vd = new THREE.Vector3(), c = new THREE.Vector3();
+          for (let it = 0; it < 6; it++) {
+            vd.copy(at).sub(from).normalize();
+            m.lookAt(from, at, UP_Y); q.setFromRotationMatrix(m);
+            su.set(0, 1, 0).applyQuaternion(q); sr.set(1, 0, 0).applyQuaternion(q);
+            c.copy(tag).sub(from); const dep = c.dot(vd); if (dep < 0.2) break;
+            const ty = c.dot(su) / dep / tanV, tx = c.dot(sr) / dep / tanH;   // tag in NDC
+            const top = (1 - (ty + belowTag + cardNdcH)) / 2 * H, bot = (1 - (ty + belowTag)) / 2 * H;
+            const left = (tx - cardNdcW / 2 + 1) / 2 * W, right = (tx + cardNdcW / 2 + 1) / 2 * W;
+            let dxPx = 0, dyPx = 0;   // how far the card should move on the page (+x right, +y down)
+            if (top < 8) dyPx = 8 - top;
+            if (right > W - 8) dxPx = (W - 8) - right;
+            if (left + dxPx < 8) dxPx = 8 - left;
+            for (const r of hud) {
+              const l = left + dxPx, rr = right + dxPx, t = top + dyPx, b = bot + dyPx;
+              if (rr <= r.left - 6 || l >= r.right + 6 || b <= r.top - 6 || t >= r.bottom + 6) continue;
+              // prefer moving left past the overlay if the card still fits; otherwise drop below it
+              const leftShift = (r.left - 6) - rr, downShift = (r.bottom + 6) - t;
+              if (l + leftShift >= 8 || -leftShift < downShift * 1.5) dxPx += leftShift; else dyPx += downShift;
+            }
+            if (Math.abs(dxPx) < 0.5 && Math.abs(dyPx) < 0.5) break;
+            // tilting the view right moves content left; tilting up moves content down
+            const D = at.distanceTo(from);
+            at.addScaledVector(sr, -(dxPx / W * 2) * D * tanH);
+            at.addScaledVector(su, (dyPx / H * 2) * D * tanV);
+          }
+        }
+      }
       return { from, at };
     },
     update(t) {
