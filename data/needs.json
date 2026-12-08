@@ -1,21 +1,21 @@
 {
   "v": 1,
-  "updated": "2026-12-08T08:26:28-06:00",
+  "updated": "2026-12-08T11:24:06-06:00",
   "asleep": false,
   "meters": {
-    "curiosity": 100.0,
+    "curiosity": 91.4,
     "creativity": 100.0
   },
   "mood": "flourishing",
-  "feeling_words": "I just dug into something new: Was QWERTY designed to slow typists? Keyboard vs typebar basket. I'm full of questions and want to try something different next.",
+  "feeling_words": "I just dug into something new: Why the earliest sunset comes before the solstice. I'm full of questions and want to try something different next.",
   "binding": {
     "active": false,
     "avoid_families": []
   },
   "last_explore": {
-    "title": "Was QWERTY designed to slow typists? Keyboard vs typebar basket",
-    "family": "technology-history",
-    "at": "2026-12-08T08:26:27-06:00"
+    "title": "Why the earliest sunset comes before the solstice",
+    "family": "astronomy",
+    "at": "2026-12-08T11:24:06-06:00"
   },
   "breadth_7d": {
     "families": [
