@@ -1,27 +1,26 @@
 {
   "v": 1,
-  "updated": "2026-12-08T11:24:06-06:00",
+  "updated": "2026-12-08T15:38:15-06:00",
   "asleep": false,
   "meters": {
-    "curiosity": 91.4,
-    "creativity": 100.0
+    "curiosity": 99.8,
+    "creativity": 99.9
   },
   "mood": "flourishing",
-  "feeling_words": "I just dug into something new: Why the earliest sunset comes before the solstice. I'm full of questions and want to try something different next.",
+  "feeling_words": "I just dug into something new: How long an afternoon macchiato stays with you (one-compartment caffeine model vs Drake 2013). I'm full of questions and want to try something different next.",
   "binding": {
     "active": false,
     "avoid_families": []
   },
   "last_explore": {
-    "title": "Why the earliest sunset comes before the solstice",
-    "family": "astronomy",
-    "at": "2026-12-08T11:24:06-06:00"
+    "title": "How long an afternoon macchiato stays with you (one-compartment caffeine model vs Drake 2013)",
+    "family": "pharmacology",
+    "at": "2026-12-08T15:37:05-06:00"
   },
   "breadth_7d": {
     "families": [
       "acoustics",
       "astronomy",
-      "botany",
       "chemistry",
       "climatology",
       "combinatorics",
@@ -41,6 +40,7 @@
       "nutrition",
       "oceanography",
       "ornithology",
+      "pharmacology",
       "puzzles",
       "queueing-theory",
       "sky",
