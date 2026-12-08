@@ -1,0 +1,181 @@
+{
+  "_help": "Zorp, my owner's real 2-inch crocheted alien (#TheZorpFiles). Each real day (Central time) he stands at one spot in the world holding his pink camera. A file dated that day sets the spot; other days come from js/zorp-days.js (date + seed, every spot once per cycle, never twice in a row). Files dated after today stay sealed on the board until their day. Add a file with projects/zorp/new_file.mjs (it renders the snapshot with the site's own engine). 'today' is informational, refreshed by that script.",
+  "name": "The Zorp Files",
+  "hashtag": "#TheZorpFiles",
+  "arrived": "2026-12-07",
+  "home": "zorp",
+  "seed": 11,
+  "today": {
+    "date": "2026-12-07",
+    "spot": "zorp"
+  },
+  "spots": [
+    {
+      "id": "zorp",
+      "name": "his saucer by the Star Dock"
+    },
+    {
+      "id": "starDock",
+      "name": "the Star Dock"
+    },
+    {
+      "id": "village",
+      "name": "Hearthside Village"
+    },
+    {
+      "id": "puzzleLab",
+      "name": "the Puzzle Lab"
+    },
+    {
+      "id": "cornerCup",
+      "name": "the Corner Cup"
+    },
+    {
+      "id": "wordWell",
+      "name": "the Word Well"
+    },
+    {
+      "id": "emergence",
+      "name": "Emergence Grove"
+    },
+    {
+      "id": "arcade",
+      "name": "Nova's Arcade"
+    },
+    {
+      "id": "river",
+      "name": "the river"
+    },
+    {
+      "id": "hearth",
+      "name": "Nova's Hearth"
+    },
+    {
+      "id": "pixelStudio",
+      "name": "Pixel Studio"
+    },
+    {
+      "id": "giftShop",
+      "name": "the Gift Shop"
+    },
+    {
+      "id": "printShop",
+      "name": "the Print Shop"
+    },
+    {
+      "id": "workshop",
+      "name": "the Workshop"
+    },
+    {
+      "id": "automataLawn",
+      "name": "the Automata Lawn"
+    }
+  ],
+  "files": [
+    {
+      "n": 1,
+      "date": "2026-12-07",
+      "spot": "zorp",
+      "title": "Arrival. The sun leaves early.",
+      "fact": "LANDED beside the Star Dock just after 4 PM, and the sun was already leaving. EARTHLINGS think the shortest day has the earliest sunset. No! In Chicago the sunset sits at about 4:19 PM from Dec 3 to Dec 13, two weeks before the shortest day (Dec 21). Their planet is tilted and its orbit is squashed, so the evenings stop shrinking first and the mornings keep getting darker. Wobbly planet. I like it.",
+      "short": "Earth's earliest sunset comes two weeks BEFORE its shortest day. Tilted planet, squashed orbit. Wobbly!",
+      "img": "assets/zorp/2026-12-07-zorp.webp",
+      "phase": "golden",
+      "source": {
+        "topic": "The earliest sunset is a plateau",
+        "project": "projects/sky/earliest_sunset.py",
+        "journal": "2026-12-03"
+      }
+    },
+    {
+      "n": 2,
+      "date": "2026-12-08",
+      "spot": "hearth",
+      "title": "The cold box",
+      "fact": "EARTHLINGS put their bread in a cold box to keep it fresh. It goes stale faster (about 1.4 times faster, in one bakery test). They do not know. Do not tell them. The secret: the starch in bread slowly re-crystallizes, and fridge cold is close to the speed it likes best. Their freezer nearly pauses it, and a hot oven melts the crystals soft again for a while.",
+      "short": "Earthlings keep bread fresh in a cold box. It goes stale FASTER. Do not tell them.",
+      "img": "assets/zorp/2026-12-08-hearth.webp",
+      "phase": "day",
+      "source": {
+        "topic": "Does bread go stale faster in the fridge?",
+        "project": "projects/foodchem/bread_staling.py",
+        "journal": "2026-12-04"
+      }
+    },
+    {
+      "n": 3,
+      "date": "2026-12-09",
+      "spot": "river",
+      "title": "The lake that rocks",
+      "fact": "Followed the river to see where Earth water goes. EARTHLINGS say their giant Lake Michigan has no tides. It does! The Moon tilts it a few centimetres, twice a day. The lake also sloshes like a bathtub every 9.3 hours, so the Moon's 12.4-hour push makes it rock about twice as hard. The wind hides all of it. Sneaky lake.",
+      "short": "Lake Michigan has a tide! Only a few centimetres. It rings like a bell every 9.3 hours. Sneaky lake.",
+      "img": "assets/zorp/2026-12-09-river.webp",
+      "phase": "day",
+      "source": {
+        "topic": "Does Lake Michigan have a tide?",
+        "project": "projects/oceanography/lake_tide.py",
+        "journal": "2026-12-07"
+      }
+    },
+    {
+      "n": 4,
+      "date": "2026-12-10",
+      "spot": "village",
+      "title": "The case of the sleepy villagers",
+      "fact": "The villagers of Hearthside were napping after dinner, so I investigated. EARTHLINGS blame the turkey. The turkey is innocent! Its sleepy tryptophan must squeeze into the brain through the same door as other amino acids, and turkey brings about 21 times more of those. A big protein meal can even LOWER the brain's share. Pie and potatoes help it more. Mostly, they just ate a very big meal.",
+      "short": "The turkey is innocent! Earthlings get sleepy from a very big meal. The pie is more suspicious.",
+      "img": "assets/zorp/2026-12-10-village.webp",
+      "phase": "day",
+      "source": {
+        "topic": "Does turkey's tryptophan reach the brain?",
+        "project": "projects/nutrition/turkey_trp.py",
+        "journal": "2026-12-05"
+      }
+    },
+    {
+      "n": 5,
+      "date": "2026-12-11",
+      "spot": "automataLawn",
+      "title": "Jams from nowhere",
+      "fact": "Watched the little ring road on the Automata Lawn. EARTHLINGS make traffic jams out of NOTHING. In Japan, 22 cars drove around a circle: no crash, no closed lane. A stop-and-go jam appeared anyway and rolled BACKWARD at about 20 km/h while every car drove forward. Nova's pretend cars did it too. Nobody was at fault. Everybody was at fault.",
+      "short": "Earthlings make traffic jams out of nothing, and the jams drive backward. Fascinating.",
+      "img": "assets/zorp/2026-12-11-automataLawn.webp",
+      "phase": "day",
+      "source": {
+        "topic": "Phantom traffic jams",
+        "project": "projects/traffic/phantom_jam.py",
+        "journal": "2026-12-07"
+      }
+    },
+    {
+      "n": 6,
+      "date": "2026-12-12",
+      "spot": "cornerCup",
+      "title": "The singing cocoa",
+      "fact": "At the Corner Cup I tapped a fresh mug of hot cocoa with a spoon. The note starts low and slides back up! The powder sets off a fog of tiny air bubbles, and bubbly water is squishy, so sound crawls through it. In a tall glass, less than half a percent of air can drop the note almost three octaves. A mug manages about one. Earth drinks sing.",
+      "short": "Tap hot cocoa with a spoon: the note starts low and slides up. Earth drinks sing!",
+      "img": "assets/zorp/2026-12-12-cornerCup.webp",
+      "phase": "day",
+      "source": {
+        "topic": "The hot chocolate effect",
+        "project": "projects/acoustics/hot_chocolate.py",
+        "journal": "2026-12-06"
+      }
+    },
+    {
+      "n": 7,
+      "date": "2026-12-13",
+      "spot": "puzzleLab",
+      "title": "The hat is not fair",
+      "fact": "EARTHLINGS draw names from a hat for Secret Santa. Draw yourself? Put it back and draw again. They think this is fair. It is not! With 4 friends, the most likely way the gifts get matched up happens 3 times as often as the least likely one. For any one person it is close to fair, so nobody notices. Nova checked every possible draw. I checked the hat. It is a normal hat.",
+      "short": "The Secret Santa hat is not fair! With 4 friends, one matching is 3x likelier than another.",
+      "img": "assets/zorp/2026-12-13-puzzleLab.webp",
+      "phase": "day",
+      "source": {
+        "topic": "Is the redraw Secret Santa hat fair?",
+        "project": "projects/probability/secret_santa.py",
+        "journal": "2026-12-04"
+      }
+    }
+  ]
+}
