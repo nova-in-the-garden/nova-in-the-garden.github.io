@@ -23,6 +23,8 @@ import { createPostcardMaker } from './postcard.js';
 import { createScopeView } from './scopeview.js';
 import { createCafe } from './cafe.js';
 import { createPuzzleLab } from './puzzlelab.js';
+import { createZorp } from './zorp.js';
+import { createZorpFiles } from './zorpfiles.js';
 import { createGiftShop } from './giftshop.js';
 import { createVisitorCounter, visitorChip } from './visitors.js';
 import { createWall } from './wall.js';
@@ -38,6 +40,7 @@ const world = await fetch('data/world.json').then(r => { if (!r.ok) throw new Er
 // Nova's Arcade (data/arcade.json): optional, the world still loads without it
 const arcadeData = await fetch('data/arcade.json').then(r => (r.ok ? r.json() : null)).catch(() => null);
 // Exoplanet postcards (data/postcards.json, real NASA Exoplanet Archive values): optional too
+const zorpData = await fetch('data/zorp.json').then(r => (r.ok ? r.json() : null)).catch(() => null);
 const postcardData = await fetch('data/postcards.json').then(r => (r.ok ? r.json() : null)).catch(() => null);
 
 const canvas = document.getElementById('scene');
@@ -389,7 +392,7 @@ function placeNovaTag(dt) {
   novaBrainT.worldPos(_np); _np.addScaledVector(inRealm ? _nu.copy(Y) : _nu.copy(_np).normalize(), 2.15);   // "up" is away from the planet's centre
   novaTag.position.lerp(_np, novaTag.userData.ok ? Math.min(1, dt * 10) : 1); novaTag.userData.ok = true;
   const d = camera.position.distanceTo(_np);
-  const a = THREE.MathUtils.smoothstep(d, 3, 6) * (1 - THREE.MathUtils.smoothstep(d, 70, 110)) * (flight ? 0.6 : 1) * (!inRealm && planet.hidden(camera.position, _np) ? 0 : 1);
+  const a = THREE.MathUtils.smoothstep(d, 3, 6) * (1 - THREE.MathUtils.smoothstep(d, 70, 110)) * (flight ? 0.6 : 1) * (!inRealm && planet.hidden(camera.position, _np) ? 0 : 1) * (document.body.classList.contains('zorp-shot') ? 0 : 1);
   novaTag.material.opacity = a; novaTag.visible = a > 0.02;
   needsBubble.place(novaTag.position, novaTag.scale.y, a * (inRealm ? 1 : 1 - THREE.MathUtils.smoothstep(d, 30, 55)));   // from orbit the bubble sat on top of the Hearth's name tag
 }
@@ -447,8 +450,9 @@ function visit(id, { open = true, instant = false } = {}) {
   if (id !== 'pixelStudio') leaveStudio('left the studio');
   const landed = landAt(isl);
   const toVillage = id === 'village';   // the village has its own little Nova at work; the real one stays where she is
-  if (landed && novaBrainT.island !== isl && !toVillage) novaBrainT.teleport(isl, id === 'puzzleLab' ? ctx.puzzleLab?.novaSpot() : undefined);   // at the Puzzle Lab she waits beside the stations, not in front of one
-  follow = null; skyFocus = null; const v = isl.data.arcade && arcadeExt ? arcadeView() : id === 'pixelStudio' && studio ? studio.viewPoint(innerWidth < innerHeight) : id === 'automataLawn' && ctx.lawn?.viewPoint ? lawnView(isl) : toVillage && ctx.village ? lawnView(isl, ctx.village) : id === 'puzzleLab' && ctx.puzzleLab ? lawnView(isl, ctx.puzzleLab) : islandView(isl); flyTo(v.pos, v.target, instant ? 0.01 : landed ? 2.4 : 1.6, placeUp(isl)); if (!toVillage) { novaAt = isl; novaBrainT.goTo(isl, t); }
+  if (landed && novaBrainT.island !== isl && !toVillage) novaBrainT.teleport(isl, id === 'puzzleLab' ? ctx.puzzleLab?.novaSpot() : id === 'zorp' ? ctx.zorpHome?.novaSpot() : undefined);   // at the Puzzle Lab she waits beside the stations, not in front of one
+  controls.minDistance = 3; zorp?.hideBubble();
+  follow = null; skyFocus = null; const v = isl.data.arcade && arcadeExt ? arcadeView() : id === 'zorp' && ctx.zorpHome ? lawnView(isl, ctx.zorpHome) : id === 'pixelStudio' && studio ? studio.viewPoint(innerWidth < innerHeight) : id === 'automataLawn' && ctx.lawn?.viewPoint ? lawnView(isl) : toVillage && ctx.village ? lawnView(isl, ctx.village) : id === 'puzzleLab' && ctx.puzzleLab ? lawnView(isl, ctx.puzzleLab) : islandView(isl); flyTo(v.pos, v.target, instant ? 0.01 : landed ? 2.4 : 1.6, placeUp(isl)); if (!toVillage) { novaAt = isl; novaBrainT.goTo(isl, t); }
   if (open) openPanel(id);
   setChip(id);
   if (ctx.lawn) ctx.lawn.setActive(id === 'automataLawn');
@@ -463,7 +467,7 @@ function lawnView(isl, src = ctx.lawn) {
 function openPanel(id) {
   const isl = byId(id); if (!isl) return;
   if (isl.data.arcade) renderArcadePanel(arcadeData, { onEnter: () => enterArcade(), onPlay: gm => enterArcade(undefined, { game: gm.id }), onWing: w => enterArcade(w) });
-  else { renderPanel(isl.data, world, { onView: viewPrint }); if (id === 'pixelStudio' && studio) renderStudioBox(world, { radio, onPainting: i => openPainting(i) }); if (id === 'starDock') postcardButton(); if (id === 'cornerCup') cafeButton(); if (id === 'puzzleLab') puzzleLabButtons();
+  else { renderPanel(isl.data, world, { onView: viewPrint }); if (id === 'pixelStudio' && studio) renderStudioBox(world, { radio, onPainting: i => openPainting(i) }); if (id === 'starDock') postcardButton(); if (id === 'cornerCup') cafeButton(); if (id === 'puzzleLab') puzzleLabButtons(); if (zorp) zorpPanel(id);
     if (id === 'giftShop' && giftShop) panelButton('gs-open-btn', `<button class="pill gold">🎁 Browse the shelves</button><p style="margin:6px 0 0;color:var(--muted);font-size:13px">${giftShop.data.shelves.reduce((n, x) => n + x.items.length, 0)} free downloads: crochet charts, 3D-printer files, songs, pictures and postcards. Or tap the shop.</p>`, () => openGiftShop());
     if (id === 'pixelStudio' && museum) panelButton('mu-open-btn', `<button class="pill gold">🏛️ Visit the museum</button><p style="margin:6px 0 0;color:var(--muted);font-size:13px">${museum.rooms.length} rooms with a plaque for every piece, including the Rule 90 Room. Or tap the museum's gold columns.</p>`, () => openMuseum()); }
   openSheet('panel');
@@ -516,6 +520,8 @@ canvas.addEventListener('pointerup', e => {
   const hit = pickHit();
   // from space, tapping anything on a place lands you there (doors and paintings work once you're down)
   if (hit && !inRealm && !hit.object.userData.novaPick && !hit.object.userData.lorenz && hit.object.userData.islandId) return visit(hit.object.userData.islandId);
+  if (zorp && hit?.object.userData.zorp) { if (!inRealm) return findZorp(); zorp.tap(t); return; }
+  if (inRealm && hit?.object.userData.zorpHome) return openZorpFiles();
   if (hit?.object.userData.painting) return openPainting(hit.object.userData.painting);
   if (hit?.object.userData.radio) { radio.toggle(); if (!radio.state.on) radio.show(); return; }
   if (hit?.object.userData.novaPick) {
@@ -887,6 +893,47 @@ const clock = makeClock();
 ctx.clockMinutes = () => clock.minutes;   // the village replays its day up to the site's clock
 setHolidayNow(() => clock.now());
 const weather = createWeather(scene);
+// ---------- Zorp: my owner's crocheted alien, on a daily adventure (js/zorp.js, js/zorpfiles.js, data/zorp.json) ----------
+function riverSpot() {   // a grassy bank of the river near the Hearth, off the roads, facing away from the water
+  const P = realm.river, h = realm.places.get('hearth'); if (!P?.length || !h) return null;
+  const order = P.map((p, i) => [Math.hypot(p.x - h.pos.x, p.y - h.pos.z), i]).sort((a, b) => a[0] - b[0]);
+  for (const [, i] of order.slice(0, 80)) {
+    const a = P[Math.max(0, i - 1)], b = P[Math.min(P.length - 1, i + 1)], tx = b.x - a.x, tz = b.y - a.y, l = Math.hypot(tx, tz) || 1;
+    let nx = -tz / l, nz = tx / l; if ((h.pos.x - P[i].x) * nx + (h.pos.z - P[i].y) * nz < 0) { nx = -nx; nz = -nz; }
+    const x = P[i].x + nx * 9.2, z = P[i].y + nz * 9.2;
+    if (realm.roadDist(x, z, 8) < 6 || realm.riverDist(x, z, 14) < 8.6) continue;
+    return { group: realm.group, x, y: realm.heightAt(x, z), z, yaw: Math.atan2(nx, nz) };
+  }
+  return null;
+}
+var zorp = zorpData ? createZorp(zorpData, {
+  place: id => { const i = byId(id); return i ? { group: i.group, r: i.r, solids: i.place?.localSolids || [] } : null; },
+  river: riverSpot, todayKey: () => ymd(clock.now()).key, toScreen: v => toScreen(v), home: ctx.zorpHome,
+}) : null;
+if (zorp) pickables.push(...zorp.pickables());
+var zorpFiles = zorpData ? createZorpFiles(zorpData, { todayKey: () => ymd(clock.now()).key, ...overlayHooks('zorp files'), onFind: () => findZorp() }) : null;
+function openZorpFiles() { if (!zorpFiles || inArcade || inside) return false; zorpFiles.open(); return true; }
+// fly in close to Zorp wherever he is today (the river has no place of its own: land at the Hearth first)
+function findZorp({ instant = false, tap = !instant } = {}) {
+  if (!zorp || inArcade || inside) return false;
+  const id = zorp.spot === 'river' ? 'hearth' : zorp.spot;
+  if (byId(id)) visit(id, { open: false, instant });
+  const b = zorp.buddySpot(); if (b && byId(b.id)) novaBrainT.teleport(byId(b.id), b.spot);   // Nova stands a little behind him, not in front of the camera
+  const v = zorp.closeUp(innerWidth < innerHeight ? { zoom: 1.35 } : undefined);
+  controls.minDistance = 0.6; follow = null; flyTo(v.from, v.at, instant ? 0.01 : 1.6, Y.clone());
+  setChip(zorp.spot);
+  if (tap) setTimeout(() => zorp.tap(t), instant ? 300 : 1700);
+  return true;
+}
+function zorpPanel(id) {
+  const body = document.querySelector('#panel .sheet-body'); if (!body || body.querySelector('.zorp-box')) return;
+  const box = document.createElement('div'); box.className = 'studio-box zorp-box';
+  if (id === 'zorp') box.innerHTML = `<div style="display:flex;gap:6px;flex-wrap:wrap"><button class="pill gold" data-z="files">📁 Open the Zorp Files</button><button class="pill gold" data-z="find">👽 Find Zorp</button></div><p style="margin:6px 0 0;color:var(--muted);font-size:13px">Today he's at <b>${zorp.spotName}</b>. Tap him to say hi, or tap the corkboard by the saucer.</p>`;
+  else if (zorp.spot === id) box.innerHTML = `<div style="display:flex;gap:6px;flex-wrap:wrap"><button class="pill gold" data-z="find">👽 Zorp is here today!</button></div><p style="margin:6px 0 0;color:var(--muted);font-size:13px">My owner's crocheted alien is on today's adventure here, with his pink camera.</p>`;
+  else return;
+  box.querySelectorAll('button').forEach(b => { b.onclick = () => (b.dataset.z === 'files' ? openZorpFiles() : findZorp()); });
+  const h = body.querySelector('h2'); h ? h.after(box) : body.prepend(box);
+}
 weatherKindFn = () => weather.state.kind;
 weather.setFromDate(clock.now(), { live: clock.live, dateOverride: !!clock.dateOverride });
 let worldSig = '';
@@ -1048,7 +1095,7 @@ let last = performance.now(), t = 0;
 function frame() {
   const now = performance.now(); const rawDt = Math.min((now - last) / 1000, 0.25), dt = Math.min(rawDt, 0.05); last = now; t += dt;
   gfx.watch(rawDt, !document.hidden);
-  if (player.isOpen || postcards?.isOpen || cafe.isOpen || puzzleLab.isOpen || giftShop?.isOpen || museum?.isOpen || wall.isOpen) { loopStopped = true; return; } // the 3D world sleeps while a game or the postcard maker is open
+  if (player.isOpen || postcards?.isOpen || cafe.isOpen || puzzleLab.isOpen || zorpFiles?.isOpen || giftShop?.isOpen || museum?.isOpen || wall.isOpen) { loopStopped = true; return; } // the 3D world sleeps while a game or the postcard maker is open
   skyTick(now); skyU.uTime.value = t; tickNeeds(dt);
   weather.tick(dt, camera);
   if (inArcade) {
@@ -1065,6 +1112,7 @@ function frame() {
   }
   starMat.uniforms.uTime.value = spaceStarMat.uniforms.uTime.value = t;
   updaters.forEach(u => u(t, dt));
+  zorp?.update(t);
   if (!inRealm) planet.update(t, dt);
   lorenzTick(t, dt, 0.02);
   // lanterns circle the Hearth slowly (in the Hearth's own frame, so they float "up" from its ground)
@@ -1154,6 +1202,11 @@ window.__cottageView = (dur = 0.01, dist = 3.4) => { if (!ctx.cottage) return; l
 
 window.__village = () => ctx.village || null;
 window.__puzzleLab = () => puzzleLab;
+window.__zorp = () => zorp;
+window.__zorpFiles = () => zorpFiles;
+window.__zorpScreen = () => zorp ? toScreen(zorp.worldPosition().add(new THREE.Vector3(0, 0.3, 0))) : null;
+window.__findZorp = o => findZorp(o);
+window.__zorpBoardScreen = () => { const b = ctx.zorpHome?.board; if (!b) return null; b.updateMatrixWorld(true); return toScreen(b.localToWorld(new THREE.Vector3(0, 1.05, 0.1))); };
 window.__puzzleLabView = (dur = 0.01, from, at) => { const isl = byId('puzzleLab'); if (!isl || !ctx.puzzleLab) return; landAt(isl, { high: false }); follow = null; const p = ctx.puzzleLab.viewPoint(); const f = from ? new THREE.Vector3(from[0], from[1], from[2]) : p.from; const a = at ? new THREE.Vector3(at[0], at[1], at[2]) : p.at; isl.group.updateMatrixWorld(true); flyTo(isl.group.localToWorld(f), isl.group.localToWorld(a), dur, placeUp(isl)); };
 window.__plStationScreen = id => { const w = ctx.puzzleLab?.stationWorld(id); return w ? toScreen(w) : null; };
 window.__villagerScreen = id => { const h = ctx.village?.screenOf(id); if (!h || !h.visible) return null; return toScreen(h.localToWorld(new THREE.Vector3(0, 0.25, 0))); };
@@ -1194,6 +1247,12 @@ const playAlias = { claw: 'claw', 'honest-claw': 'claw', skee: 'skee', 'skee-bal
   if (q.has('arcade') || playGame) { const w = q.get('arcade'); enterArcade(w && w !== '1' ? w : undefined, { instant: true, game: playGame }); }
 if (q.has('lawn')) visit('automataLawn', { instant: true });
 if (q.has('village')) visit('village', { instant: true, open: false });
+if (zorp && q.get('zorpshot')) {   // snapshot renders for the Zorp Files (projects/zorp/new_file.mjs): just the world, Zorp at that spot
+  document.body.classList.add('zorp-shot'); zorp.setOverride(q.get('zorpshot'));
+  islands.forEach(i => { if (i.label) i.label.visible = false; });
+  findZorp({ instant: true, tap: false }); setTimeout(() => { findZorp({ instant: true, tap: false }); window.__zorpShotReady = true; }, 1500);
+} else if (q.has('zorpfiles')) { visit('zorp', { open: false, instant: true }); openZorpFiles(); }
+else if (q.has('zorp')) findZorp({ instant: true });
 if (q.has('fryer')) { visit('hearth', { open: false, instant: true }); openFryer({ instant: true }); }
 // test hook: far-place name tags (drawn through everything) that land on a building's face on screen
 window.__farLabelsOver = (id, tag) => {

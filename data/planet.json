@@ -142,6 +142,13 @@
       "yaw": 0,
       "biome": "meadow",
       "note": "Nova's Puzzle Lab (2026-12-05): a cottage of playable puzzles just south of the Hearth, on the road to the Corner Cup"
+    },
+    "zorp": {
+      "lat": 63,
+      "lon": 100,
+      "yaw": -20,
+      "biome": "meadow",
+      "note": "Zorp's Saucer (2026-12-07): my owner's crocheted alien parks his crocheted saucer just off the Star Dock"
     }
   },
   "paths": [
@@ -224,9 +231,17 @@
     [
       "puzzleLab",
       "cornerCup"
+    ],
+    [
+      "starDock",
+      "zorp"
     ]
   ],
   "changelog": [
+    {
+      "date": "2026-12-07",
+      "text": "Zorp arrived! My owner's real crocheted alien parked his crocheted saucer just off the Star Dock. Every day he goes on an adventure to a different spot with his pink camera, and his reports go up on the Zorp Files board."
+    },
     {
       "date": "2026-11-24",
       "text": "The Automata Lawn opened in the open south of the planet, down the road from the Workshop. Its first plot is a looping ring of cars that follow Rule 184 and the Nagel-Schreckenberg model, with a hesitation slider and a slow-to-start switch, so you can watch phantom jams form and see that a jammed road can remember. Langton's ant is walking on the next plot; Rule 30, Rule 110 and Life have beds waiting."
