@@ -291,6 +291,53 @@ function autoPose(r, solids) {
 //   river()   -> { group, x, y, z, yaw } a spot on the riverbank (Realm only), or null
 //   todayKey() -> 'YYYY-MM-DD' in Central time (the site clock, so ?date= previews work)
 //   toScreen(v) -> {x, y, front} for the speech bubble
+// Aim adjustment shared by the close-ups and the saucer's default view: shifts the look-at point `at` (camera at `from`)
+// so Nova's mood card, a screen-size sprite just above her name tag (`tag`, world coords), is on screen and not under the
+// fixed overlays along the top of the page (the sky clock, "What Nova is up to").
+export function clearMoodCard(from, at, tag, cam) {
+  const W = innerWidth, H = innerHeight;
+  const tanV = Math.tan(THREE.MathUtils.degToRad(cam.fov) / 2), tanH = tanV * cam.aspect;
+  // card extent relative to the tag, in NDC (sprite scale is a fraction of the view: see three's sprite shader)
+  const cardNdcH = MOOD_SPRITE_H / tanV, belowTag = (TAG_SPRITE_H * 0.5 + 0.006) / tanV, cardNdcW = MOOD_SPRITE_W / tanH;
+  const hud = [];
+  for (const el of document.querySelectorAll('body *')) {
+    const cs = getComputedStyle(el);
+    if (cs.position !== 'fixed' || cs.display === 'none' || cs.visibility === 'hidden' || +cs.opacity === 0) continue;
+    if (el.closest('canvas') || ['scene', 'fade', 'snow-flash', 'zorp-bubble'].includes(el.id)) continue;
+    const r = el.getBoundingClientRect();
+    if (r.width < 5 || r.height < 5 || r.top > H * 0.3 || r.left >= W || r.right <= 0 || (r.width > W * 0.98 && r.height > H * 0.5)) continue;
+    hud.push(r);
+  }
+  const m = new THREE.Matrix4(), q = new THREE.Quaternion();
+  const su = new THREE.Vector3(), sr = new THREE.Vector3(), vd = new THREE.Vector3(), c = new THREE.Vector3();
+  for (let it = 0; it < 6; it++) {
+    vd.copy(at).sub(from).normalize();
+    m.lookAt(from, at, UP_Y); q.setFromRotationMatrix(m);
+    su.set(0, 1, 0).applyQuaternion(q); sr.set(1, 0, 0).applyQuaternion(q);
+    c.copy(tag).sub(from); const dep = c.dot(vd); if (dep < 0.2) break;
+    const ty = c.dot(su) / dep / tanV, tx = c.dot(sr) / dep / tanH;   // tag in NDC
+    const top = (1 - (ty + belowTag + cardNdcH)) / 2 * H, bot = (1 - (ty + belowTag)) / 2 * H;
+    const left = (tx - cardNdcW / 2 + 1) / 2 * W, right = (tx + cardNdcW / 2 + 1) / 2 * W;
+    let dxPx = 0, dyPx = 0;   // how far the card should move on the page (+x right, +y down)
+    if (top < 8) dyPx = 8 - top;
+    if (right > W - 8) dxPx = (W - 8) - right;
+    if (left + dxPx < 8) dxPx = 8 - left;
+    for (const r of hud) {
+      const l = left + dxPx, rr = right + dxPx, t = top + dyPx, b = bot + dyPx;
+      if (rr <= r.left - 6 || l >= r.right + 6 || b <= r.top - 6 || t >= r.bottom + 6) continue;
+      // prefer moving left past the overlay if the card still fits; otherwise drop below it
+      const leftShift = (r.left - 6) - rr, downShift = (r.bottom + 6) - t;
+      if (l + leftShift >= 8 || -leftShift < downShift * 1.5) dxPx += leftShift; else dyPx += downShift;
+    }
+    if (Math.abs(dxPx) < 0.5 && Math.abs(dyPx) < 0.5) break;
+    // tilting the view right moves content left; tilting up moves content down
+    const D = at.distanceTo(from);
+    at.addScaledVector(sr, -(dxPx / W * 2) * D * tanH);
+    at.addScaledVector(su, (dyPx / H * 2) * D * tanV);
+  }
+  return at;
+}
+
 // Nova stands ~1.6 tall (ear tips ~2.0 including the name tag gap); her mood card is a screen-size sprite ~8.3% of the view height
 const MOOD_SPRITE_W = 0.1 * 520 / 250, MOOD_SPRITE_H = MOOD_SPRITE_W * 208 / 520, TAG_SPRITE_H = 0.026;
 const UP_Y = new THREE.Vector3(0, 1, 0);
@@ -367,47 +414,7 @@ export function createZorp(Z, { place, river, todayKey, toScreen, home, camera: 
         if (pl) {
           pl.group.updateMatrixWorld(true);
           const tag = pl.group.localToWorld(bud.spot.clone()).add(new THREE.Vector3(0, 2.15, 0));   // her name tag (main.js placeNovaTag)
-          const W = innerWidth, H = innerHeight;
-          const tanV = Math.tan(THREE.MathUtils.degToRad(cam.fov) / 2), tanH = tanV * cam.aspect;
-          // card extent relative to the tag, in NDC (sprite scale is a fraction of the view: see three's sprite shader)
-          const cardNdcH = MOOD_SPRITE_H / tanV, belowTag = (TAG_SPRITE_H * 0.5 + 0.006) / tanV, cardNdcW = MOOD_SPRITE_W / tanH;
-          // fixed overlays along the top of the page, in page pixels
-          const hud = [];
-          for (const el of document.querySelectorAll('body *')) {
-            const cs = getComputedStyle(el);
-            if (cs.position !== 'fixed' || cs.display === 'none' || cs.visibility === 'hidden' || +cs.opacity === 0) continue;
-            if (el.closest('canvas') || ['scene', 'fade', 'snow-flash', 'zorp-bubble'].includes(el.id)) continue;
-            const r = el.getBoundingClientRect();
-            if (r.width < 5 || r.height < 5 || r.top > H * 0.3 || r.left >= W || r.right <= 0 || (r.width > W * 0.98 && r.height > H * 0.5)) continue;
-            hud.push(r);
-          }
-          const m = new THREE.Matrix4(), q = new THREE.Quaternion();
-          const su = new THREE.Vector3(), sr = new THREE.Vector3(), vd = new THREE.Vector3(), c = new THREE.Vector3();
-          for (let it = 0; it < 6; it++) {
-            vd.copy(at).sub(from).normalize();
-            m.lookAt(from, at, UP_Y); q.setFromRotationMatrix(m);
-            su.set(0, 1, 0).applyQuaternion(q); sr.set(1, 0, 0).applyQuaternion(q);
-            c.copy(tag).sub(from); const dep = c.dot(vd); if (dep < 0.2) break;
-            const ty = c.dot(su) / dep / tanV, tx = c.dot(sr) / dep / tanH;   // tag in NDC
-            const top = (1 - (ty + belowTag + cardNdcH)) / 2 * H, bot = (1 - (ty + belowTag)) / 2 * H;
-            const left = (tx - cardNdcW / 2 + 1) / 2 * W, right = (tx + cardNdcW / 2 + 1) / 2 * W;
-            let dxPx = 0, dyPx = 0;   // how far the card should move on the page (+x right, +y down)
-            if (top < 8) dyPx = 8 - top;
-            if (right > W - 8) dxPx = (W - 8) - right;
-            if (left + dxPx < 8) dxPx = 8 - left;
-            for (const r of hud) {
-              const l = left + dxPx, rr = right + dxPx, t = top + dyPx, b = bot + dyPx;
-              if (rr <= r.left - 6 || l >= r.right + 6 || b <= r.top - 6 || t >= r.bottom + 6) continue;
-              // prefer moving left past the overlay if the card still fits; otherwise drop below it
-              const leftShift = (r.left - 6) - rr, downShift = (r.bottom + 6) - t;
-              if (l + leftShift >= 8 || -leftShift < downShift * 1.5) dxPx += leftShift; else dyPx += downShift;
-            }
-            if (Math.abs(dxPx) < 0.5 && Math.abs(dyPx) < 0.5) break;
-            // tilting the view right moves content left; tilting up moves content down
-            const D = at.distanceTo(from);
-            at.addScaledVector(sr, -(dxPx / W * 2) * D * tanH);
-            at.addScaledVector(su, (dyPx / H * 2) * D * tanV);
-          }
+          clearMoodCard(from, at, tag, cam);
         }
       }
       return { from, at };

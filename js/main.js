@@ -23,7 +23,7 @@ import { createPostcardMaker } from './postcard.js';
 import { createScopeView } from './scopeview.js';
 import { createCafe } from './cafe.js';
 import { createPuzzleLab } from './puzzlelab.js';
-import { createZorp } from './zorp.js';
+import { createZorp, clearMoodCard } from './zorp.js';
 import { createZorpFiles } from './zorpfiles.js';
 import { createGiftShop } from './giftshop.js';
 import { createVisitorCounter, visitorChip } from './visitors.js';
@@ -462,7 +462,10 @@ function visit(id, { open = true, instant = false } = {}) {
 function lawnView(isl, src = ctx.lawn) {
   const p = src.viewPoint();
   isl.group.updateMatrixWorld(true);
-  return { pos: isl.group.localToWorld(p.from.clone()), target: isl.group.localToWorld(p.at.clone()), up: placeUp(isl) };
+  const v = { pos: isl.group.localToWorld(p.from.clone()), target: isl.group.localToWorld(p.at.clone()), up: placeUp(isl) };
+  // the saucer: keep Nova's mood card clear of the sky clock and "What Nova is up to" (same aim adjustment as the close-ups)
+  if (isl === byId('zorp') && ctx.zorpHome?.novaSpot && inRealm) clearMoodCard(v.pos, v.target, isl.group.localToWorld(ctx.zorpHome.novaSpot()).add(new THREE.Vector3(0, 2.15, 0)), camera);
+  return v;
 }
 function openPanel(id) {
   const isl = byId(id); if (!isl) return;
