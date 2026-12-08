@@ -20,7 +20,8 @@ h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:600;letter-spac
 #snow-flash{position:fixed;inset:0;background:#f4f8fc;opacity:0;pointer-events:none;z-index:25;transition:none}
 #play-hint{margin:0;color:#e8eef6;font-size:12.5px;line-height:1.35;background:rgba(20,16,22,.62);border:1px solid rgba(200,220,255,.35);padding:3px 12px;border-radius:16px;white-space:nowrap}
 body.in-house #play-hud,body.in-arcade #play-hud,body.walking #play-hud,body.pc-open #play-hud,body.cafe-open #play-hud,body.gs-open #play-hud,body.mu-open #play-hud,body.wl-open #play-hud{display:none}
-#chips{position:fixed;left:0;right:0;bottom:max(12px,env(safe-area-inset-bottom));display:flex;gap:8px;padding:0 14px;overflow-x:auto;scrollbar-width:none;justify-content:center;z-index:4}
+#chips{position:fixed;left:0;right:0;bottom:max(12px,env(safe-area-inset-bottom));display:flex;gap:8px;padding:0 14px;overflow-x:auto;scrollbar-width:none;justify-content:flex-start;z-index:4}
+#chips>:first-child{margin-left:auto}#chips>:last-child{margin-right:auto}   /* centred when it fits, scrolls from the first chip when it doesn't */
 #chips::-webkit-scrollbar{display:none}
 #chips .pill.on{border-color:var(--gold);color:var(--gold2)}
 .sheet{position:fixed;top:0;right:0;height:100%;width:min(440px,100vw);background:var(--panel);border-left:1px solid var(--line);transform:translateX(105%);transition:transform .45s cubic-bezier(.2,.8,.2,1);z-index:10;backdrop-filter:blur(10px);display:flex;flex-direction:column}
