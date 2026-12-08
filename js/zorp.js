@@ -294,7 +294,7 @@ function autoPose(r, solids) {
 // Aim adjustment shared by the close-ups and the saucer's default view: shifts the look-at point `at` (camera at `from`)
 // so Nova's mood card, a screen-size sprite just above her name tag (`tag`, world coords), is on screen and not under the
 // fixed overlays along the top of the page (the sky clock, "What Nova is up to").
-export function clearMoodCard(from, at, tag, cam) {
+export function clearMoodCard(from, at, tag, cam, { down = false } = {}) {
   const W = innerWidth, H = innerHeight;
   const tanV = Math.tan(THREE.MathUtils.degToRad(cam.fov) / 2), tanH = tanV * cam.aspect;
   // card extent relative to the tag, in NDC (sprite scale is a fraction of the view: see three's sprite shader)
@@ -327,7 +327,7 @@ export function clearMoodCard(from, at, tag, cam) {
       if (rr <= r.left - 6 || l >= r.right + 6 || b <= r.top - 6 || t >= r.bottom + 6) continue;
       // prefer moving left past the overlay if the card still fits; otherwise drop below it
       const leftShift = (r.left - 6) - rr, downShift = (r.bottom + 6) - t;
-      if (l + leftShift >= 8 || -leftShift < downShift * 1.5) dxPx += leftShift; else dyPx += downShift;
+      if (!down && (l + leftShift >= 8 || -leftShift < downShift * 1.5)) dxPx += leftShift; else dyPx += downShift;
     }
     if (Math.abs(dxPx) < 0.5 && Math.abs(dyPx) < 0.5) break;
     // tilting the view right moves content left; tilting up moves content down

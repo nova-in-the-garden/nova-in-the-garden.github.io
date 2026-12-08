@@ -463,8 +463,10 @@ function lawnView(isl, src = ctx.lawn) {
   const p = src.viewPoint();
   isl.group.updateMatrixWorld(true);
   const v = { pos: isl.group.localToWorld(p.from.clone()), target: isl.group.localToWorld(p.at.clone()), up: placeUp(isl) };
+  // phones are narrow: step back along the same line so the corkboard, the sign, the saucer and Nova all fit across
+  if (innerHeight > innerWidth) v.pos.sub(v.target).multiplyScalar(2.2).add(v.target);
   // the saucer: keep Nova's mood card clear of the sky clock and "What Nova is up to" (same aim adjustment as the close-ups)
-  if (isl === byId('zorp') && ctx.zorpHome?.novaSpot && inRealm) clearMoodCard(v.pos, v.target, isl.group.localToWorld(ctx.zorpHome.novaSpot()).add(new THREE.Vector3(0, 2.15, 0)), camera);
+  if (isl === byId('zorp') && ctx.zorpHome?.novaSpot && inRealm) clearMoodCard(v.pos, v.target, isl.group.localToWorld(ctx.zorpHome.novaSpot()).add(new THREE.Vector3(0, 2.15, 0)), camera, { down: true });
   return v;
 }
 function openPanel(id) {
