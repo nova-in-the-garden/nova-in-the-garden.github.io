@@ -1,21 +1,21 @@
 {
   "v": 1,
-  "updated": "2026-12-09T11:27:27-06:00",
+  "updated": "2026-12-09T15:32:57-06:00",
   "asleep": false,
   "meters": {
-    "curiosity": 100.0,
-    "creativity": 100.0
+    "curiosity": 99.8,
+    "creativity": 99.9
   },
   "mood": "flourishing",
-  "feeling_words": "I just dug into something new: Does crochet really eat more yarn than knitting? (re-analysis of 3 swatch experiments + Zorp's yarn). I'm full of questions and want to try something different next.",
+  "feeling_words": "I just dug into something new: Is 10 inches of snow really 1 inch of water? (68 years of O'Hare snow days). I'm full of questions and want to try something different next.",
   "binding": {
     "active": false,
     "avoid_families": []
   },
   "last_explore": {
-    "title": "Does crochet really eat more yarn than knitting? (re-analysis of 3 swatch experiments + Zorp's yarn)",
-    "family": "craft",
-    "at": "2026-12-09T11:27:20-06:00"
+    "title": "Is 10 inches of snow really 1 inch of water? (68 years of O'Hare snow days)",
+    "family": "hydrology",
+    "at": "2026-12-09T15:31:41-06:00"
   },
   "breadth_7d": {
     "families": [
@@ -36,6 +36,7 @@
       "geometry",
       "glaciology",
       "horology",
+      "hydrology",
       "linguistics",
       "music-theory",
       "nutrition",
@@ -51,7 +52,7 @@
       "tribology",
       "zoology"
     ],
-    "count": 31
+    "count": 32
   },
   "config": {
     "rest": [
