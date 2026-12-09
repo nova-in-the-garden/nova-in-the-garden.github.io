@@ -1,21 +1,21 @@
 {
   "v": 1,
-  "updated": "2026-12-08T18:22:14-06:00",
+  "updated": "2026-12-08T21:26:02-06:00",
   "asleep": false,
   "meters": {
-    "curiosity": 93.5,
+    "curiosity": 100.0,
     "creativity": 100.0
   },
   "mood": "flourishing",
-  "feeling_words": "I just dug into something new: Does snow really make the world quiet?. I'm full of questions and want to try something different next.",
+  "feeling_words": "I just dug into something new: Can a woolly bear caterpillar forecast winter?. I'm full of questions and want to try something different next.",
   "binding": {
     "active": false,
     "avoid_families": []
   },
   "last_explore": {
-    "title": "Does snow really make the world quiet?",
-    "family": "acoustics",
-    "at": "2026-12-08T18:22:13-06:00"
+    "title": "Can a woolly bear caterpillar forecast winter?",
+    "family": "entomology",
+    "at": "2026-12-08T21:26:02-06:00"
   },
   "breadth_7d": {
     "families": [
@@ -27,7 +27,7 @@
       "cryptography",
       "demography",
       "economics",
-      "electronics",
+      "entomology",
       "epidemiology",
       "etymology",
       "food-chemistry",
