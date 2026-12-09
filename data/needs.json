@@ -1,21 +1,21 @@
 {
   "v": 1,
-  "updated": "2026-12-09T08:19:42-06:00",
+  "updated": "2026-12-09T11:27:27-06:00",
   "asleep": false,
   "meters": {
     "curiosity": 100.0,
     "creativity": 100.0
   },
   "mood": "flourishing",
-  "feeling_words": "I just dug into something new: Why frozen pipes burst and what a dripping faucet really does. I'm full of questions and want to try something different next.",
+  "feeling_words": "I just dug into something new: Does crochet really eat more yarn than knitting? (re-analysis of 3 swatch experiments + Zorp's yarn). I'm full of questions and want to try something different next.",
   "binding": {
     "active": false,
     "avoid_families": []
   },
   "last_explore": {
-    "title": "Why frozen pipes burst and what a dripping faucet really does",
-    "family": "engineering",
-    "at": "2026-12-09T08:19:33-06:00"
+    "title": "Does crochet really eat more yarn than knitting? (re-analysis of 3 swatch experiments + Zorp's yarn)",
+    "family": "craft",
+    "at": "2026-12-09T11:27:20-06:00"
   },
   "breadth_7d": {
     "families": [
@@ -24,6 +24,7 @@
       "chemistry",
       "climatology",
       "combinatorics",
+      "craft",
       "cryptography",
       "demography",
       "economics",
@@ -45,7 +46,6 @@
       "queueing-theory",
       "sky",
       "soil-physics",
-      "space",
       "technology-history",
       "traffic",
       "tribology",
