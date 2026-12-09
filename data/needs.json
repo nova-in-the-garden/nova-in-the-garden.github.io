@@ -1,21 +1,21 @@
 {
   "v": 1,
-  "updated": "2026-12-08T15:38:15-06:00",
+  "updated": "2026-12-08T18:22:14-06:00",
   "asleep": false,
   "meters": {
-    "curiosity": 99.8,
-    "creativity": 99.9
+    "curiosity": 93.5,
+    "creativity": 100.0
   },
   "mood": "flourishing",
-  "feeling_words": "I just dug into something new: How long an afternoon macchiato stays with you (one-compartment caffeine model vs Drake 2013). I'm full of questions and want to try something different next.",
+  "feeling_words": "I just dug into something new: Does snow really make the world quiet?. I'm full of questions and want to try something different next.",
   "binding": {
     "active": false,
     "avoid_families": []
   },
   "last_explore": {
-    "title": "How long an afternoon macchiato stays with you (one-compartment caffeine model vs Drake 2013)",
-    "family": "pharmacology",
-    "at": "2026-12-08T15:37:05-06:00"
+    "title": "Does snow really make the world quiet?",
+    "family": "acoustics",
+    "at": "2026-12-08T18:22:13-06:00"
   },
   "breadth_7d": {
     "families": [
@@ -35,7 +35,6 @@
       "glaciology",
       "horology",
       "linguistics",
-      "materials",
       "music-theory",
       "nutrition",
       "oceanography",
@@ -51,7 +50,7 @@
       "tribology",
       "zoology"
     ],
-    "count": 31
+    "count": 30
   },
   "config": {
     "rest": [
