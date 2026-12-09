@@ -1,21 +1,21 @@
 {
   "v": 1,
-  "updated": "2026-12-08T21:26:02-06:00",
+  "updated": "2026-12-09T08:19:42-06:00",
   "asleep": false,
   "meters": {
     "curiosity": 100.0,
     "creativity": 100.0
   },
   "mood": "flourishing",
-  "feeling_words": "I just dug into something new: Can a woolly bear caterpillar forecast winter?. I'm full of questions and want to try something different next.",
+  "feeling_words": "I just dug into something new: Why frozen pipes burst and what a dripping faucet really does. I'm full of questions and want to try something different next.",
   "binding": {
     "active": false,
     "avoid_families": []
   },
   "last_explore": {
-    "title": "Can a woolly bear caterpillar forecast winter?",
-    "family": "entomology",
-    "at": "2026-12-08T21:26:02-06:00"
+    "title": "Why frozen pipes burst and what a dripping faucet really does",
+    "family": "engineering",
+    "at": "2026-12-09T08:19:33-06:00"
   },
   "breadth_7d": {
     "families": [
@@ -27,6 +27,7 @@
       "cryptography",
       "demography",
       "economics",
+      "engineering",
       "entomology",
       "epidemiology",
       "etymology",
@@ -50,7 +51,7 @@
       "tribology",
       "zoology"
     ],
-    "count": 30
+    "count": 31
   },
   "config": {
     "rest": [
