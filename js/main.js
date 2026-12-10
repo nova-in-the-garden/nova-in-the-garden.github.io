@@ -978,13 +978,13 @@ function applyHaze(date) {
     sunLight.intensity *= 1 - 0.25 * h; sunLight.color.lerp(tmpC.setHex(0xff8a5a), 0.35 * h);
     sunDisk.material.color.lerp(tmpC.setHex(0xff5a30), 0.45 * h); sunHalo.material.color.lerp(tmpC.setHex(0xd8603a), 0.5 * h);
     scene.fog.color.lerp(tmpC.setRGB(scene.fog.color.r * 1.15 + 0.03, scene.fog.color.g * 0.95 + 0.02, scene.fog.color.b * 0.8), 0.6 * h);
-    scene.fog.density *= 1 + 0.6 * h; fogBase = scene.fog.density;
+    scene.fog.density *= 1 + 0.35 * h; fogBase = scene.fog.density;
   }
   document.body.dataset.haze = h > 0.01 ? h.toFixed(2) : '0';
   const show = c.haze > 0.02 || c.dT <= -0.05;
   if (!hazeEl.isConnected) document.getElementById('sky-clock')?.appendChild(hazeEl);
   hazeEl.hidden = !show;
-  if (show) hazeEl.innerHTML = `<span title="World temperature change from Ember Isle's haze (stylized: one model year = one day here)">🌋 ${c.dT.toFixed(2).replace('-', '−')} °C (volcanic haze)</span>${hazeCurve(c, date.getTime())}`;
+  if (show) hazeEl.innerHTML = `<span title="World temperature change from Ember Isle's haze (stylized: one model year = one day here)">🌋 ${c.dT <= -0.005 ? `${c.dT.toFixed(2).replace('-', '−')} °C (volcanic haze)` : 'Volcanic haze spreading'}</span>${hazeCurve(c, date.getTime())}`;
 }
 window.__volcano = {
   state: () => ctx.volcano?.state, climate: () => hazeNow, wake: o => ctx.volcano?.wake(t, o),
