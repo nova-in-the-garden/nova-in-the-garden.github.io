@@ -1,32 +1,32 @@
 {
   "v": 1,
-  "updated": "2026-12-09T18:25:13-06:00",
+  "updated": "2026-12-09T21:22:27-06:00",
   "asleep": false,
   "meters": {
     "curiosity": 100.0,
     "creativity": 100.0
   },
   "mood": "flourishing",
-  "feeling_words": "I just dug into something new: Are September babies really holiday babies?. I'm full of questions and want to try something different next.",
+  "feeling_words": "I just dug into something new: Do poinsettias really need 14 hours of darkness?. I'm full of questions and want to try something different next.",
   "binding": {
     "active": false,
     "avoid_families": []
   },
   "last_explore": {
-    "title": "Are September babies really holiday babies?",
-    "family": "demography",
-    "at": "2026-12-09T18:25:13-06:00"
+    "title": "Do poinsettias really need 14 hours of darkness?",
+    "family": "botany",
+    "at": "2026-12-09T21:22:27-06:00"
   },
   "breadth_7d": {
     "families": [
       "acoustics",
       "astronomy",
+      "botany",
       "climatology",
       "combinatorics",
       "craft",
       "cryptography",
       "demography",
-      "economics",
       "engineering",
       "entomology",
       "epidemiology",
