@@ -1041,6 +1041,7 @@ function realmFrame(dt) {
   grass.snow = realm.snow; grass.update(t, c); life.weather = weather.state.kind; life.update(t, dt, c);
   realm.update(t, dt, c, { occluders: realmOcc, placeVisible: (id, near) => { const i = byId(id); if (i) i.group.visible = near; } });
   for (const o of xray) { o.getWorldPosition(_lw); o.visible = c.distanceTo(_lw) < (walker.active ? 28 : 16); }
+  hideLabelsUnderHud();
   if ((mapT += dt) > 0.05) { mapT = 0; camera.getWorldDirection(_cf); realm.drawMap(mapCtx, 300, 300, c, Math.atan2(_cf.x, -_cf.z), 0.55); }
 }
 // Print Shop models load only once you're near the shop (saves ~7 MB on first load)
@@ -1113,6 +1114,23 @@ function applySky(date) {
   document.body.dataset.sky = st.phase.id;
   skyClock.update(st, clock);
   return st;
+}
+// far-place name tags are drawn through everything: hide one while it sits behind a HUD element (e.g. the haze readout)
+const HUD_SEL = '#hud-title, #btn-upto, #sky-clock > *, #chips, #hint, #toast, .sheet.open, #minimap, #map';
+const _hv = new THREE.Vector3(), _hudRects = []; let _hudT = 0;
+function hideLabelsUnderHud() {
+  if ((_hudT -= 1) > 0 && _hudRects.length) { /* refresh rects ~4x a second */ } else {
+    _hudT = 15; _hudRects.length = 0;
+    document.querySelectorAll(HUD_SEL).forEach(e => { if (e.hidden || !e.offsetParent && getComputedStyle(e).position !== 'fixed') return; const r = e.getBoundingClientRect(); if (r.width > 2 && r.height > 2 && getComputedStyle(e).visibility !== 'hidden') _hudRects.push(r); });
+  }
+  for (const [, p] of realm.places) {
+    if (p.near || !p.lab || !p.lab.visible) continue;
+    p.lab.getWorldPosition(_hv).project(camera); if (_hv.z > 1) continue;
+    const x = (_hv.x + 1) / 2 * innerWidth, y = (1 - _hv.y) / 2 * innerHeight;
+    const img = p.lab.material.map?.image, asp = img ? img.width / img.height : 3;
+    const h = camera.projectionMatrix.elements[5] * p.lab.scale.y * 0.5 * innerHeight, w = h * asp;   // sizeAttenuation false: view-space size = scale, so px = proj[5] * scale / 2 * height   // sizeAttenuation false: scale is a fraction of the view height
+    if (_hudRects.some(r => x + w / 2 > r.left - 4 && x - w / 2 < r.right + 4 && y + h / 2 > r.top - 4 && y - h / 2 < r.bottom + 4)) { p.lab.visible = false; p.lab.userData.hudHid = true; }
+  }
 }
 const skyClock = setupSkyClock({ clock, onChange: () => { skyDirty = true; } });
 let shownMin = null, lastSky = 0, skyDirty = false, lastTick = performance.now();
