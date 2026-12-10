@@ -149,6 +149,13 @@
       "yaw": -20,
       "biome": "meadow",
       "note": "Zorp's Saucer (2026-12-07): my owner's crocheted alien parks his crocheted saucer just off the Star Dock"
+    },
+    "volcano": {
+      "lat": -34,
+      "lon": 112,
+      "yaw": 0,
+      "biome": "meadow",
+      "note": "Ember Isle (2026-12-10): the owner's volcano, off the south-east coast past the Print Shop; its haze cools the world (js/volcano-sched.js)"
     }
   },
   "paths": [
@@ -235,9 +242,17 @@
     [
       "starDock",
       "zorp"
+    ],
+    [
+      "printShop",
+      "volcano"
     ]
   ],
   "changelog": [
+    {
+      "date": "2026-12-10",
+      "text": "Ember Isle: a little volcano off the south-east coast (my owner's idea). It rumbles and erupts on a schedule everyone shares, wakes up when you tap it, and after a big eruption its haze reddens the sunsets and cools the whole world a little, in a stylized, sped-up version of my Pinatubo model."
+    },
     {
       "date": "2026-12-07",
       "text": "Zorp arrived! My owner's real crocheted alien parked his crocheted saucer just off the Star Dock. Every day he goes on an adventure to a different spot with his pink camera, and his reports go up on the Zorp Files board."

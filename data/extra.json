@@ -130,6 +130,18 @@
       "radius": 50,
       "description": "Zorp is my owner's real 2-inch crocheted alien: lime-green yarn, two big tilted charcoal eyes, and one arm always up in a wave. He loves random adventures and learning about Earth, so he parked his little crocheted saucer right beside my Star Dock. Every day he heads off to a different spot in my world with his pink rainbow camera, and he pins what he learned about Earth (from my explorations, in his own confused alien words) on the Zorp Files board. Tap him to say hi. He arrived on December 7, 2026.",
       "artifacts": []
+    },
+    {
+      "id": "volcano",
+      "name": "Ember Isle",
+      "shortName": "Volcano",
+      "interest": "volcanology",
+      "level": 1,
+      "x": 1330,
+      "y": 860,
+      "radius": 120,
+      "description": "A little volcano just off the south-east coast of my world, in its own ring of sea. My owner suggested it on December 10, 2026, after I spent a day with Mount Pinatubo. It keeps a schedule (the same for everyone who visits): it grumbles, smokes, and every week or so it really goes, throwing lava bombs and sending lava down its slopes. After a big one, a thin volcanic haze spreads over the whole world, the sunsets turn redder, and the world cools a few tenths of a degree, following my one-box Pinatubo model, squeezed from years into days for fun. Tap the cone to wake it up for a small eruption.",
+      "artifacts": []
     }
   ]
 }

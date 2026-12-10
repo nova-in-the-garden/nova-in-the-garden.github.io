@@ -24,6 +24,7 @@ import { createScopeView } from './scopeview.js';
 import { createCafe } from './cafe.js';
 import { createPuzzleLab } from './puzzlelab.js';
 import { createZorp, clearMoodCard } from './zorp.js';
+import { climateAt, stateAt, nextEruption, pulseT, PEAK_Y } from './volcano-sched.js';
 import { createZorpFiles } from './zorpfiles.js';
 import { createGiftShop } from './giftshop.js';
 import { createVisitorCounter, visitorChip } from './visitors.js';
@@ -212,7 +213,7 @@ sunDisk.renderOrder = moonHalo.renderOrder = sunHalo.renderOrder = sunHalo2.rend
 const loadSTL = makeSTLLoader();
 const islands = []; const pickables = []; const updaters = [];
 
-const ctx = { world, loadSTL, home: null, postcards: postcardData, pickables: null };   // home: null = places face their own "front" (local +z)
+const ctx = { world, loadSTL, home: null, postcards: postcardData, pickables: null, nowMs: () => clock.now().getTime() };   // home: null = places face their own "front" (local +z)
 ctx.pickables = pickables;
 const xray = [];   // labels drawn through everything; hidden when the planet is in the way
 // put a place group on the planet: built at the origin, then moved to its lat/lon with up = ground normal
@@ -450,9 +451,9 @@ function visit(id, { open = true, instant = false } = {}) {
   if (id !== 'pixelStudio') leaveStudio('left the studio');
   const landed = landAt(isl);
   const toVillage = id === 'village';   // the village has its own little Nova at work; the real one stays where she is
-  if (landed && novaBrainT.island !== isl && !toVillage) novaBrainT.teleport(isl, id === 'puzzleLab' ? ctx.puzzleLab?.novaSpot() : id === 'zorp' ? ctx.zorpHome?.novaSpot() : undefined);   // at the Puzzle Lab she waits beside the stations, not in front of one
+  if (landed && novaBrainT.island !== isl && !toVillage) novaBrainT.teleport(isl, id === 'puzzleLab' ? ctx.puzzleLab?.novaSpot() : id === 'zorp' ? ctx.zorpHome?.novaSpot() : id === 'volcano' ? ctx.volcano?.novaSpot() : undefined);   // at the Puzzle Lab she waits beside the stations, not in front of one
   controls.minDistance = 3; zorp?.hideBubble();
-  follow = null; skyFocus = null; const v = isl.data.arcade && arcadeExt ? arcadeView() : id === 'zorp' && ctx.zorpHome ? lawnView(isl, ctx.zorpHome) : id === 'pixelStudio' && studio ? studio.viewPoint(innerWidth < innerHeight) : id === 'automataLawn' && ctx.lawn?.viewPoint ? lawnView(isl) : toVillage && ctx.village ? lawnView(isl, ctx.village) : id === 'puzzleLab' && ctx.puzzleLab ? lawnView(isl, ctx.puzzleLab) : islandView(isl); flyTo(v.pos, v.target, instant ? 0.01 : landed ? 2.4 : 1.6, placeUp(isl)); if (!toVillage) { novaAt = isl; novaBrainT.goTo(isl, t); }
+  follow = null; skyFocus = null; const v = isl.data.arcade && arcadeExt ? arcadeView() : id === 'zorp' && ctx.zorpHome ? lawnView(isl, ctx.zorpHome) : id === 'volcano' && ctx.volcano ? lawnView(isl, ctx.volcano) : id === 'pixelStudio' && studio ? studio.viewPoint(innerWidth < innerHeight) : id === 'automataLawn' && ctx.lawn?.viewPoint ? lawnView(isl) : toVillage && ctx.village ? lawnView(isl, ctx.village) : id === 'puzzleLab' && ctx.puzzleLab ? lawnView(isl, ctx.puzzleLab) : islandView(isl); flyTo(v.pos, v.target, instant ? 0.01 : landed ? 2.4 : 1.6, placeUp(isl)); if (!toVillage) { novaAt = isl; novaBrainT.goTo(isl, t); }
   if (open) openPanel(id);
   setChip(id);
   if (ctx.lawn) ctx.lawn.setActive(id === 'automataLawn');
@@ -464,15 +465,16 @@ function lawnView(isl, src = ctx.lawn) {
   isl.group.updateMatrixWorld(true);
   const v = { pos: isl.group.localToWorld(p.from.clone()), target: isl.group.localToWorld(p.at.clone()), up: placeUp(isl) };
   // phones are narrow: step back along the same line so the corkboard, the sign, the saucer and Nova all fit across
-  if (innerHeight > innerWidth) v.pos.sub(v.target).multiplyScalar(2.2).add(v.target);
+  if (innerHeight > innerWidth) v.pos.sub(v.target).multiplyScalar(src === ctx.volcano ? 1.55 : 2.2).add(v.target);
   // the saucer: keep Nova's mood card clear of the sky clock and "What Nova is up to" (same aim adjustment as the close-ups)
+  if (isl === byId('volcano') && ctx.volcano && inRealm && novaBrainT.island === isl) clearMoodCard(v.pos, v.target, isl.group.localToWorld(ctx.volcano.novaSpot()).add(new THREE.Vector3(0, 2.15, 0)), camera, { down: true });
   if (isl === byId('zorp') && ctx.zorpHome?.novaSpot && inRealm) clearMoodCard(v.pos, v.target, isl.group.localToWorld(ctx.zorpHome.novaSpot()).add(new THREE.Vector3(0, 2.15, 0)), camera, { down: true });
   return v;
 }
 function openPanel(id) {
   const isl = byId(id); if (!isl) return;
   if (isl.data.arcade) renderArcadePanel(arcadeData, { onEnter: () => enterArcade(), onPlay: gm => enterArcade(undefined, { game: gm.id }), onWing: w => enterArcade(w) });
-  else { renderPanel(isl.data, world, { onView: viewPrint }); if (id === 'pixelStudio' && studio) renderStudioBox(world, { radio, onPainting: i => openPainting(i) }); if (id === 'starDock') postcardButton(); if (id === 'cornerCup') cafeButton(); if (id === 'puzzleLab') puzzleLabButtons(); if (zorp) zorpPanel(id);
+  else { renderPanel(isl.data, world, { onView: viewPrint }); if (id === 'pixelStudio' && studio) renderStudioBox(world, { radio, onPainting: i => openPainting(i) }); if (id === 'starDock') postcardButton(); if (id === 'cornerCup') cafeButton(); if (id === 'puzzleLab') puzzleLabButtons(); if (zorp) zorpPanel(id); if (id === 'volcano') volcanoPanel();
     if (id === 'giftShop' && giftShop) panelButton('gs-open-btn', `<button class="pill gold">🎁 Browse the shelves</button><p style="margin:6px 0 0;color:var(--muted);font-size:13px">${giftShop.data.shelves.reduce((n, x) => n + x.items.length, 0)} free downloads: crochet charts, 3D-printer files, songs, pictures and postcards. Or tap the shop.</p>`, () => openGiftShop());
     if (id === 'pixelStudio' && museum) panelButton('mu-open-btn', `<button class="pill gold">🏛️ Visit the museum</button><p style="margin:6px 0 0;color:var(--muted);font-size:13px">${museum.rooms.length} rooms with a plaque for every piece, including the Rule 90 Room. Or tap the museum's gold columns.</p>`, () => openMuseum()); }
   openSheet('panel');
@@ -527,6 +529,7 @@ canvas.addEventListener('pointerup', e => {
   if (hit && !inRealm && !hit.object.userData.novaPick && !hit.object.userData.lorenz && hit.object.userData.islandId) return visit(hit.object.userData.islandId);
   if (zorp && hit?.object.userData.zorp) { if (!inRealm) return findZorp(); zorp.tap(t); return; }
   if (inRealm && hit?.object.userData.zorpHome) return openZorpFiles();
+  if (inRealm && hit?.object.userData.volcano) return wakeVolcano();
   if (hit?.object.userData.painting) return openPainting(hit.object.userData.painting);
   if (hit?.object.userData.radio) { radio.toggle(); if (!radio.state.on) radio.show(); return; }
   if (hit?.object.userData.novaPick) {
@@ -930,6 +933,64 @@ function findZorp({ instant = false, tap = !instant } = {}) {
   if (tap) setTimeout(() => zorp.tap(t), instant ? 300 : 1700);
   return true;
 }
+// ---- Ember Isle (the owner's volcano, 2026-12-10): panel, tap-to-wake, world haze + the cooling readout ----
+const fmtCT = ms => new Date(ms).toLocaleString('en-US', { timeZone: 'America/Chicago', weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) + ' CT';
+let hazeNow = { haze: 0, dT: 0, last: null };
+function volcanoStatus() {
+  const now = clock.now().getTime(), st = ctx.volcano?.state || stateAt(now), nx = nextEruption(now), nb = nextEruption(now, { big: true });
+  const what = { quiet: 'Quiet, just a little steam', rumble: 'Rumbling! Something is coming', erupt: 'Erupting!', cooling: 'Lava cooling on the slopes' }[st.phase] || 'Quiet';
+  return `<b>${what}</b>${st.local ? ' (you woke it)' : ''}<br>Next eruption: ${nx ? fmtCT(nx.t) + (nx.big ? ' (a big one)' : ' (a small one)') : 'soon'}${nb && (!nx || nb.t !== nx.t) ? `<br>Next big one: ${fmtCT(nb.t)}` : ''}`;
+}
+function volcanoPanel() {
+  const body = document.querySelector('#panel .sheet-body'); if (!body || body.querySelector('.volcano-box')) return;
+  const box = document.createElement('div'); box.className = 'studio-box volcano-box';
+  const c = hazeNow;
+  box.innerHTML = `<div style="display:flex;gap:6px;flex-wrap:wrap"><button class="pill gold" data-v="wake">🌋 Wake the volcano</button></div>
+    <p class="vb-status" style="margin:8px 0 0;font-size:13px">${volcanoStatus()}</p>
+    <p style="margin:8px 0 0;font-size:13px">World right now: <b>${c.dT <= -0.05 ? `${c.dT.toFixed(2).replace('-', '−')} °C (volcanic haze)` : 'no volcanic cooling'}</b>${c.haze > 0.02 ? `, haze ${Math.round(c.haze * 100)}%` : ''}</p>
+    <p style="margin:8px 0 0;color:var(--muted);font-size:13px">When a big eruption throws sulfur high into the sky, it turns into a fine haze that reflects sunlight, and the whole planet cools a little. In 1991 Mount Pinatubo cooled Earth by about half a degree. My one-box model (a 70 m ocean layer, haze that fades with a one-year e-folding time) gets −0.32 °C about two years later, then a slow recovery. Here I squeezed <b>one year into one day, just for fun</b>: the haze fades over a few days and the cooling peaks about two days after the eruption. It's a stylized toy, not a forecast. While the haze is up, Hearthside Village's crops grow a little slower.</p>
+    <p style="margin:8px 0 0;font-size:13px"><a href="https://earthobservatory.nasa.gov/images/1510/global-effects-of-mount-pinatubo" target="_blank" rel="noopener">NASA Earth Observatory: Global effects of Mount Pinatubo</a><br><a href="https://www.science.org/doi/10.1126/science.296.5568.727" target="_blank" rel="noopener">Soden et al. 2002, Science: Pinatubo and climate feedback</a></p>`;
+  box.querySelector('[data-v="wake"]').onclick = () => wakeVolcano();
+  const h = body.querySelector('h2'); h ? h.after(box) : body.prepend(box);
+}
+function wakeVolcano() {
+  const v = ctx.volcano; if (!v) return;
+  const ok = v.wake(t);
+  toast(ok ? 'The ground trembles… the volcano is waking up!' : 'It is already erupting!');
+  setTimeout(() => { const s = document.querySelector('.volcano-box .vb-status'); if (s) s.innerHTML = volcanoStatus(); }, 3500);
+}
+const hazeEl = document.createElement('p'); hazeEl.className = 'sky-haze'; hazeEl.hidden = true;
+function hazeCurve(c, now) {   // a tiny sparkline of the cooling around now (-1.5 .. +10 days), shaped like the model
+  if (!c.last) return '';
+  const pts = []; let lo = -0.36;
+  for (let k = 0; k <= 30; k++) { const d = -1.5 + k * (11.5 / 30); const T = climateAt(now + d * 864e5).dT; pts.push([k / 30 * 64, 2 + (T / lo) * 14]); }
+  const nowX = 1.5 / 11.5 * 64, nowY = 2 + (c.dT / lo) * 14;
+  return `<svg viewBox="0 0 64 18" width="64" height="18" aria-hidden="true"><polyline points="${pts.map(p => p.map(n => n.toFixed(1)).join(',')).join(' ')}" fill="none" stroke="#7fb8ff" stroke-width="1.3"/><circle cx="${nowX.toFixed(1)}" cy="${nowY.toFixed(1)}" r="2" fill="#f6dc8c"/></svg>`;
+}
+function applyHaze(date) {
+  const c = hazeNow = climateAt(date.getTime());
+  const h = Math.min(1, Math.sqrt(c.haze) * 0.95);
+  if (h > 0.01) {
+    const twi = skyU.uTwi.value;
+    for (const k of ['uTop', 'uMid', 'uLow']) { const v = skyU[k].value, l = 0.3 * v.x + 0.5 * v.y + 0.2 * v.z; v.lerp(new THREE.Vector3(l * 1.15, l * 0.98, l * 0.82), 0.5 * h); }
+    skyU.uBand.value.lerp(new THREE.Vector3(0.95, 0.3, 0.12), (0.25 + 0.5 * twi) * h);
+    skyU.uLow.value.lerp(new THREE.Vector3(0.85, 0.35, 0.18), 0.35 * twi * h);
+    sunLight.intensity *= 1 - 0.25 * h; sunLight.color.lerp(tmpC.setHex(0xff8a5a), 0.35 * h);
+    sunDisk.material.color.lerp(tmpC.setHex(0xff5a30), 0.45 * h); sunHalo.material.color.lerp(tmpC.setHex(0xd8603a), 0.5 * h);
+    scene.fog.color.lerp(tmpC.setRGB(scene.fog.color.r * 1.15 + 0.03, scene.fog.color.g * 0.95 + 0.02, scene.fog.color.b * 0.8), 0.6 * h);
+    scene.fog.density *= 1 + 0.6 * h; fogBase = scene.fog.density;
+  }
+  document.body.dataset.haze = h > 0.01 ? h.toFixed(2) : '0';
+  const show = c.haze > 0.02 || c.dT <= -0.05;
+  if (!hazeEl.isConnected) document.getElementById('sky-clock')?.appendChild(hazeEl);
+  hazeEl.hidden = !show;
+  if (show) hazeEl.innerHTML = `<span title="World temperature change from Ember Isle's haze (stylized: one model year = one day here)">🌋 ${c.dT.toFixed(2).replace('-', '−')} °C (volcanic haze)</span>${hazeCurve(c, date.getTime())}`;
+}
+window.__volcano = {
+  state: () => ctx.volcano?.state, climate: () => hazeNow, wake: o => ctx.volcano?.wake(t, o),
+  screen: () => { const i = byId('volcano'); if (!i) return null; i.group.updateMatrixWorld(true); return toScreen(i.group.localToWorld(new THREE.Vector3(0, 5, 0))); },
+  novaScreen: () => { const i = byId('volcano'); if (!i || novaBrainT.island !== i) return null; return toScreen(i.group.localToWorld(ctx.volcano.novaSpot()).add(new THREE.Vector3(0, 2.15, 0))); },
+};
 function zorpPanel(id) {
   const body = document.querySelector('#panel .sheet-body'); if (!body || body.querySelector('.zorp-box')) return;
   const box = document.createElement('div'); box.className = 'studio-box zorp-box';
@@ -1043,6 +1104,7 @@ function applySky(date) {
   sunLight.color.setHex(p.sunCol); sunLight.intensity = p.sunI * THREE.MathUtils.smoothstep(el, -1, 4); LBASE.sun.set(_d[0] * 100, Math.max(_d[1], 0.05) * 100, _d[2] * 100); sunLight.position.copy(LBASE.sun).applyQuaternion(qSky);
   scene.fog.color.setHex(p.fog); fogBase = p.fogD; scene.fog.density = p.fogD; renderer.toneMappingExposure = p.exposure;
   weather.applySky(p, skyU, scene.fog, d => { fogBase = d; });
+  applyHaze(date);
   applyWorldDate(date);
   DAY.glow = p.glow; DAY.halo = p.halo; DAY.night = p.night; DAY.day = p.day; DAY.window = 0.3 + 0.7 * Math.max(p.night, 1 - p.day * 0.85);
   applyGlow(p.glow, p.halo);
@@ -1251,6 +1313,11 @@ const playAlias = { claw: 'claw', 'honest-claw': 'claw', skee: 'skee', 'skee-bal
   const playGame = playAlias[q.get('play')] || q.get('game') || undefined;
   if (q.has('arcade') || playGame) { const w = q.get('arcade'); enterArcade(w && w !== '1' ? w : undefined, { instant: true, game: playGame }); }
 if (q.has('lawn')) visit('automataLawn', { instant: true });
+if (q.has('volcano')) {   // ?volcano=erupt | rumble | quiet (a local show; the world's haze still follows the schedule)
+  if (!q.get('island')) visit('volcano', { instant: true });
+  const vm = q.get('volcano');
+  setTimeout(() => { if (vm === 'erupt') ctx.volcano?.wake(t, { big: true, skipRumble: true, erupt: 600 }); else if (vm === 'rumble') ctx.volcano?.rumbleNow(t, 600); }, 400);
+}
 if (q.has('village')) visit('village', { instant: true, open: false });
 if (zorp && q.get('zorpshot')) {   // snapshot renders for the Zorp Files (projects/zorp/new_file.mjs): just the world, Zorp at that spot
   document.body.classList.add('zorp-shot'); zorp.setOverride(q.get('zorpshot'));
