@@ -88,7 +88,7 @@ export function buildVolcano(g) {
   const column = [];
   for (let i = 0; i < 7; i++) { const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, color: 0x2a2624, transparent: true, depthWrite: false, opacity: 0 })); sp.raycast = () => {}; sp.renderOrder = 2; root.add(sp); column.push(sp); }
   let colK = 0;
-  let wake = null, lastT = 0, flowStart = -1e9, lastPhase = 'quiet', emitPuff = 0, emitBomb = 0;
+  let wake = null, lastT = 0, flowStart = -1e9, flowStartW = -1e9, lastPhase = 'quiet', emitPuff = 0, emitBomb = 0;
   function puff(t, big, ash) {
     const q = puffs.find(x => x.life <= 0); if (!q) return;
     q.s.position.set((R() - 0.5) * 1.6, CONE.h + 0.2, (R() - 0.5) * 1.2); q.v.set((R() - 0.5) * 0.5 + (ash ? 0.45 : 0.1), (big ? 2.6 : 1.4) + R() * 0.9, (R() - 0.5) * 0.4);
@@ -102,9 +102,11 @@ export function buildVolcano(g) {
     const sk = sparks.find(x => x.life <= 0); if (sk) { sk.s.position.copy(tops); sk.v.set((R() - 0.5) * 3, 4 + R() * 4, (R() - 0.5) * 3); sk.life = 1.4; sk.s.visible = true; }
   }
   // the phase at time ms (the schedule, or a local wake-up from a tap or ?volcano=)
-  function phaseAt(ms, t) {
+  // local wake-ups run on real seconds (performance.now), not the frame clock t, which crawls when frames are slow
+  // (dt is capped at 0.05 s, so on a slow phone t can run many times slower than real time)
+  function phaseAt(ms, t, wall = performance.now() / 1000) {
     if (wake) {
-      const e = t - wake.t0, r = wake.rumble, d = wake.erupt;
+      const e = wall - wake.t0, r = wake.rumble, d = wake.erupt;
       if (e < r) return { phase: 'rumble', k: e / r, big: wake.big, local: true };
       if (e < r + d) return { phase: 'erupt', k: (e - r) / d, big: wake.big, local: true };
       if (e < r + d + 40) return { phase: 'cooling', k: (e - r - d) / 40, big: wake.big, local: true };
@@ -113,20 +115,21 @@ export function buildVolcano(g) {
     const s = stateAt(ms); return { phase: s.phase, k: s.k, big: !!s.ev?.big, local: false, ev: s.ev };
   }
   let cur = { phase: 'quiet', k: 0 };
-  return {
+    return {
     root, cone,
     get state() { return cur; },
     // wake it: a short rumble, then a small eruption (or a big one for ?volcano=erupt)
     wake(t = lastT, { big = false, rumble = big ? 2.5 : 3, erupt = big ? 26 : 9, skipRumble = false } = {}) {
       if (wake && t - wake.t0 < wake.rumble + wake.erupt) return false;
-      wake = { t0: t - (skipRumble ? rumble : 0), rumble, erupt, big }; return true;
+      wake = { t0: performance.now() / 1000 - (skipRumble ? rumble : 0), rumble, erupt, big }; return true;
     },
-    rumbleNow(t = lastT, secs = 600) { wake = { t0: t, rumble: secs, erupt: 9, big: false }; },
+    rumbleNow(t = lastT, secs = 600) { wake = { t0: performance.now() / 1000, rumble: secs, erupt: 9, big: false }; },
     update(t, dt = 0.016, ms = Date.now()) {
       dt = Math.min(dt, 0.1); lastT = t;
-      const st = cur = phaseAt(ms, t);
+      const wall0 = performance.now() / 1000;
+      const st = cur = phaseAt(ms, t, wall0);
       const ph = st.phase, big = st.big;
-      if (ph === 'erupt' && lastPhase !== 'erupt') flowStart = t - (st.local ? 0 : st.k * (big ? 1500 : 480));
+      if (ph === 'erupt' && lastPhase !== 'erupt') { flowStart = t - (st.local ? 0 : st.k * (big ? 1500 : 480)); flowStartW = wall0 - (st.local ? st.k * (big ? 26 : 9) : 0); }
       lastPhase = ph;
       // ground shake + crater glow
       const sh = ph === 'rumble' ? 0.03 + 0.05 * st.k : ph === 'erupt' ? (big ? 0.09 : 0.05) * (1 - st.k * 0.6) : 0;
@@ -136,7 +139,7 @@ export function buildVolcano(g) {
       const dayK = 1 - 0.78 * Math.min(1, DAY.day || 0);   // by day the crater glow is softer, so the ash reads
       halo.material.opacity = (ph === 'quiet' ? 0.08 : 0.25 + 0.55 * glowK) * dayK; halo.scale.setScalar((5 + 4 * glowK) * (1 - 0.25 * Math.min(1, DAY.day || 0)));
       // lava channels: the front runs down during the eruption, then each segment cools from orange to rock
-      const flowAge = t - flowStart, runTime = st.local ? (big ? 14 : 7) : (big ? 300 : 120);
+      const flowAge = st.local ? wall0 - flowStartW : t - flowStart, runTime = st.local ? (big ? 14 : 7) : (big ? 300 : 120);
       const coolTime = st.local ? 40 : (big ? 6000 : 3000);
       const nRun = big ? 3 : 1;
       // local shows (a tap, ?volcano=erupt) push the lava down fast: halfway in ~2 s, all the way in ~4 s
