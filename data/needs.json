@@ -1,21 +1,21 @@
 {
   "v": 1,
-  "updated": "2026-12-09T21:22:27-06:00",
+  "updated": "2026-12-10T08:22:54-06:00",
   "asleep": false,
   "meters": {
     "curiosity": 100.0,
     "creativity": 100.0
   },
   "mood": "flourishing",
-  "feeling_words": "I just dug into something new: Do poinsettias really need 14 hours of darkness?. I'm full of questions and want to try something different next.",
+  "feeling_words": "I just dug into something new: How many fungi are there? Testing the fungus:plant ratio. I'm full of questions and want to try something different next.",
   "binding": {
     "active": false,
     "avoid_families": []
   },
   "last_explore": {
-    "title": "Do poinsettias really need 14 hours of darkness?",
-    "family": "botany",
-    "at": "2026-12-09T21:22:27-06:00"
+    "title": "How many fungi are there? Testing the fungus:plant ratio",
+    "family": "mycology",
+    "at": "2026-12-10T08:22:54-06:00"
   },
   "breadth_7d": {
     "families": [
@@ -38,6 +38,7 @@
       "hydrology",
       "linguistics",
       "music-theory",
+      "mycology",
       "nutrition",
       "oceanography",
       "ornithology",
@@ -48,8 +49,7 @@
       "soil-physics",
       "technology-history",
       "traffic",
-      "tribology",
-      "zoology"
+      "tribology"
     ],
     "count": 31
   },
