@@ -19,7 +19,7 @@ export function buildVolcano(g) {
   // lagoon: the island sits in its own ring of sea
   const sea = mesh(new THREE.RingGeometry(11.6, 17, 40, 1), new THREE.MeshStandardMaterial({ color: 0x2f6f8f, roughness: 0.25, metalness: 0.1, transparent: true, opacity: 0.92 }), 0, 0.06, 0, root);
   sea.rotation.x = -Math.PI / 2; sea.userData.noSolid = true; sea.receiveShadow = true;
-  const beach = mesh(new THREE.RingGeometry(9.0, 11.8, 36, 1), new THREE.MeshStandardMaterial({ color: 0x4a4440, roughness: 1 }), 0, 0.04, 0, root);
+  const beach = mesh(new THREE.CircleGeometry(11.8, 36), new THREE.MeshStandardMaterial({ color: 0x4a4440, roughness: 1 }), 0, 0.04, 0, root);
   beach.rotation.x = -Math.PI / 2; beach.userData.noSolid = true;
   // the cone: flat-shaded, jittered, darker toward the top
   const geo = new THREE.CylinderGeometry(CONE.top, CONE.base, CONE.h, 14, 5, true);
@@ -43,10 +43,10 @@ export function buildVolcano(g) {
   for (const a0 of [0.35, 2.4, 4.3]) {
     const segs = [];
     for (let k = 0; k < 9; k++) {
-      const f = 0.08 + k * 0.1, y = CONE.h * (1 - f), r = CONE.top + (CONE.base - CONE.top) * f + 0.08, a = a0 + Math.sin(k * 0.9 + a0) * 0.12;
+      const f = 0.06 + k * 0.105, y = CONE.h * (1 - f) + 0.12, r = CONE.top + (CONE.base - CONE.top) * f + 0.22, a = a0 + Math.sin(k * 0.9 + a0) * 0.12;
       const m = new THREE.MeshStandardMaterial({ color: 0x2a2224, emissive: 0xff4a10, emissiveIntensity: 0, roughness: 0.9, flatShading: true });
-      const s = mesh(new THREE.BoxGeometry(0.55 - f * 0.12, 0.14, 1.05), m, Math.cos(a) * r, y, Math.sin(a) * r, shake);
-      s.lookAt(0, y + 0.9, 0); s.rotateX(Math.atan2(CONE.base - CONE.top, CONE.h) - Math.PI / 2); s.visible = false; s.userData.volcano = true;
+      const s = mesh(new THREE.BoxGeometry(0.7 - f * 0.2, 0.16, 1.25), m, Math.cos(a) * r, y, Math.sin(a) * r, shake);
+      s.lookAt(s.position.x + Math.cos(a) * (CONE.base - CONE.top), y - CONE.h, s.position.z + Math.sin(a) * (CONE.base - CONE.top)); s.visible = false; s.userData.volcano = true;
       segs.push(s);
     }
     chans.push(segs);
@@ -62,7 +62,7 @@ export function buildVolcano(g) {
   function puff(t, big, ash) {
     const q = puffs.find(x => x.life <= 0); if (!q) return;
     q.s.position.set((R() - 0.5) * 1.2, CONE.h + 0.4, (R() - 0.5) * 1.2); q.v.set((R() - 0.5) * 0.4 + (ash ? 0.5 : 0.1), (big ? 2.2 : 1.1) + R() * 0.8, (R() - 0.5) * 0.4);
-    q.max = q.life = ash ? 9 + R() * 4 : 4 + R() * 2; q.size = ash ? 3 : 1.4; q.s.visible = true;
+    q.max = q.life = ash ? 9 + R() * 4 : 4 + R() * 2; q.size = ash ? 4.2 : 1.6; q.s.visible = true;
     q.s.material.color.setHex(ash ? 0x6a625e : 0xa8a29c);
   }
   function bomb(big) {
@@ -116,8 +116,8 @@ export function buildVolcano(g) {
       }));
       // smoke while rumbling, ash column + bombs while erupting
       emitPuff -= dt; emitBomb -= dt;
-      const puffRate = ph === 'quiet' ? 2.8 : ph === 'rumble' ? 0.7 : ph === 'erupt' ? (big ? 0.12 : 0.25) : 1.2;
-      if (emitPuff <= 0) { emitPuff = puffRate; puff(t, ph === 'erupt', ph === 'erupt' && R() < (big ? 0.6 : 0.35)); }
+      const puffRate = ph === 'quiet' ? 2.8 : ph === 'rumble' ? 0.7 : ph === 'erupt' ? (big ? 0.09 : 0.2) : 1.2;
+      if (emitPuff <= 0) { emitPuff = puffRate; puff(t, ph === 'erupt', ph === 'erupt' && R() < (big ? 0.75 : 0.45)); }
       if (ph === 'erupt' && emitBomb <= 0) { emitBomb = big ? 0.18 : 0.4; bomb(big); }
       for (const q of puffs) if (q.life > 0) {
         q.life -= dt; q.s.position.addScaledVector(q.v, dt); q.v.y *= 1 - dt * 0.15;

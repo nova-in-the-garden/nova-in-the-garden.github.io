@@ -6,6 +6,7 @@
 //
 // Units: 1 tick = 10 sim-minutes, 144 ticks = 1 day. Positions are village-local metres
 // (+z faces the road / the visitor). Needs are 0-100 (100 = fully met).
+import { hazeOnDate, HAZE_CROPS } from './volcano-sched.js';
 
 export const TPD = 144;            // ticks per day
 export const SPEED = 1.6;          // metres a villager walks per tick
@@ -107,6 +108,9 @@ export function clock(tick) { const m = tick * 10, h = Math.floor(m / 60) % 24, 
 export function seasonOf(date) { const m = +String(date).slice(5, 7); return m === 12 || m <= 2 ? 'winter' : m <= 5 ? 'spring' : m <= 8 ? 'summer' : 'autumn'; }
 const WARMTH_LOSS = { winter: 30, autumn: 12, spring: 10, summer: 4 };
 const GROW_DAYS = { winter: 6, autumn: 4, spring: 3, summer: 3 };
+// Ember Isle (2026-12-10): while the volcano's haze is up (js/volcano-sched.js, read from s.date, the real Central date the
+// routine sets), crops take one extra day to ripen. No new save fields, so v2 saves load as before.
+const hazeSlow = s => (s.date && hazeOnDate(s.date) > HAZE_CROPS ? 1 : 0);
 const BERRY_REGROW = { winter: 2, autumn: 4, spring: 5, summer: 8 };
 const DECAY = { food: 30, water: 40, rest: 35, fun: 15, learning: 10 };   // per day awake
 
@@ -364,7 +368,7 @@ function finish(s, v, task) {
     case 'water': { const bed = s.farm && s.farm[task.bed]; if (bed && !bed.watered) { bed.watered = true; bed.ready = Math.max(s.day + 1, bed.ready - 1); } break; }
     case 'fetch': v.carry = { res: 'water', n: Math.min(4, CAPS.water - s.stock.water) }; break;
     case 'stoke': if (s.stock.wood > 0) { s.stock.wood--; s.fire += logBurn(s); st.firewood++; n.warmth += 30; } break;
-    case 'plant': if (s.farm && !s.farm[task.bed]) s.farm[task.bed] = { planted: s.day, ready: s.day + Math.max(2, GROW_DAYS[s.season] - (researched(s, 'almanac') ? 1 : 0)) }; break;
+    case 'plant': if (s.farm && !s.farm[task.bed]) s.farm[task.bed] = { planted: s.day, ready: s.day + Math.max(2, GROW_DAYS[s.season] - (researched(s, 'almanac') ? 1 : 0)) + hazeSlow(s) }; break;
     case 'harvest': if (s.farm && s.farm[task.bed] && s.farm[task.bed].ready <= s.day) { s.farm[task.bed] = null; const k = Math.min(researched(s, 'rotation') ? 6 : 4, caps(s).crops - s.stock.crops); if (k > 0) v.carry = { res: 'crops', n: k }; } break;
     case 'gohome': v.away = true; v.asleep = false; v.task = null; v.doing = 'At home at the Hearth'; st.commute += COMMUTE_OFFSTAGE; return;
     default: break;
@@ -673,6 +677,7 @@ function endOfDay(s) {
   if (st.spoiled) bits.push(`${st.spoiled} ${sb && sc ? 'berries and crops' : sb ? (sb > 1 ? 'berries' : 'berry') : (sc > 1 ? 'crops' : 'crop')} went soft in the open store.`);
   if (st.outdoors) bits.push(`${r1(st.outdoors / 6)} sleeper-hours out by the campfire with no bed.`);
   if (st.researched) bits.push(`The library spent ${st.researched} knowledge on research.`);
+  if (hazeSlow(s)) bits.push('Ash haze from the volcano: crops grow a little slower.');
   const h = happiness(s);
   s.history = (s.history || []).concat([{ day: s.day, eaten: st.eaten, grown: g.crops + g.berries, happy: h, food: food(s) }]).slice(-6);
   // newcomers: four good days in a row (and a week since the last one) and word gets out
