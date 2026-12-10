@@ -84,6 +84,10 @@ export function buildVolcano(g) {
   for (let i = 0; i < 36; i++) { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, color: 0x8a8480, transparent: true, depthWrite: false, opacity: 0 })); s.visible = false; s.raycast = () => {}; root.add(s); puffs.push({ s, v: new THREE.Vector3(), life: 0, max: 1, size: 1 }); }
   const sparks = []; for (let i = 0; i < 18; i++) { const s = glowSprite(0.5, 0xffa040, 0); s.visible = false; s.raycast = () => {}; root.add(s); sparks.push({ s, v: new THREE.Vector3(), life: 0 }); }
   const tops = new THREE.Vector3(0, CONE.h, 0);
+  // a steady ash column while erupting (pooled puffs alone left gaps): stacked dark puffs that swell and drift
+  const column = [];
+  for (let i = 0; i < 7; i++) { const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, color: 0x2a2624, transparent: true, depthWrite: false, opacity: 0 })); sp.raycast = () => {}; sp.renderOrder = 2; root.add(sp); column.push(sp); }
+  let colK = 0;
   let wake = null, lastT = 0, flowStart = -1e9, lastPhase = 'quiet', emitPuff = 0, emitBomb = 0;
   function puff(t, big, ash) {
     const q = puffs.find(x => x.life <= 0); if (!q) return;
@@ -163,6 +167,14 @@ export function buildVolcano(g) {
         ch.m.geometry.setDrawRange(0, rowsOn * 6);
         if (ph === 'cooling' && fr >= 1) ch.cooled = true;
         if (ph === 'quiet' || ph === 'rumble') { ch.cooled = false; if (!(ph === 'erupt')) ch.m.visible = false; }
+      });
+      const wantCol = ph === 'erupt' ? 1 : ph === 'rumble' ? 0.25 : 0;
+      colK += (wantCol - colK) * Math.min(1, dt * 0.8);
+      column.forEach((sp, i) => {
+        const u = i / (column.length - 1), wob = Math.sin(t * 0.7 + i * 1.9);
+        sp.position.set(u * 2.2 + wob * 0.4 * u, CONE.h + 0.6 + u * 9.5, wob * 0.3);
+        sp.scale.setScalar((3.2 + u * 6.5) * (0.55 + 0.45 * colK));
+        sp.material.opacity = colK * (0.92 - u * 0.25) * (0.9 + 0.1 * wob);
       });
       // smoke while rumbling, ash column + bombs while erupting
       emitPuff -= dt; emitBomb -= dt;
