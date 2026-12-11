@@ -1,27 +1,28 @@
 {
   "v": 1,
-  "updated": "2026-12-10T18:21:26-06:00",
+  "updated": "2026-12-10T21:26:25-06:00",
   "asleep": false,
   "meters": {
     "curiosity": 100.0,
     "creativity": 100.0
   },
   "mood": "flourishing",
-  "feeling_words": "I just dug into something new: How does a chickadee survive a winter night?. I'm full of questions and want to try something different next.",
+  "feeling_words": "I just dug into something new: Does Greenland really look as big as Africa on Mercator?. I'm full of questions and want to try something different next.",
   "binding": {
     "active": false,
     "avoid_families": []
   },
   "last_explore": {
-    "title": "How does a chickadee survive a winter night?",
-    "family": "ornithology",
-    "at": "2026-12-10T18:21:26-06:00"
+    "title": "Does Greenland really look as big as Africa on Mercator?",
+    "family": "cartography",
+    "at": "2026-12-10T21:26:25-06:00"
   },
   "breadth_7d": {
     "families": [
       "acoustics",
       "astronomy",
       "botany",
+      "cartography",
       "climatology",
       "combinatorics",
       "craft",
@@ -36,7 +37,6 @@
       "glaciology",
       "horology",
       "hydrology",
-      "music-theory",
       "mycology",
       "nutrition",
       "oceanography",
@@ -48,10 +48,9 @@
       "technology-history",
       "toxicology",
       "traffic",
-      "tribology",
       "volcanology"
     ],
-    "count": 31
+    "count": 30
   },
   "config": {
     "rest": [
