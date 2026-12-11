@@ -448,6 +448,7 @@ function landAt(isl, { high = true } = {}) {
   realm.prewarm(c.x, c.z); return true;
 }
 function visit(id, { open = true, instant = false } = {}) {
+  document.body.classList.remove('at-pond');
   if (id === 'pond') return visitPond({ instant, open });   // the skating pond is a corner of Hearthside Village
   const isl = byId(id); if (!isl) return;
   if (id !== 'pixelStudio') leaveStudio('left the studio');
@@ -544,7 +545,7 @@ canvas.addEventListener('pointerup', e => {
   if (hit?.object.userData.house) return enterHouse();
   if (hit?.object.userData.arcadeDoor) return enterArcade();
   if (hit?.object.userData.postcards) return openPostcards();
-  if (inRealm && hit?.object.userData.villager && ctx.village) { if (!ctx.village.active) visit('village', { open: false }); return ctx.village.select(hit.object.userData.villager); }
+  if (inRealm && hit?.object.userData.villager && ctx.village) { document.body.classList.remove('at-pond'); if (!ctx.village.active) visit('village', { open: false }); return ctx.village.select(hit.object.userData.villager); }
   if (inRealm && hit?.object.userData.vbuilding && ctx.village?.active) return ctx.village.selectBuilding(hit.object.userData.vbuilding);
   if (inRealm && hasAncestor(hit?.object, o => o.userData.cafe)) return openCafe();
   if (inRealm && hit?.object.userData.plStation) return openPuzzleLab(hit.object.userData.plStation === 'lab' ? undefined : hit.object.userData.plStation);
@@ -981,10 +982,10 @@ function visitPond({ instant = false, open = true } = {}) {
   visit('village', { open: false, instant });
   const isl = byId('village'); if (!isl || !ctx.pond) return;
   isl.group.updateMatrixWorld(true);
-  ctx.village?.fold(true);   // the village card would cover the ice
   const p = ctx.pond.viewPoint();
   flyTo(isl.group.localToWorld(p.from.clone()), isl.group.localToWorld(p.at.clone()), instant ? 0.01 : 1.8, placeUp(isl));
   if (open) openPondPanel();
+  document.body.classList.add('at-pond');   // the village card would cover the ice on a phone
   setChip('pond');
 }
 window.__pond = {

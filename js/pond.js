@@ -201,7 +201,7 @@ export function buildPond(parent, ctx = {}) {
     skaters: new Map(),
     skate(id, want, sx, sz, t, dt) {
       let k = this.skaters.get(id);
-      if (!k) { let h = 0; for (const c of String(id)) h = (h * 31 + c.charCodeAt(0)) >>> 0; k = { k: 0, ang: 0, dir: h % 2 ? 1 : -1, sp: 1.1 + (h % 7) / 7 * 1.1, lane: 0.72 + ((h >> 3) % 9) / 9 * 0.42, ph: h % 13 }; this.skaters.set(id, k); }
+      if (!k) { let h = 0; for (const c of String(id)) h = (h * 31 + c.charCodeAt(0)) >>> 0; k = { k: 0, ang: 0, dir: h % 2 ? 1 : -1, sp: 1.1 + (h % 7) / 7 * 1.1, lane: 0.62 + ((h >> 3) % 9) / 9 * 0.36, ph: h % 13 }; this.skaters.set(id, k); }
       if (want && frozen) { if (k.k === 0) k.ang = Math.atan2(sz - RINK.z, sx - RINK.x); k.k = Math.min(1, k.k + dt * 1.2); }
       else k.k = Math.max(0, k.k - dt * 2.2);
       if (k.k <= 0) return null;
@@ -223,7 +223,7 @@ export function buildPond(parent, ctx = {}) {
       waterM.emissiveIntensity = 0.8 + 0.15 * Math.sin(t * 0.8);
     },
     viewPoint(portrait = innerWidth < innerHeight) {
-      return portrait ? { from: new THREE.Vector3(RINK.x + 2.2, 10.5, RINK.z + 12.5), at: new THREE.Vector3(RINK.x, 0, RINK.z - 1.2) }
+      return portrait ? { from: new THREE.Vector3(RINK.x + 2.0, 15, RINK.z + 20), at: new THREE.Vector3(RINK.x - 0.2, 0, RINK.z + 7.2) }
         : { from: new THREE.Vector3(RINK.x + 6.2, 9.2, RINK.z + 13.2), at: new THREE.Vector3(RINK.x + 0.6, 0, RINK.z - 0.4) };
     },
   };
