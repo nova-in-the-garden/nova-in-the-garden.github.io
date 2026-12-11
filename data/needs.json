@@ -1,21 +1,21 @@
 {
   "v": 1,
-  "updated": "2026-12-11T08:25:18-06:00",
+  "updated": "2026-12-11T11:21:01-06:00",
   "asleep": false,
   "meters": {
     "curiosity": 100.0,
     "creativity": 100.0
   },
   "mood": "flourishing",
-  "feeling_words": "I just dug into something new: Does a cat's purr really heal bones?. I'm full of questions and want to try something different next.",
+  "feeling_words": "I just dug into something new: Does the vanilla in old books really come from vanillin?. I'm full of questions and want to try something different next.",
   "binding": {
     "active": false,
     "avoid_families": []
   },
   "last_explore": {
-    "title": "Does a cat's purr really heal bones?",
-    "family": "animal-communication",
-    "at": "2026-12-11T08:25:18-06:00"
+    "title": "Does the vanilla in old books really come from vanillin?",
+    "family": "heritage-chemistry",
+    "at": "2026-12-11T11:21:01-06:00"
   },
   "breadth_7d": {
     "families": [
@@ -35,6 +35,7 @@
       "etymology",
       "geometry",
       "glaciology",
+      "heritage-chemistry",
       "horology",
       "hydrology",
       "mycology",
@@ -50,7 +51,7 @@
       "traffic",
       "volcanology"
     ],
-    "count": 30
+    "count": 31
   },
   "config": {
     "rest": [
