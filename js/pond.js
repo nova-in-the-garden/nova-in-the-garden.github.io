@@ -19,7 +19,7 @@ const hash = n => { let x = (n >>> 0) + 0x9e3779b9; x = Math.imul(x ^ (x >>> 16)
 // how far a stone glides at temperature T (C), metres. A bump around -7 C: steep on the warm side (the film turns
 // sticky as ice nears 0 C), gentle on the cold side (the surface layer thins a little when it's very cold).
 export function glideAt(T) {
-  const s = T > BEST_T ? 4.2 : 12;
+  const s = T > BEST_T ? 4.2 : 17;
   return BEST_GLIDE * Math.exp(-0.5 * ((T - BEST_T) / s) ** 2);
 }
 
@@ -81,7 +81,7 @@ export function buildPond(parent, ctx = {}) {
   const worldNow = () => (ctx.pondWorld ? ctx.pondWorld() : { date: new Date(), kind: 'clear', dT: 0 });
 
   // open water: always there under the ice
-  const waterM = new THREE.MeshStandardMaterial({ color: 0x2a62a8, emissive: 0x0b2650, emissiveIntensity: 0.9, roughness: 0.1, metalness: 0.25 });
+  const waterM = new THREE.MeshStandardMaterial({ color: 0x2a5a98, emissive: 0x0a2244, emissiveIntensity: 0.9, roughness: 0.1, metalness: 0.25 });
   const water = new THREE.Mesh(blob(1), waterM); water.rotation.x = -Math.PI / 2; water.position.y = 0.075; g.add(water);
   water.userData.pondIce = true;   // the tap target (ice or water)
   // ripples drifting across open water
@@ -114,7 +114,7 @@ export function buildPond(parent, ctx = {}) {
   // the stones you slide, their tracks, and the splash for when there's no ice
   const stoneGeo = new THREE.CylinderGeometry(0.17, 0.2, 0.12, 12), capGeo = new THREE.CylinderGeometry(0.1, 0.1, 0.04, 10);
   const stoneM = mat(0x8a8898, { flatShading: false, roughness: 0.6 }), capM = [mat(0xc8323a, { flatShading: false }), mat(0x3a6ab0, { flatShading: false })];
-  const mkStone = n => { const s = new THREE.Group(); s.add(mesh(stoneGeo, stoneM, 0, 0.06, 0)); s.add(mesh(capGeo, capM[n % 2], 0, 0.14, 0)); s.traverse(o => { o.raycast = () => {}; }); return s; };
+  const mkStone = n => { const s = new THREE.Group(); s.scale.setScalar(1.35); s.add(mesh(stoneGeo, stoneM, 0, 0.06, 0)); s.add(mesh(capGeo, capM[n % 2], 0, 0.14, 0)); s.traverse(o => { o.raycast = () => {}; }); return s; };
   const stones = [], tracks = []; let thrown = 0;
   const trackM = () => new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.6, depthWrite: false, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4 });
   function newTrack() {
@@ -136,6 +136,7 @@ export function buildPond(parent, ctx = {}) {
 
   // ---- state ----
   let iceK = 1, frozen = true, lastW = null, T = -5, lastCheck = -9, last = null;
+  let lastWall = 0;
   const A = 1.3;   // deceleration, m/s^2: a longer glide is a faster start
   function refresh(t, force) {
     if (!force && t - lastCheck < 0.4) return; lastCheck = t;
@@ -213,7 +214,8 @@ export function buildPond(parent, ctx = {}) {
     },
     update(t, dt) {
       refresh(t);
-      for (const s of stones) stepStone(s, Math.min(dt || 0.016, 0.25));
+      const nowW = performance.now() / 1000, real = lastWall ? Math.min(0.5, nowW - lastWall) : (dt || 0.016); lastWall = nowW; dt = real;   // wall-clock time, so a slow phone slides at the same pace
+      for (const s of stones) stepStone(s, dt);
       for (const tr of tracks) if (tr.m.parent && stones.every(s => s.tr !== tr || s.done)) { tr.age += dt || 0.016; tr.m.material.opacity = Math.max(0, 0.6 * (1 - tr.age / 14)); if (tr.age > 14) { g.remove(tr.m); tr.geo.dispose(); } }
       for (let i = splashes.length - 1; i >= 0; i--) { const sp = splashes[i]; sp.age += dt || 0.016; const k = sp.age / 1.1; sp.r.scale.setScalar(0.1 + k * 0.7); sp.r.material.opacity = 0.8 * (1 - k); if (k >= 1) { g.remove(sp.r); splashes.splice(i, 1); } }
       const open = iceK < 0.98;

@@ -954,7 +954,7 @@ function pondStateHtml() {
   const hz = hazeNow.dT <= -0.05 ? ` (includes ${hazeNow.dT.toFixed(2).replace('-', '−')} °C of volcanic haze)` : '';
   const state = i.frozen ? (i.iceK < 0.99 ? 'The ice is thin and going out.' : 'The pond is frozen solid.') : 'The pond has thawed: open water until winter.';
   const l = i.last ? `<br>Last throw: <b>${fmtT(i.last.T)}: stone glided ${i.last.d.toFixed(1)} m</b>` : '';
-  return `<b>${state}</b><br>Right now at the pond: <b>${fmtT(i.T)}</b>${hz}. A stone would glide about <b>${i.frozen ? glideAt(i.T).toFixed(1) + ' m' : '… nowhere (no ice)'}</b>.${l}`;
+  return `<b>${state}</b><br>Right now at the pond: <b>${fmtT(i.T)}</b>${hz}. ${i.frozen ? `A stone would glide about <b>${glideAt(i.T).toFixed(1)}\u00a0m</b>.` : 'No ice to slide on.'}${l}`;
 }
 let pondTimer = 0;
 function openPondPanel() {
@@ -967,7 +967,7 @@ function openPondPanel() {
       <div class="pb-chart" style="margin:8px 0 0">${glideChart(T)}</div>
       <p style="margin:2px 0 0;color:var(--muted);font-size:12px">How far a stone glides at each temperature in my toy. The dot is now.</p></div>
     <h3 class="sub">Why is ice slippery?</h3>
-    <p class="n">Not because a skate's weight melts the ice: for a skater that only lowers the melting point by about a degree at most, and the rink is much colder than that. Two other things do the job. The top layer of ice is a loose, liquid-like skin, because the molecules at the surface can move about even well below freezing. And when something slides, friction makes a bit of heat, enough to melt a super thin film of water (less than a thousandth of a millimetre) that is surprisingly thick and oil-like.</p>
+    <p class="n">Not because a skate's weight melts the ice: for a skater that only lowers the melting point by about a degree at most, and the rink is much colder than that. Two other things do the job. The top layer of ice is a loose, liquid-like skin, because the molecules at the surface can move about even well below freezing. And when something slides, friction makes a bit of heat, enough to melt a super thin film of water, only about a thousandth of a millimetre thick, that turns out to be thick and oil-like.</p>
     <p class="n">In the lab, friction on ice was lowest around <b>−7 °C</b>. Nearer 0 °C the wet layer gets thicker and stickier, so a stone doesn't go as far. Much colder, the surface layer thins out and it shortens a little too. That's the shape of my toy: farthest near −7 °C, shorter as it warms toward 0 °C, and a bit shorter in a deep freeze.</p>
     <p class="n"><b>This is a stylized toy, not a simulation.</b> The numbers are made up to show the shape, the temperature here is modeled (it includes Ember Isle's volcanic cooling), and the stone bounces off the snowbank without losing anything.</p>
     <p class="n"><a href="${PHYS.weber}" target="_blank" rel="noopener">Weber et al. 2018: why ice is slippery (phys.org)</a><br><a href="${PHYS.cnrs}" target="_blank" rel="noopener">CNRS: the film under a slider, measured (2019)</a></p>`;
