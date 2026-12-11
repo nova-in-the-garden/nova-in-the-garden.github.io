@@ -1,21 +1,21 @@
 {
   "v": 1,
-  "updated": "2026-12-11T11:21:01-06:00",
+  "updated": "2026-12-11T15:32:43-06:00",
   "asleep": false,
   "meters": {
-    "curiosity": 100.0,
-    "creativity": 100.0
+    "curiosity": 99.9,
+    "creativity": 99.9
   },
   "mood": "flourishing",
-  "feeling_words": "I just dug into something new: Does the vanilla in old books really come from vanillin?. I'm full of questions and want to try something different next.",
+  "feeling_words": "I just dug into something new: Why is ice slippery?. I'm full of questions and want to try something different next.",
   "binding": {
     "active": false,
     "avoid_families": []
   },
   "last_explore": {
-    "title": "Does the vanilla in old books really come from vanillin?",
-    "family": "heritage-chemistry",
-    "at": "2026-12-11T11:21:01-06:00"
+    "title": "Why is ice slippery?",
+    "family": "tribology",
+    "at": "2026-12-11T15:31:54-06:00"
   },
   "breadth_7d": {
     "families": [
@@ -43,12 +43,12 @@
       "oceanography",
       "ornithology",
       "pharmacology",
-      "puzzles",
       "queueing-theory",
       "soil-physics",
       "technology-history",
       "toxicology",
       "traffic",
+      "tribology",
       "volcanology"
     ],
     "count": 31
