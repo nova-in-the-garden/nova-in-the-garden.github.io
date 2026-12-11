@@ -982,11 +982,25 @@ function visitPond({ instant = false, open = true } = {}) {
   visit('village', { open: false, instant });
   const isl = byId('village'); if (!isl || !ctx.pond) return;
   isl.group.updateMatrixWorld(true);
-  const p = ctx.pond.viewPoint();
+  const p = ctx.pond.viewPoint(innerWidth < innerHeight, open);
   flyTo(isl.group.localToWorld(p.from.clone()), isl.group.localToWorld(p.at.clone()), instant ? 0.01 : 1.8, placeUp(isl));
   if (open) openPondPanel();
   document.body.classList.add('at-pond');   // the village card would cover the ice on a phone
+  pondFramed = true; pondPanelWasOpen = !!open;
   setChip('pond');
+}
+// phone: once the pond panel is closed, glide the camera so the pond is centred instead of stuck in the top third
+let pondFramed = false, pondPanelWasOpen = false;
+function pondReframe() {
+  if (!pondFramed) return;
+  if (!document.body.classList.contains('at-pond') || !inRealm) { pondFramed = false; return; }
+  const open = !!document.querySelector('#panel.sheet.open');
+  if (pondPanelWasOpen && !open && innerHeight > innerWidth && !flight) {
+    const isl = byId('village'); isl.group.updateMatrixWorld(true);
+    const p = ctx.pond.viewPoint(true, false);
+    flyTo(isl.group.localToWorld(p.from.clone()), isl.group.localToWorld(p.at.clone()), 1.2, placeUp(isl));
+  }
+  pondPanelWasOpen = open;
 }
 window.__pond = {
   api: () => ctx.pond, info: () => ctx.pond?.info(), glideAt, iceAmount, pondTemp,
@@ -1105,6 +1119,7 @@ function realmFrame(dt) {
   realm.update(t, dt, c, { occluders: realmOcc, placeVisible: (id, near) => { const i = byId(id); if (i) i.group.visible = near; } });
   for (const o of xray) { o.getWorldPosition(_lw); o.visible = c.distanceTo(_lw) < (walker.active ? 28 : 16); }
   hideLabelsUnderHud();
+  pondReframe();
   if ((_vbT -= 1) <= 0) { _vbT = 3; const vb = document.querySelector('.volcano-box .vb-status'); if (vb && document.querySelector('#panel.sheet.open')) { const html = volcanoStatus(); if (vb.innerHTML !== html) vb.innerHTML = html; } }
   if ((mapT += dt) > 0.05) { mapT = 0; camera.getWorldDirection(_cf); realm.drawMap(mapCtx, 300, 300, c, Math.atan2(_cf.x, -_cf.z), 0.55); }
 }

@@ -224,7 +224,8 @@ export function buildPond(parent, ctx = {}) {
       for (const r of ripples) { r.visible = open; if (open) { const k = ((t * 0.35 + r.userData.ph) % 1); r.scale.setScalar(0.15 + k * 0.7); r.material.opacity = 0.35 * Math.sin(Math.PI * k) * (1 - iceK); } }
       waterM.emissiveIntensity = 0.8 + 0.15 * Math.sin(t * 0.8);
     },
-    viewPoint(portrait = innerWidth < innerHeight) {
+    viewPoint(portrait = innerWidth < innerHeight, panelOpen = true) {   // on a phone the panel covers the bottom half, so the pond sits higher only while it is open
+      if (portrait && !panelOpen) return { from: new THREE.Vector3(RINK.x + 2.0, 15, RINK.z + 20), at: new THREE.Vector3(RINK.x - 0.2, 0, RINK.z - 2.6) };
       return portrait ? { from: new THREE.Vector3(RINK.x + 2.0, 15, RINK.z + 20), at: new THREE.Vector3(RINK.x - 0.2, 0, RINK.z + 7.2) }
         : { from: new THREE.Vector3(RINK.x + 6.2, 9.2, RINK.z + 13.2), at: new THREE.Vector3(RINK.x + 0.6, 0, RINK.z - 0.4) };
     },
