@@ -1042,7 +1042,7 @@ function realmFrame(dt) {
   realm.update(t, dt, c, { occluders: realmOcc, placeVisible: (id, near) => { const i = byId(id); if (i) i.group.visible = near; } });
   for (const o of xray) { o.getWorldPosition(_lw); o.visible = c.distanceTo(_lw) < (walker.active ? 28 : 16); }
   hideLabelsUnderHud();
-  if ((_vbT -= 1) <= 0) { _vbT = 30; const vb = document.querySelector('.volcano-box .vb-status'); if (vb && document.querySelector('#panel.sheet.open')) { const html = volcanoStatus(); if (vb.innerHTML !== html) vb.innerHTML = html; } }
+  if ((_vbT -= 1) <= 0) { _vbT = 3; const vb = document.querySelector('.volcano-box .vb-status'); if (vb && document.querySelector('#panel.sheet.open')) { const html = volcanoStatus(); if (vb.innerHTML !== html) vb.innerHTML = html; } }
   if ((mapT += dt) > 0.05) { mapT = 0; camera.getWorldDirection(_cf); realm.drawMap(mapCtx, 300, 300, c, Math.atan2(_cf.x, -_cf.z), 0.55); }
 }
 // Print Shop models load only once you're near the shop (saves ~7 MB on first load)
