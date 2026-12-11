@@ -990,8 +990,10 @@ function visitPond({ instant = false, open = true } = {}) {
   setChip('pond');
 }
 // phone: once the pond panel is closed, glide the camera so the pond is centred instead of stuck in the top third
-let pondFramed = false, pondPanelWasOpen = false, pondGoal = null;
-controls.addEventListener('start', () => { pondGoal = null; });   // the visitor took the camera: don't pull it back
+let pondFramed = false, pondPanelWasOpen = false, pondGoal = null, pondDrag = null;
+canvas.addEventListener('pointerdown', e => { pondDrag = { x: e.clientX, y: e.clientY }; });
+canvas.addEventListener('pointermove', e => { if (pondDrag && Math.hypot(e.clientX - pondDrag.x, e.clientY - pondDrag.y) > 7) pondGoal = null; });   // the visitor dragged the camera: don't pull it back
+canvas.addEventListener('wheel', () => { pondGoal = null; }, { passive: true });
 function pondReframe() {
   if (!pondFramed) return;
   if (!document.body.classList.contains('at-pond') || !inRealm) { pondFramed = false; return; }
