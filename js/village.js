@@ -328,7 +328,7 @@ export function buildVillage(parent, ctx = {}) {
   water.rotation.x = -Math.PI / 2; water.userData.water = true; water.userData.vbuilding = 'pond';
   const shore = mesh(new THREE.TorusGeometry(pondR, 0.12, 5, 30), mat(0x6a6070), P[0] + 1.2, 0.07, P[1] + 1.0, root); shore.rotation.x = Math.PI / 2;
   const pond = buildPond(root, ctx);   // the skating pond (js/pond.js): freezes in winter, villagers skate on it
-  sign(root, RINK.x + 3.95, RINK.z + 0.4, 0.5, 'Skating pond', 'tap the ice to slide a stone', 0.9);
+  const rinkSign = sign(root, RINK.x + 3.95, RINK.z + 0.4, 0.5, 'Skating pond', 'tap the ice to slide a stone', 0.9); pond.onIce = ice => rinkSign.set('Skating pond', ice ? 'tap the ice to slide a stone' : 'open water until winter'); pond.onIce(pond.frozen);
   sign(root, E.SPOTS.road[0] + 0.9, E.SPOTS.road[1] - 0.6, 0.3, 'To the Hearth', 'Nova and Lorenz’s cottage', 0.9);
 
   // the lots

@@ -993,6 +993,7 @@ window.__pond = {
   ice: () => ctx.pond && { visible: ctx.pond.ice.visible, scale: ctx.pond.ice.scale.x },
   skaters: () => [...(ctx.pond?.skaters || [])].filter(([, k]) => k.k > 0.5).map(([id, k]) => ({ id, k: k.k, ang: k.ang })),
   screen: (x = 0, z = 0, y = 0.11) => { const i = byId('village'); i.group.updateMatrixWorld(true); return toScreen(i.group.localToWorld(new THREE.Vector3(POND.x + x, y, POND.z + z))); },
+  ripples: () => ctx.pond?.ripples?.() ?? 0, sign: () => document.body.dataset.pondSign,
   stones: () => ctx.pond?.stones().map(s => ({ done: s.done, x: s.x, z: s.z, s: s.s, D: s.D })),
 };
 // ---- Ember Isle (the owner's volcano, 2026-12-10): panel, tap-to-wake, world haze + the cooling readout ----

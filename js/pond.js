@@ -132,9 +132,10 @@ export function buildPond(parent, ctx = {}) {
     p.needsUpdate = true; tr.geo.setDrawRange(0, Math.max(0, (tr.n - 1) * 6)); tr.last = [x, z];
   }
   const splashes = [];
-  function splash(x, z) { const m = new THREE.MeshBasicMaterial({ color: 0xdff0ff, transparent: true, opacity: 0.8, depthWrite: false, side: THREE.DoubleSide }); const r = new THREE.Mesh(ringGeo, m); r.rotation.x = -Math.PI / 2; r.position.set(x, 0.09, z); r.raycast = () => {}; g.add(r); splashes.push({ r, age: 0 }); }
+  function splash(x, z, delay = 0) { const m = new THREE.MeshBasicMaterial({ color: 0xdff0ff, transparent: true, opacity: 0.8, depthWrite: false, side: THREE.DoubleSide }); const r = new THREE.Mesh(ringGeo, m); r.rotation.x = -Math.PI / 2; r.position.set(x, 0.09, z); r.raycast = () => {}; g.add(r); splashes.push({ r, age: 0, delay }); }
 
   // ---- state ----
+  let signIce = null;
   let iceK = 1, frozen = true, lastW = null, T = -5, lastCheck = -9, last = null;
   let lastWall = 0;
   const A = 1.3;   // deceleration, m/s^2: a longer glide is a faster start
@@ -150,6 +151,7 @@ export function buildPond(parent, ctx = {}) {
     ice.visible = iceK > 0.02; const sc = Math.sqrt(iceK); ice.scale.set(sc, sc, 1); iceM.opacity = 0.62 + 0.32 * iceK;
     snow.forEach(s => { s.visible = cold; }); reeds.forEach(r => { r.visible = iceK === 0; }); pads.forEach(p => { p.visible = warm; });
     if (!frozen) stones.forEach(s => { s.m.visible = false; });
+    if (frozen !== signIce) { signIce = frozen; document.body.dataset.pondSign = frozen ? 'tap the ice to slide a stone' : 'open water until winter'; api.onIce?.(frozen); }
   }
   const readout = document.createElement('div'); readout.id = 'pond-readout'; readout.hidden = true; readout.setAttribute('role', 'status'); document.body.appendChild(readout);
   let readoutT = 0;
@@ -160,7 +162,7 @@ export function buildPond(parent, ctx = {}) {
     g.updateWorldMatrix(true, false);
     const p = g.worldToLocal(worldPoint.clone());
     const d = Math.hypot(p.x, p.z);
-    if (!frozen) { splash(p.x, p.z); say('No ice: the stone sank (the pond has thawed)'); return { ok: false, thawed: true }; }
+    if (!frozen) { for (let i = 0; i < 3; i++) splash(p.x, p.z, i * 0.22); return { ok: false, thawed: true }; }   // open water: just gentle ripples, no stone
     // thrown from the bank on the far side, across the tapped spot
     let ux = p.x, uz = p.z; const L = Math.hypot(ux, uz);
     if (L < 0.3) { ux = 0; uz = 1; } else { ux /= L; uz /= L; }
@@ -193,7 +195,7 @@ export function buildPond(parent, ctx = {}) {
   }
 
   const api = {
-    group: g, ice, tap, glideAt, get frozen() { return frozen; }, get iceK() { return iceK; }, get last() { return last; },
+    group: g, ice, tap, glideAt, ripples: () => splashes.length, get frozen() { return frozen; }, get iceK() { return iceK; }, get last() { return last; },
     slide() { g.updateWorldMatrix(true, false); const a = R() * 6.28, r = Math.sqrt(R()) * RINK.r * 0.5; return tap(g.localToWorld(new THREE.Vector3(Math.cos(a) * r, 0.11, Math.sin(a) * r))); },
     info() { refresh(0, true); return { T, iceK, frozen, last, world: lastW }; },
     stones: () => stones, say,
@@ -217,7 +219,7 @@ export function buildPond(parent, ctx = {}) {
       const nowW = performance.now() / 1000, real = lastWall ? Math.min(0.5, nowW - lastWall) : (dt || 0.016); lastWall = nowW; dt = real;   // wall-clock time, so a slow phone slides at the same pace
       for (const s of stones) stepStone(s, dt);
       for (const tr of tracks) if (tr.m.parent && stones.every(s => s.tr !== tr || s.done)) { tr.age += dt || 0.016; tr.m.material.opacity = Math.max(0, 0.6 * (1 - tr.age / 14)); if (tr.age > 14) { g.remove(tr.m); tr.geo.dispose(); } }
-      for (let i = splashes.length - 1; i >= 0; i--) { const sp = splashes[i]; sp.age += dt || 0.016; const k = sp.age / 1.1; sp.r.scale.setScalar(0.1 + k * 0.7); sp.r.material.opacity = 0.8 * (1 - k); if (k >= 1) { g.remove(sp.r); splashes.splice(i, 1); } }
+      for (let i = splashes.length - 1; i >= 0; i--) { const sp = splashes[i]; sp.age += dt || 0.016; if (sp.age < sp.delay) { sp.r.visible = false; continue; } sp.r.visible = true; const k = (sp.age - sp.delay) / 1.4; sp.r.scale.setScalar(0.08 + k * 0.85); sp.r.material.opacity = 0.55 * (1 - k); if (k >= 1) { g.remove(sp.r); splashes.splice(i, 1); } }
       const open = iceK < 0.98;
       for (const r of ripples) { r.visible = open; if (open) { const k = ((t * 0.35 + r.userData.ph) % 1); r.scale.setScalar(0.15 + k * 0.7); r.material.opacity = 0.35 * Math.sin(Math.PI * k) * (1 - iceK); } }
       waterM.emissiveIntensity = 0.8 + 0.15 * Math.sin(t * 0.8);
