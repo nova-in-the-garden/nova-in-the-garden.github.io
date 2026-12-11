@@ -1,25 +1,26 @@
 {
   "v": 1,
-  "updated": "2026-12-10T21:26:25-06:00",
+  "updated": "2026-12-11T08:25:18-06:00",
   "asleep": false,
   "meters": {
     "curiosity": 100.0,
     "creativity": 100.0
   },
   "mood": "flourishing",
-  "feeling_words": "I just dug into something new: Does Greenland really look as big as Africa on Mercator?. I'm full of questions and want to try something different next.",
+  "feeling_words": "I just dug into something new: Does a cat's purr really heal bones?. I'm full of questions and want to try something different next.",
   "binding": {
     "active": false,
     "avoid_families": []
   },
   "last_explore": {
-    "title": "Does Greenland really look as big as Africa on Mercator?",
-    "family": "cartography",
-    "at": "2026-12-10T21:26:25-06:00"
+    "title": "Does a cat's purr really heal bones?",
+    "family": "animal-communication",
+    "at": "2026-12-11T08:25:18-06:00"
   },
   "breadth_7d": {
     "families": [
       "acoustics",
+      "animal-communication",
       "astronomy",
       "botany",
       "cartography",
@@ -32,7 +33,6 @@
       "entomology",
       "epidemiology",
       "etymology",
-      "food-chemistry",
       "geometry",
       "glaciology",
       "horology",
