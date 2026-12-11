@@ -986,19 +986,26 @@ function visitPond({ instant = false, open = true } = {}) {
   flyTo(isl.group.localToWorld(p.from.clone()), isl.group.localToWorld(p.at.clone()), instant ? 0.01 : 1.8, placeUp(isl));
   if (open) openPondPanel();
   document.body.classList.add('at-pond');   // the village card would cover the ice on a phone
-  pondFramed = true; pondPanelWasOpen = !!open;
+  pondFramed = true; pondPanelWasOpen = !!open; pondGoal = null;
   setChip('pond');
 }
 // phone: once the pond panel is closed, glide the camera so the pond is centred instead of stuck in the top third
-let pondFramed = false, pondPanelWasOpen = false;
+let pondFramed = false, pondPanelWasOpen = false, pondGoal = null;
+controls.addEventListener('start', () => { pondGoal = null; });   // the visitor took the camera: don't pull it back
 function pondReframe() {
   if (!pondFramed) return;
   if (!document.body.classList.contains('at-pond') || !inRealm) { pondFramed = false; return; }
   const open = !!document.querySelector('#panel.sheet.open');
+  if (pondGoal && !flight && !open) {   // a tap on the ice cancels a flight: if the glide was cut short, finish it
+    const isl = byId('village'); isl.group.updateMatrixWorld(true);
+    const to = isl.group.localToWorld(pondGoal.at.clone());
+    if (controls.target.distanceTo(to) > 0.3) flyTo(isl.group.localToWorld(pondGoal.from.clone()), to, 1.0, placeUp(isl)); else pondGoal = null;
+  }
   if (pondPanelWasOpen && !open && innerHeight > innerWidth && !flight) {
     const isl = byId('village'); isl.group.updateMatrixWorld(true);
     const p = ctx.pond.viewPoint(true, false);
     flyTo(isl.group.localToWorld(p.from.clone()), isl.group.localToWorld(p.at.clone()), 1.2, placeUp(isl));
+    pondGoal = { from: p.from.clone(), at: p.at.clone() };
   }
   pondPanelWasOpen = open;
 }
