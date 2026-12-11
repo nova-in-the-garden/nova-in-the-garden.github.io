@@ -1042,6 +1042,7 @@ function realmFrame(dt) {
   realm.update(t, dt, c, { occluders: realmOcc, placeVisible: (id, near) => { const i = byId(id); if (i) i.group.visible = near; } });
   for (const o of xray) { o.getWorldPosition(_lw); o.visible = c.distanceTo(_lw) < (walker.active ? 28 : 16); }
   hideLabelsUnderHud();
+  if ((_vbT -= 1) <= 0) { _vbT = 30; const vb = document.querySelector('.volcano-box .vb-status'); if (vb && document.querySelector('#panel.sheet.open')) { const html = volcanoStatus(); if (vb.innerHTML !== html) vb.innerHTML = html; } }
   if ((mapT += dt) > 0.05) { mapT = 0; camera.getWorldDirection(_cf); realm.drawMap(mapCtx, 300, 300, c, Math.atan2(_cf.x, -_cf.z), 0.55); }
 }
 // Print Shop models load only once you're near the shop (saves ~7 MB on first load)
@@ -1117,7 +1118,35 @@ function applySky(date) {
 }
 // far-place name tags are drawn through everything: hide one while it sits behind a HUD element (e.g. the haze readout)
 const HUD_SEL = '#hud-title, #btn-upto, #sky-clock > *, #chips, #hint, #toast, .sheet.open, #minimap, #map';
+let _vbT = 0;
 const _hv = new THREE.Vector3(), _hudRects = []; let _hudT = 0;
+// far name tags never overlap each other on screen: when two collide, the farther place's tag steps aside
+function separateFarLabels() {
+  const L = [];
+  for (const [, p] of realm.places) {
+    if (p.near || !p.lab || !p.lab.visible) continue;
+    const wp = p.lab.getWorldPosition(new THREE.Vector3()); _hv.copy(wp).project(camera); if (_hv.z > 1 || Math.abs(_hv.x) > 1.3) continue;
+    const img = p.lab.material.map?.image, asp = img ? img.width / img.height : 3;
+    const h = camera.projectionMatrix.elements[5] * p.lab.scale.y * 0.5 * innerHeight, w = h * asp;
+    L.push({ p, d: camera.position.distanceTo(wp), x: (_hv.x + 1) / 2 * innerWidth, y: (1 - _hv.y) / 2 * innerHeight, w, h });
+  }
+  L.sort((a, b) => a.d - b.d);
+  const hit = (a, b) => Math.abs(a.x - b.x) < (a.w + b.w) / 2 + 3 && Math.abs(a.y - b.y) < (a.h + b.h) / 2 + 3;
+  for (let i = 0; i < L.length; i++) {
+    const a = L[i]; if (a.hidden) continue;
+    for (let j = i + 1; j < L.length; j++) {
+      const b = L[j]; if (b.hidden || !hit(a, b)) continue;
+      // push the farther tag up or down, away from the nearer one, then re-check against the nearer tags
+      const dir = b.y >= a.y ? 1 : -1, step = (a.h + b.h) / 2 + 4;
+      b.y = a.y + dir * step;
+      for (let k = 0; k < i; k++) if (!L[k].hidden && hit(L[k], b)) b.y = L[k].y + dir * step;
+      const off = b.y - (1 - b.p.lab.getWorldPosition(new THREE.Vector3()).project(camera).y) / 2 * innerHeight;
+      b.p.lab.center.set(0.5, 0.5 + off / b.h);   // sprite anchor: moving the centre moves the tag on screen
+      if (L.slice(0, j).some(o => !o.hidden && hit(o, b))) { b.p.lab.visible = false; b.hidden = true; }
+    }
+  }
+}
+
 function hideLabelsUnderHud() {
   if ((_hudT -= 1) > 0 && _hudRects.length) { /* refresh rects ~4x a second */ } else {
     _hudT = 15; _hudRects.length = 0;
@@ -1131,6 +1160,8 @@ function hideLabelsUnderHud() {
     const h = camera.projectionMatrix.elements[5] * p.lab.scale.y * 0.5 * innerHeight, w = h * asp;   // sizeAttenuation false: view-space size = scale, so px = proj[5] * scale / 2 * height   // sizeAttenuation false: scale is a fraction of the view height
     if (_hudRects.some(r => x + w / 2 > r.left - 4 && x - w / 2 < r.right + 4 && y + h / 2 > r.top - 4 && y - h / 2 < r.bottom + 4)) { p.lab.visible = false; p.lab.userData.hudHid = true; }
   }
+  for (const [, p] of realm.places) if (p.lab && p.lab.center.y !== 0.5) p.lab.center.set(0.5, 0.5);
+  separateFarLabels();
 }
 const skyClock = setupSkyClock({ clock, onChange: () => { skyDirty = true; } });
 let shownMin = null, lastSky = 0, skyDirty = false, lastTick = performance.now();
