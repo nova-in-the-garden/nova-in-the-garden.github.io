@@ -734,3 +734,8 @@ body.zf-open #hud-title,body.zf-open #btn-upto,body.zf-open #hint,body.zf-open #
 @media (max-width:600px){.zf-board{grid-template-columns:1fr;gap:22px}.zf-today .zf-find{margin-left:0}#zfiles{padding:8px 8px calc(18px + env(safe-area-inset-bottom));box-shadow:inset 0 0 0 8px #5a3b1e}}
 /* snapshot renders (?zorpshot=<spot>): nothing but the world */
 body.zorp-shot>*:not(#scene){display:none!important}
+
+/* the skating pond's readout: "−6 °C: stone glided 9.4 m" (js/pond.js) */
+#pond-readout{position:fixed;left:50%;top:calc(max(16px,env(safe-area-inset-top)) + 112px);transform:translateX(-50%);z-index:29;max-width:min(420px,calc(100vw - 32px));padding:7px 16px;border-radius:999px;background:var(--panel);border:1px solid rgba(127,184,255,.6);color:#dff3fa;font-size:15px;font-weight:600;text-align:center;box-shadow:0 6px 24px rgba(0,0,0,.35);opacity:0;transition:opacity .35s;pointer-events:none}
+#pond-readout.on{opacity:1}
+#pond-readout[hidden]{display:none}

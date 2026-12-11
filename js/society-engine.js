@@ -25,6 +25,15 @@ export const SPOTS = {
   campfire: [0, 0.4], stockpile: [2.4, 2.75], bookcrate: [-1.3, 1.5],
   grove: [-10.6, -6.2], rocks: [10.4, 1.4], pond: [8.2, 9.4], road: [-3.6, 12.6],
 };
+// the skating pond (2026-12-11): in winter a villager with time for fun skates here instead of sitting by the fire.
+// Purely a place to stand: no save field, no new rules (see playSpot).
+export const RINK = { x: -7.4, z: 8.4, r: 3.3, orbit: 2.15 };
+export function skateSpot(id) {
+  let h = 0; for (const c of String(id)) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+  const a = (h % 628) / 100;   // each villager has their own lane angle on the rink
+  return [+(RINK.x + Math.cos(a) * RINK.orbit).toFixed(2), +(RINK.z + Math.sin(a) * RINK.orbit).toFixed(2)];
+}
+function playSpot(s, v, spot) { return s.season === 'winter' ? skateSpot(v.id) : spot; }
 // fixed lots: every building has one place it can go
 export const LOTS = {
   campfire: { pos: [0, 0], door: [0, 1.4] },
@@ -223,7 +232,7 @@ function needAction(s, v) {
   if (n.warmth < 45 && s.fire <= 0 && s.stock.wood > 0) add('warmth', SPOTS.campfire, { kind: 'stoke', work: 1 }, `Warmth was ${fmt(n.warmth)} and the campfire was out, so I lit it with a log from the store.`);
   if (n.warmth < 45 && s.fire > 0) add('warmth', SPOTS.campfire, { kind: 'warm', work: 2 }, `Warmth was ${fmt(n.warmth)} (it's ${s.season}). The campfire is lit.`);
   if (n.rest < 22) add('rest', [v.x, v.z], { kind: 'nap', work: 6 }, `Rest was ${fmt(n.rest)}: a nap right here.`);
-  if (n.fun < 35) add('fun', v.id === 'lorenz' ? SPOTS.pond : SPOTS.campfire, { kind: 'play', work: 2 }, `Fun was ${fmt(n.fun)}. ${v.id === 'lorenz' ? 'A paddle in the pond.' : 'Stories by the campfire.'}`);
+  if (n.fun < 35) add('fun', playSpot(s, v, v.id === 'lorenz' ? SPOTS.pond : SPOTS.campfire), { kind: 'play', work: 2 }, `Fun was ${fmt(n.fun)}. ${s.season === 'winter' ? 'The pond is frozen: time to skate.' : v.id === 'lorenz' ? 'A paddle in the pond.' : 'Stories by the campfire.'}`);
   if (n.learning < 30) {
     if (built(s, 'library')) add('learning', LOTS.library.door, { kind: 'read', work: 3 }, `Learning was ${fmt(n.learning)}: a book from the library.`);
     else add('learning', SPOTS.bookcrate, { kind: 'read', work: 3 }, `Learning was ${fmt(n.learning)}: a book from Nova's crate.`);
@@ -297,7 +306,7 @@ function jobAction(s, v) {
     }
     if (s.bushes >= 2 && s.stock.berries < 12) return { spot: LOTS.berries.door, task: { kind: 'pick', work: 2 }, why: 'The water is sorted, so I help pick berries.' };
     if (site) return build('The water is sorted, so I\'m helping build.');
-    return { spot: SPOTS.pond, task: { kind: 'play', work: 4 }, why: 'Water is sorted. Paddling.' };
+    return { spot: playSpot(s, v, SPOTS.pond), task: { kind: 'play', work: 4 }, why: s.season === 'winter' ? 'Water is sorted. The pond is frozen: skating.' : 'Water is sorted. Paddling.' };
   }
   if (job === 'librarian') return studyAction(s, v, 'Night shift: reading and keeping the village records.');
   if (job === 'scholar') {

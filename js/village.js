@@ -9,6 +9,7 @@ import { makeNova } from './novabody.js';
 import { makeLorenz } from './lorenz.js';
 import { DAY } from './daylight.js';
 import { trackGrass } from './seasons.js';
+import { buildPond, RINK } from './pond.js';
 import * as E from './society-engine.js';
 import { NEWCOMER_MODELS, carryProps, smoke, pathRibbon, libraryModel, cellarModel } from './village-models.js';
 
@@ -326,6 +327,8 @@ export function buildVillage(parent, ctx = {}) {
   const water = mesh(new THREE.CircleGeometry(pondR, 28), new THREE.MeshStandardMaterial({ color: 0x1d3466, emissive: 0x0a1638, roughness: 0.15, metalness: 0.3 }), P[0] + 1.2, 0.07, P[1] + 1.0, root);
   water.rotation.x = -Math.PI / 2; water.userData.water = true; water.userData.vbuilding = 'pond';
   const shore = mesh(new THREE.TorusGeometry(pondR, 0.12, 5, 30), mat(0x6a6070), P[0] + 1.2, 0.07, P[1] + 1.0, root); shore.rotation.x = Math.PI / 2;
+  const pond = buildPond(root, ctx);   // the skating pond (js/pond.js): freezes in winter, villagers skate on it
+  sign(root, RINK.x + 3.95, RINK.z + 0.4, 0.5, 'Skating pond', 'tap the ice to slide a stone', 0.9);
   sign(root, E.SPOTS.road[0] + 0.9, E.SPOTS.road[1] - 0.6, 0.3, 'To the Hearth', 'Nova and Lorenz’s cottage', 0.9);
 
   // the lots
@@ -417,21 +420,26 @@ export function buildVillage(parent, ctx = {}) {
     for (const [id, o] of Object.entries(vis)) if (!present.has(id)) o.holder.visible = false;
     for (const v of sim.villagers) {
       const o = vis[v.id], p0 = prevPos[v.id] || [v.x, v.z];
-      const x = p0[0] + (v.x - p0[0]) * k, z = p0[1] + (v.z - p0[1]) * k;
-      const moving = Math.hypot(v.x - p0[0], v.z - p0[1]) > 0.02 && k < 1;
+      let x = p0[0] + (v.x - p0[0]) * k, z = p0[1] + (v.z - p0[1]) * k;
+      let moving = Math.hypot(v.x - p0[0], v.z - p0[1]) > 0.02 && k < 1;
+      // winter fun: a villager whose task is "play" skates round the frozen pond (a visual only: the sim just sends them to the rink)
+      const onRink = Math.hypot(x - RINK.x, z - RINK.z) < RINK.r + 0.6;
+      const sk = pond.skate(v.id, v.task?.kind === 'play' && !moving && !v.asleep && !v.away && onRink, x, z, t, dt);
+      if (sk) { x = sk.x; z = sk.z; moving = false; }
       if (moving) o.yaw = Math.atan2(v.x - p0[0], v.z - p0[1]);
       const inHut = v.asleep && v.home && Math.hypot(v.x - E.LOTS[v.home].door[0], v.z - E.LOTS[v.home].door[1]) < 1.2;
       o.holder.visible = !v.away && !inHut;
-      o.holder.position.set(x, 0.07, z);
+      o.holder.position.set(x, 0.07 + (sk ? 0.045 * sk.k : 0), z);
+      if (sk) o.yaw = sk.yaw;
       // face the work when standing still
-      if (!moving && v.task && v.task.kind !== 'sleep') { const tgt = workFace(v); if (tgt) o.yaw = Math.atan2(tgt[0] - x, tgt[1] - z); }
+      if (!sk && !moving && v.task && v.task.kind !== 'sleep') { const tgt = workFace(v); if (tgt) o.yaw = Math.atan2(tgt[0] - x, tgt[1] - z); }
       o.holder.rotation.y += (wrap(o.yaw - o.holder.rotation.y)) * 0.25;
       const working = !moving && v.task && ['chop', 'quarry', 'build', 'pick', 'plant', 'harvest', 'tend'].includes(v.task.kind);
       const lying = v.asleep;
       o.body.position.y = moving ? Math.abs(Math.sin(t * 9)) * 0.05 : working ? Math.abs(Math.sin(t * 6)) * 0.06 : 0;
-      o.body.rotation.z = lying && v.id !== 'nova' ? 1.2 : 0;
+      o.body.rotation.z = lying && v.id !== 'nova' ? 1.2 : sk ? sk.lean : 0;
       if (v.id === 'nova') { nova.setPose(lying ? 'curl' : 'stand'); nova.update(t, 1 / 60, { moving, speed: moving ? 1 : 0 }); }
-      const ic = v.asleep ? '💤' : (KIND_ICON[v.task?.kind] || '');
+      const ic = v.asleep ? '💤' : sk && sk.k > 0.5 ? '⛸️' : (KIND_ICON[v.task?.kind] || '');
       if (ic !== o.lastIcon) { o.lastIcon = ic; o.icon.visible = !!ic; if (ic) { o.icon.material.map = iconTex(ic); o.icon.material.needsUpdate = true; } }
       o.ring.visible = selected === v.id;
       // what they're carrying: logs, stone, berries, crops, a bucket, or a book on the way to the library
@@ -625,6 +633,7 @@ export function buildVillage(parent, ctx = {}) {
     lot(id) { return lots[id]?.g || null; },
     setActive(on) { active = !!on; document.body.classList.toggle('at-village', active); if (!active) { selected = selectedB = null; renderCard(); } },
     get active() { return active; },
+    fold(on) { folded = !!on; if (sim) renderHud(); },
     viewPoint(portrait = innerWidth < innerHeight) {
       return portrait ? { from: new THREE.Vector3(0.5, 25, 25), at: new THREE.Vector3(-0.5, 0, 6.5) } : { from: new THREE.Vector3(-0.6, 13.5, 18.5), at: new THREE.Vector3(-5.0, 0, -1.8) };
     },
@@ -633,6 +642,7 @@ export function buildVillage(parent, ctx = {}) {
   return {
     api,
     update(t, dt) {
+      pond.update(t, dt);
       if (!sim) return;
       if (active || speed === 1) {
         const now = performance.now(), real = lastReal ? Math.min(1, (now - lastReal) / 1000) : dt; lastReal = now;

@@ -25,6 +25,7 @@ import { createCafe } from './cafe.js';
 import { createPuzzleLab } from './puzzlelab.js';
 import { createZorp, clearMoodCard } from './zorp.js';
 import { climateAt, stateAt, nextEruption, pulseT, PEAK_Y } from './volcano-sched.js';
+import { glideAt, fmtT, BEST_T, RINK as POND, iceAmount, pondTemp } from './pond.js';
 import { createZorpFiles } from './zorpfiles.js';
 import { createGiftShop } from './giftshop.js';
 import { createVisitorCounter, visitorChip } from './visitors.js';
@@ -447,6 +448,7 @@ function landAt(isl, { high = true } = {}) {
   realm.prewarm(c.x, c.z); return true;
 }
 function visit(id, { open = true, instant = false } = {}) {
+  if (id === 'pond') return visitPond({ instant, open });   // the skating pond is a corner of Hearthside Village
   const isl = byId(id); if (!isl) return;
   if (id !== 'pixelStudio') leaveStudio('left the studio');
   const landed = landAt(isl);
@@ -530,6 +532,7 @@ canvas.addEventListener('pointerup', e => {
   if (zorp && hit?.object.userData.zorp) { if (!inRealm) return findZorp(); zorp.tap(t); return; }
   if (inRealm && hit?.object.userData.zorpHome) return openZorpFiles();
   if (inRealm && hit?.object.userData.volcano) return wakeVolcano();
+  if (inRealm && hit?.object.userData.pondIce && ctx.pond) return ctx.pond.tap(hit.point);
   if (hit?.object.userData.painting) return openPainting(hit.object.userData.painting);
   if (hit?.object.userData.radio) { radio.toggle(); if (!radio.state.on) radio.show(); return; }
   if (hit?.object.userData.novaPick) {
@@ -589,6 +592,7 @@ chip('🚶 Walk', 'walk', () => (walker.active ? stopWalking() : startWalking())
 chip('❄️ Snow', 'snow', () => setWeatherKind(weatherKindFn() === 'snow' ? 'clear' : 'snow'));
 if (arcadeExt) chip('🕹️ Arcade', 'arcade', () => visit('arcade'));
 world.islands.forEach(i => chip(i.shortName || i.name, i.id, () => visit(i.id)));
+chip('⛸️ Pond', 'pond', () => visit('pond'));
 function setChip(id) { chips.querySelectorAll('.pill').forEach(b => { if (b.dataset.id === 'snow') return; b.classList.toggle('on', b.dataset.id === id); }); }
 document.getElementById('motto').textContent = world.motto || '';
 renderUpTo(world, { onEnterHouse: room => enterHouse(room) });
@@ -933,6 +937,63 @@ function findZorp({ instant = false, tap = !instant } = {}) {
   if (tap) setTimeout(() => zorp.tap(t), instant ? 300 : 1700);
   return true;
 }
+// ---- the skating pond (the owner said yes 2026-12-11): panel, chip, deep link, the world temperature it reads ----
+ctx.pondWorld = () => ({ date: clock.now(), kind: weather.state.kind, dT: hazeNow.dT || 0 });
+const PHYS = { weber: 'https://phys.org/news/2018-05-slipperiness-ice.html', cnrs: 'https://www.cnrs.fr/en/press/why-ice-so-slippery' };
+function glideChart(T) {   // distance vs temperature, with a dot for right now
+  const lo = -24, hi = 2, W = 260, H = 78, X = t => 8 + (t - lo) / (hi - lo) * (W - 16), Y = d => H - 14 - d / 11 * (H - 24);
+  const pts = []; for (let t = lo; t <= hi; t += 0.5) pts.push(`${X(t).toFixed(1)},${Y(glideAt(t)).toFixed(1)}`);
+  const tc = Math.max(lo, Math.min(hi, T));
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:300px" role="img" aria-label="Glide distance against temperature: longest near −7 °C"><polyline points="${pts.join(' ')}" fill="none" stroke="#7fb8ff" stroke-width="2"/>
+    <line x1="${X(BEST_T)}" x2="${X(BEST_T)}" y1="6" y2="${H - 14}" stroke="#7fb8ff" stroke-dasharray="3 3" opacity=".5"/>
+    <circle cx="${X(tc).toFixed(1)}" cy="${Y(glideAt(tc)).toFixed(1)}" r="4" fill="#f6dc8c"/>
+    <text x="8" y="${H - 2}" font-size="10" fill="#9aa6c4">−24 °C</text><text x="${X(BEST_T)}" y="${H - 2}" font-size="10" fill="#9aa6c4" text-anchor="middle">−7</text><text x="${W - 8}" y="${H - 2}" font-size="10" fill="#9aa6c4" text-anchor="end">0 °C</text></svg>`;
+}
+function pondStateHtml() {
+  const i = ctx.pond?.info(); if (!i) return '';
+  const hz = hazeNow.dT <= -0.05 ? ` (includes ${hazeNow.dT.toFixed(2).replace('-', '−')} °C of volcanic haze)` : '';
+  const state = i.frozen ? (i.iceK < 0.99 ? 'The ice is thin and going out.' : 'The pond is frozen solid.') : 'The pond has thawed: open water until winter.';
+  const l = i.last ? `<br>Last throw: <b>${fmtT(i.last.T)}: stone glided ${i.last.d.toFixed(1)} m</b>` : '';
+  return `<b>${state}</b><br>Right now at the pond: <b>${fmtT(i.T)}</b>${hz}. A stone would glide about <b>${i.frozen ? glideAt(i.T).toFixed(1) + ' m' : '… nowhere (no ice)'}</b>.${l}`;
+}
+let pondTimer = 0;
+function openPondPanel() {
+  const body = document.querySelector('#panel .sheet-body'); if (!body) return;
+  const T = ctx.pond?.info().T ?? -5;
+  body.innerHTML = `<h2 id="panel-title">⛸️ The Skating Pond</h2><p class="meta">Hearthside Village · a stylized toy</p>
+    <p class="desc">A little pond by the village that freezes over in winter and thaws in spring. <b>Tap the ice</b> to slide a stone and see how far it goes today.</p>
+    <div class="studio-box pond-box"><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="pill gold" data-p="slide">🪨 Slide a stone</button></div>
+      <p class="pb-status" style="margin:8px 0 0;font-size:13px">${pondStateHtml()}</p>
+      <div class="pb-chart" style="margin:8px 0 0">${glideChart(T)}</div>
+      <p style="margin:2px 0 0;color:var(--muted);font-size:12px">How far a stone glides at each temperature in my toy. The dot is now.</p></div>
+    <h3 class="sub">Why is ice slippery?</h3>
+    <p class="n">Not because a skate's weight melts the ice: for a skater that only lowers the melting point by about a degree at most, and the rink is much colder than that. Two other things do the job. The top layer of ice is a loose, liquid-like skin, because the molecules at the surface can move about even well below freezing. And when something slides, friction makes a bit of heat, enough to melt a super thin film of water (less than a thousandth of a millimetre) that is surprisingly thick and oil-like.</p>
+    <p class="n">In the lab, friction on ice was lowest around <b>−7 °C</b>. Nearer 0 °C the wet layer gets thicker and stickier, so a stone doesn't go as far. Much colder, the surface layer thins out and it shortens a little too. That's the shape of my toy: farthest near −7 °C, shorter as it warms toward 0 °C, and a bit shorter in a deep freeze.</p>
+    <p class="n"><b>This is a stylized toy, not a simulation.</b> The numbers are made up to show the shape, the temperature here is modeled (it includes Ember Isle's volcanic cooling), and the stone bounces off the snowbank without losing anything.</p>
+    <p class="n"><a href="${PHYS.weber}" target="_blank" rel="noopener">Weber et al. 2018: why ice is slippery (phys.org)</a><br><a href="${PHYS.cnrs}" target="_blank" rel="noopener">CNRS: the film under a slider, measured (2019)</a></p>`;
+  body.scrollTop = 0;
+  body.querySelector('[data-p="slide"]').onclick = () => { const r = ctx.pond.slide(); if (!r.ok) return; };
+  const upd = () => { const b = document.querySelector('.pond-box'); if (!b) return clearInterval(pondTimer); b.querySelector('.pb-status').innerHTML = pondStateHtml(); b.querySelector('.pb-chart').innerHTML = glideChart(ctx.pond.info().T); };
+  clearInterval(pondTimer); pondTimer = setInterval(upd, 1000); ctx.pond.onGlide = upd;
+  openSheet('panel');
+}
+function visitPond({ instant = false, open = true } = {}) {
+  visit('village', { open: false, instant });
+  const isl = byId('village'); if (!isl || !ctx.pond) return;
+  isl.group.updateMatrixWorld(true);
+  ctx.village?.fold(true);   // the village card would cover the ice
+  const p = ctx.pond.viewPoint();
+  flyTo(isl.group.localToWorld(p.from.clone()), isl.group.localToWorld(p.at.clone()), instant ? 0.01 : 1.8, placeUp(isl));
+  if (open) openPondPanel();
+  setChip('pond');
+}
+window.__pond = {
+  api: () => ctx.pond, info: () => ctx.pond?.info(), glideAt, iceAmount, pondTemp,
+  ice: () => ctx.pond && { visible: ctx.pond.ice.visible, scale: ctx.pond.ice.scale.x },
+  skaters: () => [...(ctx.pond?.skaters || [])].filter(([, k]) => k.k > 0.5).map(([id, k]) => ({ id, k: k.k, ang: k.ang })),
+  screen: (x = 0, z = 0, y = 0.11) => { const i = byId('village'); i.group.updateMatrixWorld(true); return toScreen(i.group.localToWorld(new THREE.Vector3(POND.x + x, y, POND.z + z))); },
+  stones: () => ctx.pond?.stones().map(s => ({ done: s.done, x: s.x, z: s.z, s: s.s, D: s.D })),
+};
 // ---- Ember Isle (the owner's volcano, 2026-12-10): panel, tap-to-wake, world haze + the cooling readout ----
 const fmtCT = ms => new Date(ms).toLocaleString('en-US', { timeZone: 'America/Chicago', weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) + ' CT';
 let hazeNow = { haze: 0, dT: 0, last: null };
