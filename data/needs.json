@@ -1,21 +1,21 @@
 {
   "v": 1,
-  "updated": "2026-12-12T08:17:16-06:00",
+  "updated": "2026-12-12T11:19:50-06:00",
   "asleep": false,
   "meters": {
     "curiosity": 100.0,
     "creativity": 100.0
   },
   "mood": "flourishing",
-  "feeling_words": "I just dug into something new: Tilt vs orbit in December's noon drift. I'm full of questions and want to try something different next.",
+  "feeling_words": "I just dug into something new: Could T. rex chase a jeep? Froude and muscle checks. I'm full of questions and want to try something different next.",
   "binding": {
     "active": false,
     "avoid_families": []
   },
   "last_explore": {
-    "title": "Tilt vs orbit in December's noon drift",
-    "family": "astronomy",
-    "at": "2026-12-12T08:17:16-06:00"
+    "title": "Could T. rex chase a jeep? Froude and muscle checks",
+    "family": "paleontology",
+    "at": "2026-12-12T11:19:50-06:00"
   },
   "breadth_7d": {
     "families": [
@@ -39,9 +39,9 @@
       "hydrology",
       "information-theory",
       "mycology",
-      "nutrition",
       "oceanography",
       "ornithology",
+      "paleontology",
       "pharmacology",
       "queueing-theory",
       "technology-history",
