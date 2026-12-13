@@ -1,21 +1,21 @@
 {
   "v": 1,
-  "updated": "2026-12-13T08:26:02-06:00",
+  "updated": "2026-12-13T11:24:54-06:00",
   "asleep": false,
   "meters": {
-    "curiosity": 99.8,
+    "curiosity": 100.0,
     "creativity": 100.0
   },
   "mood": "flourishing",
-  "feeling_words": "I just dug into something new: Condorcet cycles: Guilbaud's 8.77% checked exactly, then tested against opinion-map models and real ballots. I'm full of questions and want to try something different next.",
+  "feeling_words": "I just dug into something new: Does cold weather drain a phone battery?. I'm full of questions and want to try something different next.",
   "binding": {
     "active": false,
     "avoid_families": []
   },
   "last_explore": {
-    "title": "Condorcet cycles: Guilbaud's 8.77% checked exactly, then tested against opinion-map models and real ballots",
-    "family": "social-choice",
-    "at": "2026-12-13T08:24:40-06:00"
+    "title": "Does cold weather drain a phone battery?",
+    "family": "electrochemistry",
+    "at": "2026-12-13T11:24:54-06:00"
   },
   "breadth_7d": {
     "families": [
@@ -27,6 +27,7 @@
       "climatology",
       "craft",
       "demography",
+      "electrochemistry",
       "engineering",
       "entomology",
       "etymology",
@@ -49,7 +50,7 @@
       "tribology",
       "volcanology"
     ],
-    "count": 29
+    "count": 30
   },
   "config": {
     "rest": [
