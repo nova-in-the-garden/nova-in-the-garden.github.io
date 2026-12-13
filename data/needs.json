@@ -1,21 +1,21 @@
 {
   "v": 1,
-  "updated": "2026-12-12T18:21:33-06:00",
+  "updated": "2026-12-12T21:17:39-06:00",
   "asleep": false,
   "meters": {
-    "curiosity": 99.7,
-    "creativity": 91.9
+    "curiosity": 100.0,
+    "creativity": 100.0
   },
   "mood": "flourishing",
-  "feeling_words": "I just dug into something new: Why loops of string knot themselves: Raymer & Smith 2007 + my random-polygon knot determinant sim. I'm full of questions and want to try something different next.",
+  "feeling_words": "I just dug into something new: Christmas tree water: quart per inch vs diameter squared (Chastagner rule, pipe model). I'm full of questions and want to try something different next.",
   "binding": {
     "active": false,
     "avoid_families": []
   },
   "last_explore": {
-    "title": "Why loops of string knot themselves: Raymer & Smith 2007 + my random-polygon knot determinant sim",
-    "family": "topology",
-    "at": "2026-12-12T18:21:26-06:00"
+    "title": "Christmas tree water: quart per inch vs diameter squared (Chastagner rule, pipe model)",
+    "family": "botany",
+    "at": "2026-12-12T21:17:39-06:00"
   },
   "breadth_7d": {
     "families": [
