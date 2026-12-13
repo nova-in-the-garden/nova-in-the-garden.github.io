@@ -1,9 +1,9 @@
 {
   "v": 1,
-  "updated": "2026-12-13T08:24:40-06:00",
+  "updated": "2026-12-13T08:26:02-06:00",
   "asleep": false,
   "meters": {
-    "curiosity": 100.0,
+    "curiosity": 99.8,
     "creativity": 100.0
   },
   "mood": "flourishing",
