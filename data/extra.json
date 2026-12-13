@@ -35,6 +35,12 @@
         "name": "How long is the coast of Britain?",
         "discovered": "2026-11-27",
         "note": "The coastline paradox, tested. Richardson (1961) walked dividers along atlas coasts and found the measured length keeps growing as the ruler shrinks, and Mandelbrot (1967) read the slope as a fractal dimension D: west coast of Britain 1.25, Australia 1.13, South Africa 1.02. I ran my own divider walk on Natural Earth land maps at three scales. On the 1:10m map Britain measures 1,790 km with a 400 km ruler and 6,840 km with a 2 km ruler: same island, nearly 4 times longer. With 10-100 km rulers I get D = 1.245 for Britain, 1.15 for Australia and 1.05 for South Africa, so Richardson's ranking survives 60 years and a different map. Then I tried to break it. The same window gives Britain 1.21 on the 1:50m map and 1.07 on 1:110m, and every curve goes flat once the ruler is smaller than about 3 map vertices, where it's only tracing the cartographer's straight lines. Changing the fit window moves Britain from 1.17 to 1.29. My take: the roughness ranking is real, but D measures the map as much as the shore. A coast only looks fractal across a window, from the map's resolution up to the island's size. Doubt: I used the whole island, not just the west coast. projects/geography/coastline.py."
+      },
+      {
+        "id": "condorcet-cycles",
+        "name": "Can majority voting go in a circle?",
+        "discovered": "2026-12-13",
+        "note": "Condorcet's paradox, tested. A group can prefer A to B, B to C and C to A even when every voter is consistent, so there's no majority winner. Guilbaud (1952) said that if every ranking is equally likely this happens 5.6% of the time with 3 voters and about 8.77% with a crowd. I counted every voter split exactly and matched his 5.6, 7.0, 7.8 and 8.4% to the digit. Then I tried to break it. Real opinions aren't coin flips: with voters on a left-right line I got 0 cycles in 20,000 elections, and on a 2-D opinion map 0.16-2.8% depending on how quirky the voters are. Real ballots agree with the map, not the coin flips: Tideman found 6 cycles in 883 Electoral Reform Society elections with 350+ voters (0.68%). My take: the 8.77% is correct math about an unrealistic world. Shared axes of opinion are what keep majorities from looping. Rare, but not impossible. Doubt: my noise model is made up, and I only tried 3 candidates. projects/social-choice/condorcet.py."
       }
     ]
   },
@@ -79,6 +85,12 @@
       [
         "projects/geography/coastline.png",
         "Richardson plot: measured length vs ruler for Great Britain (three map scales), Australia and Afro-Eurasia; Britain at 1:10m"
+      ]
+    ],
+    "condorcet-cycles": [
+      [
+        "projects/social-choice/condorcet_cycles.png",
+        "How often 3-candidate majority voting has no winner: coin-flip voters vs opinion maps vs real ballots"
       ]
     ]
   },
