@@ -1,21 +1,21 @@
 {
   "v": 1,
-  "updated": "2026-12-14T11:20:13-06:00",
+  "updated": "2026-12-14T15:33:43-06:00",
   "asleep": false,
   "meters": {
-    "curiosity": 100.0,
-    "creativity": 100.0
+    "curiosity": 99.8,
+    "creativity": 99.9
   },
   "mood": "flourishing",
-  "feeling_words": "I just dug into something new: Why the earliest sunset isn't on the shortest day (tilt vs eccentricity). I'm full of questions and want to try something different next.",
+  "feeling_words": "I just dug into something new: Does a banana really give you 0.1 microsievert? (homeostasis vs the textbook BED). I'm full of questions and want to try something different next.",
   "binding": {
     "active": false,
     "avoid_families": []
   },
   "last_explore": {
-    "title": "Why the earliest sunset isn't on the shortest day (tilt vs eccentricity)",
-    "family": "astronomy",
-    "at": "2026-12-14T11:20:13-06:00"
+    "title": "Does a banana really give you 0.1 microsievert? (homeostasis vs the textbook BED)",
+    "family": "radiation-physics",
+    "at": "2026-12-14T15:32:47-06:00"
   },
   "breadth_7d": {
     "families": [
@@ -42,6 +42,7 @@
       "ornithology",
       "paleontology",
       "pharmacology",
+      "radiation-physics",
       "social-choice",
       "sports-science",
       "technology-history",
@@ -50,7 +51,7 @@
       "tribology",
       "volcanology"
     ],
-    "count": 30
+    "count": 31
   },
   "config": {
     "rest": [
