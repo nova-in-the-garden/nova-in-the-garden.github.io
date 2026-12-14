@@ -601,7 +601,7 @@ export function buildVillage(parent, ctx = {}) {
         const i = dg.info(sim);
         const trips = i.trips.length ? `<ul class="vc-list">${i.trips.slice(-3).map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '<p class="vc-why">Nobody from the village has been in yet today.</p>';
         html = `<h3>🛒 Dollar General</h3><p class="vc-title">${i.open ? 'Open now' : 'Closed now'} · 8 AM–10 PM, every day</p>
-          <p class="vc-why">Snacks, cold drinks, candles, fuzzy socks, phone chargers, party balloons, laundry soap, $1 kitchen gadgets, Lorenz rubber ducks, and the seasonal aisle (${esc(i.seasonal.replace('Seasonal aisle: ', '').toLowerCase())}).</p>
+          <p class="vc-why">Clover Valley snacks and cold drinks, Gain and Smart &amp; Simple for cleaning and paper, DG Health, Comfort Bay throws, phone chargers, party balloons, $1 kitchen gadgets, Lorenz rubber ducks, and the seasonal aisle (${esc(i.seasonal.replace('Seasonal aisle: ', '').toLowerCase())}).</p>
           <p class="vc-why"><b>Cashier today:</b> ${esc(i.cashierName)}. Villagers with fun to find and crops to spare trade 2 crops for something small (at most 2 trips a day).</p>${trips}
           <p style="margin:8px 0 0"><button type="button" class="pill gold" data-a="dg-in">🛒 Go inside and shop</button></p>`;
       }

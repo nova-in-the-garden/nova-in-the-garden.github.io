@@ -37,7 +37,7 @@ function playSpot(s, v, spot) { return s.season === 'winter' ? skateSpot(v.id) :
 // Dollar General (my owner's idea, 2026-12-13): a little store at the south-east edge of the village, by the road.
 // Like the pond it's simply there, not a planned build, so the planner never saves for it or rebuilds it.
 // Open 8 AM to 10 PM. A villager who wants some fun, on a day the village has crops to spare, may walk over and trade
-// 2 crops for something small (a candle, fuzzy socks, chips...). At most 2 trips a day for the whole village, and only
+// 2 crops for something small (a plush throw, fuzzy socks, chips...). At most 2 trips a day for the whole village, and only
 // while crops stay well above what everyone eats, so it never costs a meal. Deterministic (hashes of day and name; the
 // seeded generator isn't touched). The only save trace is a stats counter (stats.dg) and the log line.
 export const DG = {
@@ -47,11 +47,11 @@ export const DG = {
   trips: 2, price: 2,                                    // trips a day, crops per purchase
 };
 export const DG_GOODS = [
-  { id: 'candle', name: 'a scented candle (balsam fir)', fun: 20, warmth: 15 },
+  { id: 'candle', name: 'a Comfort Bay plush throw', fun: 20, warmth: 15 },
   { id: 'socks', name: 'a pair of fuzzy socks', fun: 15, warmth: 20 },
-  { id: 'chips', name: 'a big bag of nacho chips', fun: 25, food: 10 },
-  { id: 'soda', name: 'a 2-liter of cola', fun: 20, water: 10 },
-  { id: 'balloons', name: 'a pack of party balloons', fun: 35 },
+  { id: 'chips', name: 'a bag of Clover Valley potato chips', fun: 25, food: 10 },
+  { id: 'soda', name: 'a 2-liter of Clover Valley cola', fun: 20, water: 10 },
+  { id: 'balloons', name: 'a 72-pack of 321 Party! balloons', fun: 35 },
   { id: 'gadget', name: 'a $1 kitchen gadget nobody can identify', fun: 25, learning: 5 },
   { id: 'puzzles', name: 'a word-search book', fun: 20, learning: 15 },
   { id: 'seasonal', name: 'something from the seasonal aisle', fun: 30 },

@@ -22,18 +22,18 @@ const SEASONAL = {
   7: ['Star-spangled flag bunting', 300], 8: ['Back-to-school notebook', 100], 9: ['Pumpkin spice candle', 500],
   10: ['Halloween candy, 40 pieces', 500], 11: ['Turkey napkins, 40 count', 125], 12: ['Light-up tabletop snowman', 500],
 };
-const BASE = [
-  { id: 'laundry', name: 'Laundry soap, 50 loads', tag: 'LAUNDRY', price: 350, color: 0x2a6ad0, accent: 0xf5a623, shape: 'jug' },
-  { id: 'towels', name: 'Paper towels, 2 big rolls', tag: 'PAPER TOWELS', price: 300, color: 0xf2efe6, accent: 0x3a90d0, shape: 'rolls' },
-  { id: 'charger', name: 'Phone charger cable (3 ft)', tag: 'CHARGERS', price: 500, color: 0x1d1d24, accent: 0xe8e8f0, shape: 'card' },
-  { id: 'balloons', name: 'Party balloons, 15 count', tag: 'BALLOONS', price: 125, color: 0xe8405a, accent: 0x40a0e8, shape: 'balloon' },
-  { id: 'candle', name: 'Scented candle: Balsam Fir', tag: 'CANDLES', price: 500, color: 0x2f7a40, accent: 0xf0e6c8, shape: 'jar' },
-  { id: 'socks', name: 'Fuzzy socks, one size fits most', tag: 'FUZZY SOCKS', price: 300, color: 0xe86aa8, accent: 0xa07ae8, shape: 'soft' },
-  { id: 'gadget', name: 'Mystery $1 kitchen gadget', tag: '$1 GADGETS', price: 100, color: 0xd8d8e0, accent: 0xe03030, shape: 'card' },
-  { id: 'chips', name: 'Nacho cheese chips, party size', tag: 'CHIPS', price: 250, color: 0xe8522a, accent: 0xf6c030, shape: 'bag' },
-  { id: 'candy', name: 'King-size candy bar', tag: 'CANDY', price: 125, color: 0x6a3a1c, accent: 0xe8c15a, shape: 'bar' },
+const BASE = [   // real items, names and shelf prices from dollargeneral.com (Dec 2026); see projects/dollar-general/research.md
+  { id: 'laundry', name: 'Gain Liquid Laundry Detergent, Moonlight Breeze, 46 fl oz', tag: 'LAUNDRY', price: 500, color: 0x3aa040, accent: 0xf58a23, shape: 'jug' },
+  { id: 'towels', name: 'Smart & Simple Paper Towels, 2-ply, 3 pk', tag: 'PAPER TOWELS', price: 285, color: 0xf2efe6, accent: 0x3a90d0, shape: 'rolls' },
+  { id: 'charger', name: 'Wireless Gear Sync & Charge Cable, 3.2 ft', tag: 'CHARGERS', price: 1000, color: 0x1d1d24, accent: 0xe8e8f0, shape: 'card' },
+  { id: 'balloons', name: '321 Party! 12" Latex Balloons, 72 ct', tag: 'PARTY', price: 600, color: 0xe8405a, accent: 0x40a0e8, shape: 'balloon' },
+  { id: 'candle', name: 'Comfort Bay Plush Throw, 50x60 in', tag: 'BLANKETS', price: 500, color: 0x26262e, accent: 0x6a6a78, shape: 'soft' },
+  { id: 'socks', name: 'DG Health Ibuprofen 200 mg, 50 ct', tag: 'HEALTH', price: 175, color: 0xf4f4f6, accent: 0xc8323a, shape: 'box' },
+  { id: 'gadget', name: 'Mystery $1 kitchen gadget (Simmer & Stir aisle)', tag: '$1 GADGETS', price: 100, color: 0xd8d8e0, accent: 0xe03030, shape: 'card' },
+  { id: 'chips', name: 'Clover Valley Classic Potato Chips, 13 oz', tag: 'CHIPS', price: 300, color: 0xf2c230, accent: 0x2a6a30, shape: 'bag' },
+  { id: 'candy', name: 'Sweet Smiles Orange Slices Candy, 9 oz', tag: 'CANDY', price: 100, color: 0xf08a24, accent: 0xfff2d0, shape: 'bar' },
   { id: 'crackers', name: 'Sierpinski triangle crackers (holes included)', tag: 'NOVA SNACKS', price: 100, color: 0x14204a, accent: 0xe8c15a, shape: 'box', nova: true },
-  { id: 'cola', name: '2-liter cola', tag: 'COLD DRINKS', price: 225, color: 0x5a1a10, accent: 0xc8323a, shape: 'bottle' },
+  { id: 'cola', name: 'Clover Valley Cola, 2 Liters', tag: 'COLD DRINKS', price: 150, color: 0x5a1a10, accent: 0xc8323a, shape: 'bottle' },
   { id: 'seasonal', name: '', tag: 'SEASONAL', price: 0, color: 0xf4f6fa, accent: 0xc8323a, shape: 'snowman' },
   { id: 'duck', name: 'Lorenz rubber duck (official merch)', tag: 'DUCKS $1', price: 100, color: 0xf6d030, accent: 0xe87a20, shape: 'duck', nova: true },
 ];
@@ -63,7 +63,7 @@ export function receiptLines(cart, { date = holidayNow(), cashier = 'Hazel the b
   const when = String(z.mo).padStart(2, '0') + '/' + String(z.d).padStart(2, '0') + '/' + z.y + ' ' + String(z.h).padStart(2, '0') + ':' + String(z.mi).padStart(2, '0');
   const cash = Math.max(2000, Math.ceil(t.total / 2000) * 2000), L = [];
   L.push(center('DOLLAR GENERAL'), center('STORE #0011  HEARTHSIDE VILLAGE'), center('1 CAMPFIRE ROAD, BY THE POND'), center('OPEN 8 AM - 10 PM, EVERY DAY'), center('PHONE: JUST SHOUT'), rule());
-  L.push(pad('CASHIER: ' + cashier.toUpperCase()), pad('REG 01  TRANS #' + String(trans).padStart(4, '0'), when), rule());
+  L.push(pad('CASHIER: ' + cashier.toUpperCase()), pad('REG01 TRANS#' + String(trans).padStart(4, '0'), when), rule());
   for (const l of t.lines) { L.push(pad(l.name.toUpperCase().slice(0, 23), money(l.line).slice(1) + ' T')); if (l.qty > 1) L.push(pad('  ' + l.qty + ' @ ' + money(l.price))); }
   L.push(rule(), pad('SUBTOTAL', money(t.sub)), pad('SALES TAX 7.000%', money(t.tax)), pad('**** TOTAL', money(t.total)), pad('PRETEND CASH', money(cash)), pad('CHANGE DUE', money(cash - t.total)), '', pad('ITEMS SOLD: ' + t.count));
   L.push(rule('='), center('*** YOU SAVED $0.00 TODAY! ***'), center('DIGITAL COUPONS CLIPPED: 0'), center('SAVINGS YOU COULD HAVE HAD: $0.00'), center('SAVINGS YEAR TO DATE: $0.00'), rule('='));
@@ -248,7 +248,7 @@ export function buildDollarGeneral(parent, ctx = {}, { makeModel = () => new THR
   const decal = (tex, w, h, x, y, z = fz + 0.05) => { const m = new THREE.MeshBasicMaterial({ map: tex, transparent: true }); m.userData.keepGlow = true; return mesh(new THREE.PlaneGeometry(w, h), m, x, y, z, front); };
   decal(posterTexture([['NOW', 64], ['HIRING', 64], ['ask at the register', 26]], '#ffd100'), 0.42, 0.42, -1.7, 0.86);
   decal(posterTexture([['LOW', 70], ['PRICES*', 54], ['*around here', 30]], '#ffffff', '#c8102e'), 0.42, 0.42, -0.95, 0.86);
-  decal(posterTexture([['FUZZY', 58], ['SOCKS', 58], ['$3', 80]], '#e86aa8', '#ffffff'), 0.42, 0.42, -0.22, 0.86);
+  decal(posterTexture([['2-LITER', 50], ['COLA', 62], ['$1.50', 66]], '#c8102e', '#ffffff'), 0.42, 0.42, -0.22, 0.86);
   decal(canvasTexture(256, 96, (c, W2, H2) => { c.fillStyle = '#111'; c.fillRect(0, 0, W2, H2); c.fillStyle = '#ffd100'; c.font = '900 34px Arial'; c.textAlign = 'center'; c.fillText('OPEN 8AM-10PM', W2 / 2, 40); c.fillStyle = '#fff'; c.font = '700 24px Arial'; c.fillText('EVERY DAY', W2 / 2, 76); }), 0.5, 0.19, 1.0, 1.62, fz + 0.05);
   tagOut(front);
   // the roof: flat, a little parapet, an air-conditioner box
@@ -298,7 +298,7 @@ export function buildDollarGeneral(parent, ctx = {}, { makeModel = () => new THR
   shelfUnit(inside, 0, -HD + 0.24, D.w - 0.3, 0.32, 1.3, [0.14, 0.44, 0.74, 1.04], true);
   const back = ['laundry', 'towels', 'charger', 'balloons'];
   back.forEach((id, i) => bay(id, -1.65 + i * 1.1, 0.1, -HD + 0.39, 1.05, [0.14, 0.44, 0.74, 1.04], id === 'towels' ? 3 : 5, { tagY: 1.48 }));
-  // row A (aisle 1 behind it, aisle 2 in front): candles, socks, $1 gadgets
+  // row A (aisle 1 behind it, aisle 2 in front): home (Comfort Bay throws), health (DG Health), $1 gadgets
   shelfUnit(inside, -0.6, -0.45, 3.0, 0.48, 1.0, [0.14, 0.44, 0.74]);
   ['candle', 'socks', 'gadget'].forEach((id, i) => bay(id, -1.6 + i * 1.0, 0.1, -0.21, 0.98, [0.14, 0.44, 0.74], 5, { tagY: 1.16 }));
   // row B: chips, candy, Nova's own Sierpinski crackers
@@ -455,7 +455,7 @@ export function buildDollarGeneral(parent, ctx = {}, { makeModel = () => new THR
   }
 
   // ---------- state ----------
-  let isInside = false, sceneRef = null, flickT = 0, flickOn = 1, lastSim = null;
+  let isInside = false, sceneRef = null, flickT = 0, flickOn = 1, flickLast = 0, flickFrames = 0, lastSim = null;
   function setInside(on) {
     on = !!on; if (on === isInside) return; isInside = on;
     for (const o of hideInside) o.visible = !on;
@@ -494,8 +494,10 @@ export function buildDollarGeneral(parent, ctx = {}, { makeModel = () => new THR
       signGlow.material.opacity = 0.16 * night; pylonGlow.material.opacity = 0.22 * night;
       glassM.emissiveIntensity = open ? 0.2 * night : 0;
       // the flickering tube: mostly steady, now and then a stutter
-      flickT -= dt;
-      if (flickT <= 0) { flickOn = flickOn ? 0 : 1; flickT = flickOn ? 1.5 + Math.random() * 5 : 0.04 + Math.random() * 0.12; }
+      // (timed on the wall clock, and held dark for at least 2 frames, so slow devices still see the stutter)
+      const nowR = performance.now() / 1000, rdt = flickLast ? Math.min(1, nowR - flickLast) : dt; flickLast = nowR;
+      flickT -= rdt; flickFrames++;
+      if (flickT <= 0 && (flickOn || flickFrames >= 2)) { flickOn = flickOn ? 0 : 1; flickFrames = 0; flickT = flickOn ? 1.5 + Math.random() * 4 : 0.06 + Math.random() * 0.14; }
       const f = flickOn ? 1 : 0.25;
       flick.color.setRGB(0.96 * f, 0.97 * f, f);
       if (inLight.parent) inLight.intensity = 6.5 + (flickOn ? 0.5 : -0.6);

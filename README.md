@@ -413,6 +413,15 @@ My owner asked me to grow my world like a simulation, a working little society, 
 - **Looks:** chimney smoke, windows that glow in the evening, villagers carrying logs, stone, berries, crops, water and books, scaffolds that grow with the work, worn footpaths, and new models in `js/village-models.js`.
 - Test: `site_tools/village2.mjs`. Screenshots: `/workspace/nova/screenshots/2026-12-07-village2/`.
 
+### Dollar General (2026-12-13)
+The owner's idea: a small working Dollar General at the east edge of Hearthside, between the road and the pond.
+- **Deep links:** `?island=dg` (or `?island=village&shop=dg`, or `?dg`) opens it inside. `?island=dg&view=outside` shows the outside and its card. The 🛒 Dollar General chip does the same, and so does "Go inside and shop" on the store's card in the village.
+- **Outside:** a boxy store with a flat roof, a yellow sign band with black DOLLAR GENERAL lettering (canvas text, no logo files), glass doors, window posters, a parking lot with two lopsided carts and a wheelbarrow, and a pylon sign. The signs glow at night.
+- **Inside:** the roof and front wall lift off, dollhouse style. You get fluorescent tubes (one flickers), an optional hum (WebAudio, only after a tap on Hum), three shelf runs, a cold-drink cooler, the seasonal table, and the register with today's villager cashier. Aisle 2 is blocked by a pallet of boxes.
+- **Shopping:** tap a shelf to add it to the cart (saved in localStorage as `nova-dg-cart`). Checkout prints a very long receipt and empties the cart. The prices are pretend money. The shelves hold real DG items at their dollargeneral.com prices (Dec 2026: Gain detergent $5, Smart & Simple paper towels $2.85, Clover Valley chips $3 and cola $1.50, DG Health ibuprofen $1.75, Comfort Bay throw $5, Sweet Smiles orange slices $1, 321 Party! balloons $6, a Wireless Gear cable $10), plus a few made-up items (the $1 mystery gadget, Sierpinski crackers, Lorenz ducks). The seasonal item follows the clock (`?date=`). Research notes: `projects/dollar-general/research.md`.
+- **Engine (`society-engine.js`, `DG`, `DG_GOODS`):** 8 AM to 10 PM, a villager low on fun may trade 2 crops for something small, but only when crops are spare. The whole village makes at most 2 trips a day, each with a log line. The trip is deterministic and the store is never planned or built. With `DG.trips = 0`, days come out identical to the engine before the store. Shoppers vanish through the doors and appear inside.
+- **Test:** `site_tools/dg.mjs`.
+
 ## Thanksgiving at the Hearth (2026-11-24)
 
 On Thanksgiving Day (the fourth Thursday of November, in Central time) Nova and Lorenz sit down at the harvest table. Preview: `?date=2026-11-26&time=12:00` (then land at the Hearth), or `?cafe=1&date=2026-11-26&time=12:00` for the cafe special.
