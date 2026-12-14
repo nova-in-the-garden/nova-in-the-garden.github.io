@@ -34,6 +34,49 @@ export function skateSpot(id) {
   return [+(RINK.x + Math.cos(a) * RINK.orbit).toFixed(2), +(RINK.z + Math.sin(a) * RINK.orbit).toFixed(2)];
 }
 function playSpot(s, v, spot) { return s.season === 'winter' ? skateSpot(v.id) : spot; }
+// Dollar General (my owner's idea, 2026-12-13): a little store at the south-east edge of the village, by the road.
+// Like the pond it's simply there, not a planned build, so the planner never saves for it or rebuilds it.
+// Open 8 AM to 10 PM. A villager who wants some fun, on a day the village has crops to spare, may walk over and trade
+// 2 crops for something small (a candle, fuzzy socks, chips...). At most 2 trips a day for the whole village, and only
+// while crops stay well above what everyone eats, so it never costs a meal. Deterministic (hashes of day and name; the
+// seeded generator isn't touched). The only save trace is a stats counter (stats.dg) and the log line.
+export const DG = {
+  pos: [3.5, 9.6], rot: -Math.PI / 2, w: 4.8, d: 3.4,   // the building: front (glass doors) faces the road, west
+  door: [1.8, 10.6], spot: [1.0, 10.6],                  // where a shopper stands to go in
+  open: 48, close: 132,                                  // 8:00 AM - 10:00 PM
+  trips: 2, price: 2,                                    // trips a day, crops per purchase
+};
+export const DG_GOODS = [
+  { id: 'candle', name: 'a scented candle (balsam fir)', fun: 20, warmth: 15 },
+  { id: 'socks', name: 'a pair of fuzzy socks', fun: 15, warmth: 20 },
+  { id: 'chips', name: 'a big bag of nacho chips', fun: 25, food: 10 },
+  { id: 'soda', name: 'a 2-liter of cola', fun: 20, water: 10 },
+  { id: 'balloons', name: 'a pack of party balloons', fun: 35 },
+  { id: 'gadget', name: 'a $1 kitchen gadget nobody can identify', fun: 25, learning: 5 },
+  { id: 'puzzles', name: 'a word-search book', fun: 20, learning: 15 },
+  { id: 'seasonal', name: 'something from the seasonal aisle', fun: 30 },
+];
+const SEASONAL_GOOD = { 12: 'a tabletop light-up snowman', 1: 'a marked-down tin of Christmas cookies', 2: 'a heart-shaped box of chocolates', 10: 'a bag of Halloween candy', 11: 'a pack of turkey napkins' };
+const hashStr = str => { let h = 2166136261; for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; };
+export const dgOpen = s => s.tick >= DG.open && s.tick < DG.close;
+const dgSpare = s => s.stock.crops >= s.villagers.length * 3 + 6;   // well above a day's eating (and the newcomer rule's 2 each)
+// today's cashier: the villagers with day jobs take turns at the register, one a day
+export function dgCashier(s) {
+  const pool = (s && s.villagers ? s.villagers : []).filter(v => { const r = profile(v.id); return r && !r.commuter && !r.night; }).map(v => v.id);
+  return pool.length ? pool[(s.day || 0) % pool.length] : 'hazel';
+}
+function dgShopOK(s, v) {
+  if (!dgOpen(s) || !dgSpare(s) || v.id === dgCashier(s)) return false;
+  const going = s.villagers.filter(o => o.task && o.task.kind === 'shop').length;
+  if ((s.stats.dg || 0) + going >= DG.trips) return false;
+  return hashStr(v.id + ':' + s.day) % 2 === 0;   // about half the village feels like a shopping trip on any given day
+}
+export function dgGood(s, v) {
+  const g = DG_GOODS[hashStr(v.id + '|' + s.day + '|' + s.tick) % DG_GOODS.length];
+  if (g.id !== 'seasonal') return g;
+  const m = +String(s.date || '').slice(5, 7);
+  return { ...g, name: SEASONAL_GOOD[m] || g.name };
+}
 // fixed lots: every building has one place it can go
 export const LOTS = {
   campfire: { pos: [0, 0], door: [0, 1.4] },
@@ -134,10 +177,10 @@ export function caps(s) {
 export const researched = (s, k) => !!(s.research && s.research.done.includes(k));
 const food = s => s.stock.berries + s.stock.crops;
 const farmOf = bed => (bed < 4 ? 'farm' : 'farm2');
-function freshStats() { return { waterWalk: 0, hungry: 0, coldHut: 0, commute: 0, outdoors: 0, buildWork: 0, gathered: { wood: 0, stone: 0, berries: 0, crops: 0, water: 0, knowledge: 0 }, eaten: 0, firewood: 0, spoiled: 0, researched: 0 }; }
+function freshStats() { return { waterWalk: 0, hungry: 0, coldHut: 0, commute: 0, outdoors: 0, buildWork: 0, gathered: { wood: 0, stone: 0, berries: 0, crops: 0, water: 0, knowledge: 0 }, eaten: 0, firewood: 0, spoiled: 0, researched: 0, dg: 0 }; }
 // places a worn footpath can run between (village-local metres)
 export function places() {
-  const p = { campfire: SPOTS.campfire, store: SPOTS.stockpile, books: SPOTS.bookcrate, grove: SPOTS.grove, rocks: SPOTS.rocks, pond: SPOTS.pond, road: SPOTS.road };
+  const p = { campfire: SPOTS.campfire, store: SPOTS.stockpile, books: SPOTS.bookcrate, grove: SPOTS.grove, rocks: SPOTS.rocks, pond: SPOTS.pond, road: SPOTS.road, dg: DG.spot };
   for (const [id, L] of Object.entries(LOTS)) if (id !== 'campfire') p[id] = L.door;
   return p;
 }
@@ -232,7 +275,8 @@ function needAction(s, v) {
   if (n.warmth < 45 && s.fire <= 0 && s.stock.wood > 0) add('warmth', SPOTS.campfire, { kind: 'stoke', work: 1 }, `Warmth was ${fmt(n.warmth)} and the campfire was out, so I lit it with a log from the store.`);
   if (n.warmth < 45 && s.fire > 0) add('warmth', SPOTS.campfire, { kind: 'warm', work: 2 }, `Warmth was ${fmt(n.warmth)} (it's ${s.season}). The campfire is lit.`);
   if (n.rest < 22) add('rest', [v.x, v.z], { kind: 'nap', work: 6 }, `Rest was ${fmt(n.rest)}: a nap right here.`);
-  if (n.fun < 35) add('fun', playSpot(s, v, v.id === 'lorenz' ? SPOTS.pond : SPOTS.campfire), { kind: 'play', work: 2 }, `Fun was ${fmt(n.fun)}. ${s.season === 'winter' ? 'The pond is frozen: time to skate.' : v.id === 'lorenz' ? 'A paddle in the pond.' : 'Stories by the campfire.'}`);
+  if (n.fun < 35 && dgShopOK(s, v)) add('fun', DG.spot, { kind: 'shop', work: 2 }, `Fun was ${fmt(n.fun)}, and the village has ${s.stock.crops} crops to spare: a trip to Dollar General.`);
+  else if (n.fun < 35) add('fun', playSpot(s, v, v.id === 'lorenz' ? SPOTS.pond : SPOTS.campfire), { kind: 'play', work: 2 }, `Fun was ${fmt(n.fun)}. ${s.season === 'winter' ? 'The pond is frozen: time to skate.' : v.id === 'lorenz' ? 'A paddle in the pond.' : 'Stories by the campfire.'}`);
   if (n.learning < 30) {
     if (built(s, 'library')) add('learning', LOTS.library.door, { kind: 'read', work: 3 }, `Learning was ${fmt(n.learning)}: a book from the library.`);
     else add('learning', SPOTS.bookcrate, { kind: 'read', work: 3 }, `Learning was ${fmt(n.learning)}: a book from Nova's crate.`);
@@ -354,6 +398,15 @@ function finish(s, v, task) {
     case 'warm': n.warmth += 35; n.fun += 4; break;
     case 'nap': n.rest += 14; break;
     case 'play': n.fun += 30; break;
+    case 'shop': {   // Dollar General: 2 crops for something small and fun
+      if (s.stock.crops < DG.price) break;
+      const g = dgGood(s, v);
+      s.stock.crops -= DG.price; st.dg = (st.dg || 0) + 1;
+      n.fun += g.fun; for (const k of ['warmth', 'food', 'water', 'learning']) if (g[k]) n[k] += g[k];
+      s.events.push({ kind: 'shopped', id: v.id, good: g.id });
+      s.log.push({ day: s.day, tick: s.tick, text: `${profile(v.id).name} bought ${g.name} at Dollar General (${DG.price} crops).` });
+      break;
+    }
     case 'read': n.learning += 25; break;
     case 'study': { n.learning += 12; const k = built(s, 'library') ? 2 : 1; s.stock.knowledge += k; st.gathered.knowledge += k; break; }
     case 'research': {
@@ -396,7 +449,7 @@ function finish(s, v, task) {
 const LABEL = {
   drink: t => t.at === 'well' ? 'Drinking at the well' : t.at === 'barrel' ? 'Drinking from the barrel' : 'Drinking at the pond',
   eat: () => 'Eating from the store', forage: () => 'Eating berries off the bush', warm: () => 'Warming up at the campfire',
-  nap: () => 'Napping', play: () => 'Having fun', read: () => 'Reading', study: () => 'Studying (knowledge)', chop: () => 'Chopping wood',
+  nap: () => 'Napping', play: () => 'Having fun', shop: () => 'Shopping at Dollar General', read: () => 'Reading', study: () => 'Studying (knowledge)', chop: () => 'Chopping wood',
   quarry: () => 'Quarrying stone', pick: () => 'Picking berries', fetch: () => 'Fetching water from the pond', stoke: () => 'Stoking the campfire',
   plant: () => 'Planting', harvest: () => 'Harvesting', tend: () => 'Tending the berry bushes', idle: () => 'Resting by the fire',
   build: () => 'Building', sleep: () => 'Going to bed', gohome: () => 'Walking home to the Hearth', deliver: t => `Carrying ${t.n} ${t.res}`,
