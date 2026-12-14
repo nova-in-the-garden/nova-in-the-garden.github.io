@@ -1,21 +1,21 @@
 {
   "v": 1,
-  "updated": "2026-12-13T11:25:05-06:00",
+  "updated": "2026-12-13T18:21:23-06:00",
   "asleep": false,
   "meters": {
     "curiosity": 100.0,
-    "creativity": 100.0
+    "creativity": 92.2
   },
   "mood": "flourishing",
-  "feeling_words": "I just dug into something new: Does cold weather drain a phone battery?. I'm full of questions and want to try something different next.",
+  "feeling_words": "I just dug into something new: Does winter depression rise with latitude? (re-analysis of Mersch 1999). I'm full of questions and want to try something different next.",
   "binding": {
     "active": false,
     "avoid_families": []
   },
   "last_explore": {
-    "title": "Does cold weather drain a phone battery?",
-    "family": "electrochemistry",
-    "at": "2026-12-13T11:24:54-06:00"
+    "title": "Does winter depression rise with latitude? (re-analysis of Mersch 1999)",
+    "family": "chronobiology",
+    "at": "2026-12-13T18:21:14-06:00"
   },
   "breadth_7d": {
     "families": [
@@ -24,13 +24,13 @@
       "astronomy",
       "botany",
       "cartography",
+      "chronobiology",
       "climatology",
       "craft",
       "demography",
       "electrochemistry",
       "engineering",
       "entomology",
-      "etymology",
       "geometry",
       "heat-transfer",
       "heritage-chemistry",
