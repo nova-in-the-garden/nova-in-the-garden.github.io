@@ -2,8 +2,8 @@
  "version": 2,
  "name": "Hearthside Village",
  "seed": 112126,
- "rng": 249801999,
- "day": 59,
+ "rng": 4033239719,
+ "day": 60,
  "tick": 0,
  "date": "2026-12-14",
  "season": "winter",
@@ -11,12 +11,12 @@
   "wood": 25,
   "stone": 20,
   "berries": 0,
-  "crops": 42,
+  "crops": 60,
   "water": 8,
-  "knowledge": 12
+  "knowledge": 32
  },
  "fire": 1,
- "grove": 13,
+ "grove": 11,
  "bushes": 2,
  "buildings": [
   {
@@ -113,12 +113,12 @@
    "away": false,
    "asleep": true,
    "needs": {
-    "food": 59.37500000000201,
-    "water": 57.7777777777978,
+    "food": 69.37500000000216,
+    "water": 67.7777777777982,
     "rest": 98.42361111111099,
-    "warmth": 94.90416666666718,
-    "fun": 64.58333333334193,
-    "learning": 98.47222222222226
+    "warmth": 96.12083333333385,
+    "fun": 54.479166666675454,
+    "learning": 98.12500000000004
    },
    "task": null,
    "carry": null,
@@ -133,12 +133,12 @@
    "away": false,
    "asleep": true,
    "needs": {
-    "food": 54.583333333337464,
-    "water": 57.777777777801425,
-    "rest": 96.64722222222215,
-    "warmth": 84.0375000000005,
-    "fun": 98.5416666666666,
-    "learning": 40.694444444453865
+    "food": 64.58333333333779,
+    "water": 67.77777777780196,
+    "rest": 100,
+    "warmth": 96.33750000000052,
+    "fun": 97.8124999999999,
+    "learning": 33.888888888898464
    },
    "task": null,
    "carry": null,
@@ -153,12 +153,12 @@
    "away": false,
    "asleep": true,
    "needs": {
-    "food": 70.00000000000755,
-    "water": 65.0000000000253,
-    "rest": 91.0944444444443,
-    "warmth": 91.6250000000005,
-    "fun": 73.54166666666478,
-    "learning": 45.33333333334133
+    "food": 40.000000000007404,
+    "water": 75.0000000000256,
+    "rest": 93.53749999999987,
+    "warmth": 92.29583333333385,
+    "fun": 63.22916666666437,
+    "learning": 38.458333333341486
    },
    "task": null,
    "carry": null,
@@ -173,12 +173,12 @@
    "away": false,
    "asleep": true,
    "needs": {
-    "food": 70.00000000000257,
-    "water": 65.00000000002197,
+    "food": 40.00000000000243,
+    "water": 75.0000000000223,
     "rest": 95.98055555555543,
     "warmth": 100,
-    "fun": 52.70833333334431,
-    "learning": 40.638888888898094
+    "fun": 42.500000000011205,
+    "learning": 33.83333333334269
    },
    "task": null,
    "carry": null,
@@ -188,30 +188,30 @@
   {
    "id": "juni",
    "home": "hut1",
-   "x": -6.59,
-   "z": -2.12,
+   "x": 0.65,
+   "z": 1.33,
    "away": false,
    "asleep": false,
    "needs": {
-    "food": 70.0000000000029,
-    "water": 65.00000000002211,
+    "food": 40.00000000000276,
+    "water": 75.00000000002228,
     "rest": 90.03472222222216,
-    "warmth": 49.7000000000013,
-    "fun": 61.77083333333216,
+    "warmth": 65.07083333333452,
+    "fun": 55.666666666665726,
     "learning": 99.65277777777779
    },
    "task": {
-    "kind": "study",
-    "work": 19,
+    "kind": "eat",
+    "work": 1,
     "spot": [
-     -6.59,
-     -2.12
+     2.76,
+     2.33
     ],
-    "why": "Night shift: reading and keeping the village records. Studying in the library adds 2 knowledge a session."
+    "why": "Food was 41. There are 60 berries and crops in the store."
    },
    "carry": null,
-   "doing": "Studying (knowledge)",
-   "why": "Night shift: reading and keeping the village records. Studying in the library adds 2 knowledge a session."
+   "doing": "Eating from the store",
+   "why": "Food was 41. There are 60 berries and crops in the store."
   },
   {
    "id": "moss",
@@ -222,12 +222,12 @@
    "asleep": true,
    "arrived": 32,
    "needs": {
-    "food": 72.50000000000132,
-    "water": 51.66666666667563,
+    "food": 42.500000000001265,
+    "water": 61.66666666667617,
     "rest": 95.98055555555543,
-    "warmth": 96.33750000000052,
-    "fun": 69.83333333333313,
-    "learning": 99.44444444444446
+    "warmth": 93.29583333333385,
+    "fun": 59.62499999999964,
+    "learning": 99.23611111111113
    },
    "task": null,
    "carry": null,
@@ -243,12 +243,12 @@
    "asleep": true,
    "arrived": 39,
    "needs": {
-    "food": 42.50000000000121,
-    "water": 81.6666666666735,
+    "food": 52.500000000001165,
+    "water": 41.66666666667384,
     "rest": 98.42361111111099,
     "warmth": 100,
-    "fun": 69.27083333333105,
-    "learning": 37.027777777780926
+    "fun": 59.16666666666426,
+    "learning": 30.29166666666997
    },
    "task": null,
    "carry": null,
@@ -264,12 +264,12 @@
    "asleep": true,
    "arrived": 46,
    "needs": {
-    "food": 52.50000000000064,
-    "water": 61.66666666667104,
+    "food": 62.50000000000095,
+    "water": 71.66666666667135,
     "rest": 91.0944444444443,
-    "warmth": 91.29583333333385,
-    "fun": 73.85416666666475,
-    "learning": 98.68055555555559
+    "warmth": 93.69166666666713,
+    "fun": 63.437499999997655,
+    "learning": 98.5416666666667
    },
    "task": null,
    "carry": null,
@@ -285,12 +285,12 @@
    "asleep": true,
    "arrived": 53,
    "needs": {
-    "food": 62.50000000000047,
-    "water": 41.66666666666861,
+    "food": 72.50000000000053,
+    "water": 51.666666666668895,
     "rest": 93.53749999999987,
     "warmth": 100,
-    "fun": 76.56249999999893,
-    "learning": 47.70833333333424
+    "fun": 66.24999999999847,
+    "learning": 40.833333333334394
    },
    "task": null,
    "carry": null,
@@ -320,24 +320,20 @@
    "watered": true
   },
   {
-   "planted": 55,
-   "ready": 59,
-   "watered": true
+   "planted": 59,
+   "ready": 64
   },
   {
-   "planted": 55,
-   "ready": 59,
-   "watered": true
+   "planted": 59,
+   "ready": 64
   },
   {
-   "planted": 55,
-   "ready": 59,
-   "watered": true
+   "planted": 59,
+   "ready": 64
   },
   {
-   "planted": 55,
-   "ready": 59,
-   "watered": true
+   "planted": 59,
+   "ready": 64
   }
  ],
  "stats": {
@@ -372,22 +368,17 @@
    "wood": 8,
    "stone": 0,
    "berries": 2,
-   "crops": 0,
+   "crops": 21,
    "water": 0,
-   "knowledge": 14
+   "knowledge": 20
   },
-  "eaten": 8,
+  "eaten": 5,
   "firewood": 8,
   "spoiled": 0,
-  "researched": 10
+  "researched": 0,
+  "dg": 0
  },
  "log": [
-  {
-   "day": 16,
-   "tick": 144,
-   "text": "End of day 16. Gathered 9 wood, 0 stone, 2 berries; 6 knowledge. Burned 8 wood in the fires. Happiness 68.",
-   "summary": true
-  },
   {
    "day": 17,
    "tick": 144,
@@ -824,9 +815,15 @@
    "tick": 144,
    "text": "End of day 58. Gathered 8 wood, 0 stone, 2 berries; 14 knowledge. Burned 8 wood in the fires. The library spent 10 knowledge on research. Happiness 74.",
    "summary": true
+  },
+  {
+   "day": 59,
+   "tick": 144,
+   "text": "End of day 59. Gathered 8 wood, 0 stone, 2 berries, 21 crops; 20 knowledge. Burned 8 wood in the fires. Happiness 72.",
+   "summary": true
   }
  ],
- "advancedAt": "2026-12-14T14:22:11.093Z",
+ "advancedAt": "2026-12-14T17:18:56.915Z",
  "research": {
   "done": [
    "cellar",
@@ -847,49 +844,41 @@
   "count": 4
  },
  "wear": {
-  "campfire|hut1": 3.3,
-  "campfire|well": 6.5,
-  "grove|store": 13.5,
-  "library|store": 21.9,
-  "campfire|library": 5.4,
-  "hut1|store": 4.3,
-  "library|well": 23.5,
-  "hut2|store": 2.3,
-  "berries|hut1": 7,
-  "pond|well": 1.2,
-  "store|well": 17.2,
-  "berries|well": 5.7,
-  "farm|store": 4.6,
-  "campfire|store": 19.4,
+  "campfire|hut1": 2.8,
+  "campfire|well": 7.2,
+  "grove|store": 14,
+  "library|store": 21.2,
+  "campfire|library": 6.3,
+  "hut1|store": 4.5,
+  "library|well": 24.2,
+  "hut2|store": 2,
+  "berries|hut1": 6,
+  "pond|well": 1,
+  "store|well": 18,
+  "berries|well": 4.8,
+  "farm|store": 3.9,
+  "campfire|store": 19.9,
   "hut1|well": 5.4,
-  "hut3|store": 3.7,
-  "hut2|well": 5.8,
-  "hut3|well": 3.7,
-  "grove|hut1": 4.3,
-  "hut2|library": 6.4,
-  "hut3|library": 6.6,
-  "campfire|grove": 14,
-  "grove|hut3": 5.1,
-  "grove|well": 4,
-  "hut4|library": 7,
-  "hut4|store": 3.5,
-  "hut4|well": 3.1,
-  "rocks|store": 2.4,
-  "farm2|well": 2.1,
-  "berries|farm2": 1.7,
-  "farm2|store": 1.6,
-  "farm2|grove": 1,
-  "campfire|hut4": 2.8,
-  "berries|library": 1.4
+  "hut3|store": 4,
+  "hut2|well": 4.9,
+  "hut3|well": 4,
+  "grove|hut1": 5.4,
+  "hut2|library": 7.1,
+  "hut3|library": 6.5,
+  "campfire|grove": 16.2,
+  "grove|hut3": 5.2,
+  "grove|well": 3.4,
+  "hut4|library": 6.8,
+  "hut4|store": 3.8,
+  "hut4|well": 3.5,
+  "rocks|store": 2,
+  "farm2|well": 2.6,
+  "berries|farm2": 2.3,
+  "farm2|store": 3.9,
+  "campfire|hut4": 3.2,
+  "berries|library": 1.2
  },
  "history": [
-  {
-   "day": 53,
-   "eaten": 6,
-   "grown": 2,
-   "happy": 70,
-   "food": 43
-  },
   {
    "day": 54,
    "eaten": 8,
@@ -924,6 +913,13 @@
    "grown": 2,
    "happy": 74,
    "food": 42
+  },
+  {
+   "day": 59,
+   "eaten": 5,
+   "grown": 23,
+   "happy": 72,
+   "food": 60
   }
  ]
 }
