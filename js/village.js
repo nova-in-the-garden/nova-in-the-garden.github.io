@@ -12,11 +12,12 @@ import { trackGrass } from './seasons.js';
 import { buildPond, RINK } from './pond.js';
 import * as E from './society-engine.js';
 import { NEWCOMER_MODELS, carryProps, smoke, pathRibbon, libraryModel, cellarModel } from './village-models.js';
+import { buildDollarGeneral } from './dollar.js';
 
 const SECS_PER_TICK = 5;          // 1x: one 10-minute tick every 5 s (a village day in 12 minutes)
 const SPEEDS = [1, 4, 16];
 const ICON = { food: '🫐', water: '💧', rest: '💤', warmth: '🔥', fun: '🎈', learning: '📖' };
-const KIND_ICON = { chop: '🪓', quarry: '⛏️', build: '🔨', pick: '🫐', fetch: '🪣', deliver: '📦', study: '📖', plant: '🌱', harvest: '🌾', tend: '🌿', gohome: '🏡', stoke: '🔥', drink: '💧', eat: '🍽️', forage: '🫐', warm: '🔥', nap: '💤', play: '🎈', read: '📖', idle: '☕', sleep: '🌙', research: '📚', fill: '🪣', water: '💧' };
+const KIND_ICON = { chop: '🪓', quarry: '⛏️', build: '🔨', pick: '🫐', fetch: '🪣', deliver: '📦', study: '📖', plant: '🌱', harvest: '🌾', tend: '🌿', gohome: '🏡', stoke: '🔥', drink: '💧', eat: '🍽️', forage: '🫐', warm: '🔥', nap: '💤', play: '🎈', read: '📖', idle: '☕', sleep: '🌙', research: '📚', fill: '🪣', water: '💧', shop: '🛒' };
 const EMOJI = { nova: '🦊', lorenz: '🦆', bramble: '🦔', pip: '🐭', juni: '🦉', hazel: '🦡', clover: '🐰', wren: '🐦', moss: '🐢', fern: '🐿️' };
 const cap1 = t => t.charAt(0).toUpperCase() + t.slice(1);
 const STOCK_ICON = { wood: '🪵', stone: '🪨', berries: '🫐', crops: '🌾', water: '💧', knowledge: '📖' };
@@ -330,6 +331,9 @@ export function buildVillage(parent, ctx = {}) {
   const pond = buildPond(root, ctx);   // the skating pond (js/pond.js): freezes in winter, villagers skate on it
   const rinkSign = sign(root, RINK.x + 3.95, RINK.z + 0.4, 0.5, 'Skating pond', 'tap the ice to slide a stone', 0.9); pond.onIce = ice => rinkSign.set('Skating pond', ice ? 'tap the ice to slide a stone' : 'open water until winter'); pond.onIce(pond.frozen);
   sign(root, E.SPOTS.road[0] + 0.9, E.SPOTS.road[1] - 0.6, 0.3, 'To the Hearth', 'Nova and Lorenz’s cottage', 0.9);
+  // Dollar General (my owner's idea, 2026-12-13): js/dollar.js. Its own little copies of the villagers stand inside.
+  const MAKERS = { nova: () => miniNova().root, lorenz: () => { const l = makeLorenz(); l.scale.setScalar(0.17); return l; }, bramble: hedgehog, pip: mouse, juni: owl, ...NEWCOMER_MODELS };
+  const dg = buildDollarGeneral(root, ctx, { makeModel: id => (MAKERS[id] || MAKERS.pip)() });
 
   // the lots
   const windows = [];
@@ -416,7 +420,7 @@ export function buildVillage(parent, ctx = {}) {
   function paint(k) {
     if (!sim) return;
     const t = performance.now() / 1000, dt = Math.min(0.1, lastT ? t - lastT : 0.016); lastT = t;
-    const present = new Set(sim.villagers.map(v => v.id));
+    const present = new Set(sim.villagers.map(v => v.id)), shoppers = [];
     for (const [id, o] of Object.entries(vis)) if (!present.has(id)) o.holder.visible = false;
     for (const v of sim.villagers) {
       const o = vis[v.id], p0 = prevPos[v.id] || [v.x, v.z];
@@ -428,7 +432,9 @@ export function buildVillage(parent, ctx = {}) {
       if (sk) { x = sk.x; z = sk.z; moving = false; }
       if (moving) o.yaw = Math.atan2(v.x - p0[0], v.z - p0[1]);
       const inHut = v.asleep && v.home && Math.hypot(v.x - E.LOTS[v.home].door[0], v.z - E.LOTS[v.home].door[1]) < 1.2;
-      o.holder.visible = !v.away && !inHut;
+      const inShop = v.task?.kind === 'shop' && !moving && !v.asleep && Math.hypot(v.x - v.task.spot[0], v.z - v.task.spot[1]) < 0.06;   // through the glass doors
+      if (inShop) shoppers.push(v.id);
+      o.holder.visible = !v.away && !inHut && !inShop && !(dg.inside && v.id === dg.cashierId);
       o.holder.position.set(x, 0.07 + (sk ? 0.045 * sk.k : 0), z);
       if (sk) o.yaw = sk.yaw;
       // face the work when standing still
@@ -447,6 +453,7 @@ export function buildVillage(parent, ctx = {}) {
       const c = tk === 'deliver' ? v.task.res : tk === 'water' ? 'water' : (moving && (tk === 'research' || tk === 'study')) ? 'book' : '';
       if (c !== o.carrying) { o.carrying = c; o.carry.children.forEach(ch => { ch.visible = ch.name === c; }); }
     }
+    dg.setShoppers(shoppers);
     if (t - lastPaths > 2 || k === 1) { lastPaths = t; paintPaths(); }
     // things that show the numbers
     const w = Math.min(30, sim.stock.wood);
@@ -523,6 +530,7 @@ export function buildVillage(parent, ctx = {}) {
     if (k === 'build' && sim.site) return E.LOTS[sim.site.id].pos; if (k === 'pick' || k === 'tend' || k === 'forage') return E.LOTS.berries.pos;
     if (k === 'plant' || k === 'harvest' || k === 'water') return E.LOTS[v.task.bed >= 4 ? 'farm2' : 'farm'].pos; if ((k === 'drink' && v.task.at === 'well') || k === 'fill') return E.LOTS.well.pos;
     if ((k === 'research' || k === 'study' || k === 'read') && E.built(sim, 'library')) return E.LOTS.library.pos;
+    if (k === 'shop') return E.DG.door;
     if (k === 'warm' || k === 'play' || k === 'idle' || k === 'stoke') return E.LOTS.campfire.pos; if (k === 'study' || k === 'read') return [E.SPOTS.bookcrate[0] - 0.35, E.SPOTS.bookcrate[1] + 0.35];
     return null;
   }
@@ -589,6 +597,14 @@ export function buildVillage(parent, ctx = {}) {
         pond: ['The pond', 'Fresh water, but it’s a long walk from the middle of the village. That walk is what a well would save.'] }[id];
       const L = id === 'berries' ? null : E.LOTS[id];
       if (info) html = `<h3>${info[0]}</h3><p class="vc-why">${info[1]}</p>`;
+      else if (id === 'dg') {
+        const i = dg.info(sim);
+        const trips = i.trips.length ? `<ul class="vc-list">${i.trips.slice(-3).map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '<p class="vc-why">Nobody from the village has been in yet today.</p>';
+        html = `<h3>🛒 Dollar General</h3><p class="vc-title">${i.open ? 'Open now' : 'Closed now'} · 8 AM–10 PM, every day</p>
+          <p class="vc-why">Snacks, cold drinks, candles, fuzzy socks, phone chargers, party balloons, laundry soap, $1 kitchen gadgets, Lorenz rubber ducks, and the seasonal aisle (${esc(i.seasonal.replace('Seasonal aisle: ', '').toLowerCase())}).</p>
+          <p class="vc-why"><b>Cashier today:</b> ${esc(i.cashierName)}. Villagers with fun to find and crops to spare trade 2 crops for something small (at most 2 trips a day).</p>${trips}
+          <p style="margin:8px 0 0"><button type="button" class="pill gold" data-a="dg-in">🛒 Go inside and shop</button></p>`;
+      }
       else {
         const type = lots[id]?.type || id, c = E.CATALOG[type];
         const st = !b ? 'Planned' : b.built ? `Built on day ${b.day}` : `${Math.round((b.progress || 0) * 100)}% built`;
@@ -613,7 +629,7 @@ export function buildVillage(parent, ctx = {}) {
   }
   function select(id) { selected = id; selectedB = null; renderHud(); renderCard(); }
   function selectBuilding(id) { selectedB = id; selected = null; renderHud(); renderCard(); }
-  card.addEventListener('click', e => { if (e.target.closest('.vc-x')) { selected = selectedB = null; renderCard(); renderHud(); } });
+  card.addEventListener('click', e => { if (e.target.closest('.vc-x')) { selected = selectedB = null; renderCard(); renderHud(); } if (e.target.closest('[data-a="dg-in"]')) { selected = selectedB = null; renderCard(); dg.onEnter?.(); } });
   ui.addEventListener('click', e => {
     const s = e.target.closest('[data-speed]'); if (s) { speed = +s.dataset.speed; renderHud(); return; }
     const v = e.target.closest('[data-v]'); if (v) { select(selected === v.dataset.v ? null : v.dataset.v); return; }
@@ -643,6 +659,7 @@ export function buildVillage(parent, ctx = {}) {
     api,
     update(t, dt) {
       pond.update(t, dt);
+      dg.update(t, dt, sim);
       if (!sim) return;
       if (active || speed === 1) {
         const now = performance.now(), real = lastReal ? Math.min(1, (now - lastReal) / 1000) : dt; lastReal = now;

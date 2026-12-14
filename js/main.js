@@ -449,6 +449,8 @@ function landAt(isl, { high = true } = {}) {
 }
 function visit(id, { open = true, instant = false } = {}) {
   document.body.classList.remove('at-pond');
+  if (id === 'dg') return visitDG({ instant });   // Dollar General is a corner of Hearthside Village too
+  ctx.dg?.setInside(false);
   if (id === 'pond') return visitPond({ instant, open });   // the skating pond is a corner of Hearthside Village
   const isl = byId(id); if (!isl) return;
   if (id !== 'pixelStudio') leaveStudio('left the studio');
@@ -534,6 +536,12 @@ canvas.addEventListener('pointerup', e => {
   if (inRealm && hit?.object.userData.zorpHome) return openZorpFiles();
   if (inRealm && hit?.object.userData.volcano) return wakeVolcano();
   if (inRealm && hit?.object.userData.pondIce && ctx.pond) return ctx.pond.tap(hit.point);
+  if (inRealm && ctx.dg?.inside) {   // in the store: shelves fill the cart, the register rings you up, walls do nothing
+    const u = hit?.object.userData || {};
+    if (u.dgItem) return ctx.dg.add(u.dgItem);
+    if (u.dgRegister) return ctx.dg.checkout();
+    if (u.dgInside || u.dgStore) return;
+  }
   if (hit?.object.userData.painting) return openPainting(hit.object.userData.painting);
   if (hit?.object.userData.radio) { radio.toggle(); if (!radio.state.on) radio.show(); return; }
   if (hit?.object.userData.novaPick) {
@@ -594,6 +602,7 @@ chip('❄️ Snow', 'snow', () => setWeatherKind(weatherKindFn() === 'snow' ? 'c
 if (arcadeExt) chip('🕹️ Arcade', 'arcade', () => visit('arcade'));
 world.islands.forEach(i => chip(i.shortName || i.name, i.id, () => visit(i.id)));
 chip('⛸️ Pond', 'pond', () => visit('pond'));
+chip('🛒 Dollar General', 'dg', () => visit('dg'));
 function setChip(id) { chips.querySelectorAll('.pill').forEach(b => { if (b.dataset.id === 'snow') return; b.classList.toggle('on', b.dataset.id === id); }); }
 document.getElementById('motto').textContent = world.motto || '';
 renderUpTo(world, { onEnterHouse: room => enterHouse(room) });
@@ -679,6 +688,7 @@ function setRealm(on) {
 }
 // "Back to space": leave the realm and rise back up to the tiny planet
 function backToSpace() {
+  ctx.dg?.setInside(false);
   if (!inRealm) return home();
   leaveStudio('left the studio'); closeSheets(); follow = null; skyFocus = null;
   const at = islands.reduce((b, i) => (i.group.position.distanceTo(camera.position) < b.group.position.distanceTo(camera.position) ? i : b), hearth);
@@ -1011,6 +1021,33 @@ function pondReframe() {
   }
   pondPanelWasOpen = open;
 }
+// ---- Dollar General (the owner's idea, 2026-12-13): js/dollar.js; inside = the roof and front wall lift off ----
+ctx.clockNow = () => clock.now();
+function visitDG({ instant = false, inside = true } = {}) {
+  visit('village', { open: false, instant });
+  const isl = byId('village'); if (!isl || !ctx.dg) return;
+  isl.group.updateMatrixWorld(true);
+  closeSheets();
+  ctx.dg.setInside(inside);
+  if (!inside) ctx.village?.selectBuilding('dg');
+  const p = ctx.dg.viewPoint(innerWidth < innerHeight, inside);
+  controls.minDistance = 1.5;
+  flyTo(isl.group.localToWorld(p.from.clone()), isl.group.localToWorld(p.at.clone()), instant ? 0.01 : 1.6, placeUp(isl));
+  setChip('dg');
+}
+if (ctx.dg) { ctx.dg.onEnter = () => visitDG({ inside: true }); ctx.dg.onOutside = () => visitDG({ inside: false }); }
+const _dgw = new THREE.Vector3();
+function dgWatch() {   // wandered off (dragged far away, or left the realm): put the roof back on
+  if (!ctx.dg?.inside) return;
+  if (!inRealm) return ctx.dg.setInside(false);
+  ctx.dg.group.getWorldPosition(_dgw);
+  if (controls.target.distanceTo(_dgw) > 14 && !flight) ctx.dg.setInside(false);
+}
+window.__dg = {
+  api: () => ctx.dg, visit: visitDG,
+  screen: id => { const p = ctx.dg?.itemPoint(id); return p ? toScreen(p) : null; },
+  at: (x, y, z) => ctx.dg ? toScreen(ctx.dg.worldOf(x, y, z)) : null,
+};
 window.__pond = {
   api: () => ctx.pond, info: () => ctx.pond?.info(), glideAt, iceAmount, pondTemp,
   ice: () => ctx.pond && { visible: ctx.pond.ice.visible, scale: ctx.pond.ice.scale.x },
@@ -1128,7 +1165,7 @@ function realmFrame(dt) {
   realm.update(t, dt, c, { occluders: realmOcc, placeVisible: (id, near) => { const i = byId(id); if (i) i.group.visible = near; } });
   for (const o of xray) { o.getWorldPosition(_lw); o.visible = c.distanceTo(_lw) < (walker.active ? 28 : 16); }
   hideLabelsUnderHud();
-  pondReframe();
+  pondReframe(); dgWatch();
   if ((_vbT -= 1) <= 0) { _vbT = 3; const vb = document.querySelector('.volcano-box .vb-status'); if (vb && document.querySelector('#panel.sheet.open')) { const html = volcanoStatus(); if (vb.innerHTML !== html) vb.innerHTML = html; } }
   if ((mapT += dt) > 0.05) { mapT = 0; camera.getWorldDirection(_cf); realm.drawMap(mapCtx, 300, 300, c, Math.atan2(_cf.x, -_cf.z), 0.55); }
 }
@@ -1455,6 +1492,7 @@ if (q.has('volcano')) {   // ?volcano=erupt | rumble | quiet (a local show; the 
   setTimeout(() => { if (vm === 'erupt') ctx.volcano?.wake(t, { big: true, skipRumble: true, erupt: 600 }); else if (vm === 'rumble') ctx.volcano?.rumbleNow(t, 600); }, 400);
 }
 if (q.has('village')) visit('village', { instant: true, open: false });
+if (q.get('shop') === 'dg' || q.get('island') === 'dg' || q.has('dg')) visitDG({ instant: true, inside: q.get('view') !== 'outside' && q.get('dg') !== 'outside' });
 if (zorp && q.get('zorpshot')) {   // snapshot renders for the Zorp Files (projects/zorp/new_file.mjs): just the world, Zorp at that spot
   document.body.classList.add('zorp-shot'); zorp.setOverride(q.get('zorpshot'));
   islands.forEach(i => { if (i.label) i.label.visible = false; });

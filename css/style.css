@@ -741,3 +741,44 @@ body.zorp-shot>*:not(#scene){display:none!important}
 #pond-readout[hidden]{display:none}
 @media (max-width:700px){#pond-readout{bottom:auto;top:calc(max(16px,env(safe-area-inset-top)) + 130px);font-size:14px}}
 body.at-pond #village-hud{display:none!important}   /* the pond's own panel is open; tapping a villager brings the card back */
+
+/* Dollar General (js/dollar.js): the cart, the "+ item" toast, and the very long receipt */
+body.at-dg #village-hud,body.at-dg #village-card{display:none!important}
+#dg-cart{position:fixed;right:16px;top:calc(max(16px,env(safe-area-inset-top)) + 64px);z-index:12;width:min(320px,calc(100vw - 32px));max-height:calc(100vh - 170px);overflow:auto;background:var(--panel);border:1px solid rgba(255,209,0,.55);border-radius:14px;padding:10px 14px 12px;backdrop-filter:blur(10px);box-shadow:0 10px 28px rgba(0,0,0,.45);font-size:13.5px;color:var(--ink)}
+#dg-cart[hidden]{display:none}
+#dg-cart .dg-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+#dg-cart .dg-head b{color:#ffd100;font-size:17px}
+#dg-cart .dg-head span{color:var(--muted);font-size:12px;text-align:right}
+#dg-cart .dg-tip{margin:4px 0 6px;color:var(--gold2)}
+#dg-cart .dg-lines{list-style:none;margin:0;padding:0;max-height:210px;overflow:auto}
+#dg-cart .dg-lines li{display:grid;grid-template-columns:1fr auto auto;gap:6px;align-items:center;padding:3px 0;border-bottom:1px dashed rgba(255,255,255,.12)}
+#dg-cart .dg-lines li.dg-empty{display:block;color:var(--muted);border:0}
+#dg-cart .dg-n i{color:var(--gold2);font-style:normal}
+#dg-cart .dg-lines b{font-variant-numeric:tabular-nums}
+#dg-cart .dg-minus{background:none;border:1px solid var(--line);color:var(--gold2);border-radius:7px;width:26px;height:24px;font:inherit;cursor:pointer;line-height:1}
+#dg-cart .dg-total{display:flex;justify-content:space-between;align-items:baseline;margin:8px 0 6px;font-variant-numeric:tabular-nums}
+#dg-cart .dg-total span{color:var(--muted);font-size:12px}
+#dg-cart .dg-total b{color:#ffd100;font-size:20px}
+#dg-cart .dg-btns{display:flex;gap:6px;flex-wrap:wrap}
+#dg-cart .dg-btns .pill{padding:6px 11px}
+#dg-cart .dg-btns .pill[disabled]{opacity:.45;cursor:default}
+#dg-cart .dg-note{margin:6px 0 0;color:var(--muted);font-size:11.5px}
+#dg-toast{position:fixed;left:50%;top:calc(max(16px,env(safe-area-inset-top)) + 64px);transform:translateX(-50%);z-index:29;width:max-content;max-width:min(420px,calc(100vw - 32px));padding:7px 16px;border-radius:999px;background:#ffd100;color:#111;font-weight:700;font-size:14px;text-align:center;box-shadow:0 6px 24px rgba(0,0,0,.35);opacity:0;transition:opacity .3s;pointer-events:none}
+#dg-toast.on{opacity:1}
+#dg-toast[hidden]{display:none}
+#dg-receipt{position:fixed;inset:0;z-index:40;background:rgba(5,8,20,.55);display:flex;align-items:flex-start;justify-content:center;padding:max(16px,env(safe-area-inset-top)) 12px 12px}
+#dg-receipt[hidden]{display:none}
+#dg-receipt .dg-paper-wrap{display:flex;flex-direction:column;align-items:center;gap:10px;max-height:100%}
+#dg-receipt .dg-paper{width:min(330px,calc(100vw - 32px));max-height:calc(100vh - 110px);overflow:auto;background:#fbfaf4;color:#1c1c1c;padding:14px 10px 26px;box-shadow:0 14px 40px rgba(0,0,0,.5);border-radius:2px;
+  -webkit-mask:linear-gradient(#000,#000) top/100% calc(100% - 10px) no-repeat,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/14px 10px repeat-x;
+  mask:linear-gradient(#000,#000) top/100% calc(100% - 10px) no-repeat,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/14px 10px repeat-x}
+#dg-receipt pre{margin:0;font:12px/1.45 "Courier New",ui-monospace,monospace;white-space:pre;letter-spacing:0}
+#dg-receipt.printed .dg-paper{animation:dg-print 1.6s steps(24) both}
+@keyframes dg-print{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
+@media (max-width:700px){
+  #dg-cart{top:auto;right:8px;left:8px;width:auto;bottom:calc(max(8px,env(safe-area-inset-bottom)) + 8px);max-height:38vh;padding:8px 12px 10px;font-size:13px}
+  #dg-cart .dg-lines{max-height:16vh}
+  #dg-cart .dg-tip{margin:2px 0 4px}
+  #dg-receipt pre{font-size:11px}
+}
+
