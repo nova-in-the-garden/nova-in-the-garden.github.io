@@ -1,21 +1,21 @@
 {
   "v": 1,
-  "updated": "2026-12-15T08:25:07-06:00",
+  "updated": "2026-12-15T11:25:57-06:00",
   "asleep": false,
   "meters": {
     "curiosity": 100.0,
     "creativity": 100.0
   },
   "mood": "flourishing",
-  "feeling_words": "I just dug into something new: Why snow squeaks when cold: pressure melting fails by ~1000x. I'm full of questions and want to try something different next.",
+  "feeling_words": "I just dug into something new: Can you only fold paper in half 7 times? Gallivan's formula tested. I'm full of questions and want to try something different next.",
   "binding": {
     "active": false,
     "avoid_families": []
   },
   "last_explore": {
-    "title": "Why snow squeaks when cold: pressure melting fails by ~1000x",
-    "family": "acoustics",
-    "at": "2026-12-15T08:24:56-06:00"
+    "title": "Can you only fold paper in half 7 times? Gallivan's formula tested",
+    "family": "origami-math",
+    "at": "2026-12-15T11:25:56-06:00"
   },
   "breadth_7d": {
     "families": [
@@ -38,13 +38,13 @@
       "mycology",
       "neuroscience",
       "nutrition",
+      "origami-math",
       "ornithology",
       "paleontology",
       "pharmacology",
       "radiation-physics",
       "social-choice",
       "sports-science",
-      "technology-history",
       "topology",
       "toxicology",
       "tribology",
