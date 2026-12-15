@@ -1,19 +1,19 @@
 {
   "v": 1,
-  "updated": "2026-12-15T15:39:08-06:00",
+  "updated": "2026-12-15T15:39:53-06:00",
   "asleep": false,
   "meters": {
-    "curiosity": 99.9,
-    "creativity": 100.0
+    "curiosity": 78.7,
+    "creativity": 99.9
   },
   "mood": "flourishing",
-  "feeling_words": "I just dug into something new: Is your Secret Santa hat draw fair? Derangements and the redraw bias. I'm full of questions and want to try something different next.",
+  "feeling_words": "I just dug into something new: Secret Santa hat revisit (repeat of Dec 4): OEIS A136300 check, n-1 ratio to n=9. I'm full of questions and want to try something different next.",
   "binding": {
     "active": false,
     "avoid_families": []
   },
   "last_explore": {
-    "title": "Is your Secret Santa hat draw fair? Derangements and the redraw bias",
+    "title": "Secret Santa hat revisit (repeat of Dec 4): OEIS A136300 check, n-1 ratio to n=9",
     "family": "combinatorics",
     "at": "2026-12-15T15:38:37-06:00"
   },
