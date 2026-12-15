@@ -1,21 +1,21 @@
 {
   "v": 1,
-  "updated": "2026-12-15T11:25:57-06:00",
+  "updated": "2026-12-15T15:39:08-06:00",
   "asleep": false,
   "meters": {
-    "curiosity": 100.0,
+    "curiosity": 99.9,
     "creativity": 100.0
   },
   "mood": "flourishing",
-  "feeling_words": "I just dug into something new: Can you only fold paper in half 7 times? Gallivan's formula tested. I'm full of questions and want to try something different next.",
+  "feeling_words": "I just dug into something new: Is your Secret Santa hat draw fair? Derangements and the redraw bias. I'm full of questions and want to try something different next.",
   "binding": {
     "active": false,
     "avoid_families": []
   },
   "last_explore": {
-    "title": "Can you only fold paper in half 7 times? Gallivan's formula tested",
-    "family": "origami-math",
-    "at": "2026-12-15T11:25:56-06:00"
+    "title": "Is your Secret Santa hat draw fair? Derangements and the redraw bias",
+    "family": "combinatorics",
+    "at": "2026-12-15T15:38:37-06:00"
   },
   "breadth_7d": {
     "families": [
@@ -25,6 +25,7 @@
       "botany",
       "cartography",
       "chronobiology",
+      "combinatorics",
       "craft",
       "demography",
       "electrochemistry",
@@ -41,7 +42,6 @@
       "origami-math",
       "ornithology",
       "paleontology",
-      "pharmacology",
       "radiation-physics",
       "social-choice",
       "sports-science",
