@@ -2,21 +2,21 @@
  "version": 2,
  "name": "Hearthside Village",
  "seed": 112126,
- "rng": 994367463,
- "day": 61,
+ "rng": 2186521306,
+ "day": 62,
  "tick": 0,
  "date": "2026-12-14",
  "season": "winter",
  "stock": {
   "wood": 25,
   "stone": 20,
-  "berries": 0,
-  "crops": 57,
+  "berries": 1,
+  "crops": 51,
   "water": 8,
-  "knowledge": 50
+  "knowledge": 70
  },
  "fire": 1,
- "grove": 10,
+ "grove": 9,
  "bushes": 2,
  "buildings": [
   {
@@ -113,12 +113,12 @@
    "away": false,
    "asleep": true,
    "needs": {
-    "food": 39.375000000002,
-    "water": 77.77777777779852,
+    "food": 49.3750000000019,
+    "water": 37.777777777798754,
     "rest": 98.42361111111099,
-    "warmth": 96.12083333333385,
-    "fun": 44.37500000000902,
-    "learning": 99.5138888888889
+    "warmth": 97.05833333333383,
+    "fun": 34.27083333334258,
+    "learning": 99.16666666666669
    },
    "task": null,
    "carry": null,
@@ -133,12 +133,12 @@
    "away": false,
    "asleep": true,
    "needs": {
-    "food": 74.58333333333765,
-    "water": 77.77777777780224,
-    "rest": 100,
-    "warmth": 96.12083333333385,
-    "fun": 87.70833333333277,
-    "learning": 52.152777777787506
+    "food": 44.58333333333766,
+    "water": 37.77777777780248,
+    "rest": 98.42361111111099,
+    "warmth": 97.94583333333385,
+    "fun": 98.64583333333327,
+    "learning": 45.41666666667655
    },
    "task": null,
    "carry": null,
@@ -153,12 +153,12 @@
    "away": false,
    "asleep": true,
    "needs": {
-    "food": 50.00000000000732,
-    "water": 85.00000000002598,
+    "food": 60.00000000000756,
+    "water": 45.0000000000264,
     "rest": 91.0944444444443,
-    "warmth": 91.6250000000005,
-    "fun": 52.81249999999794,
-    "learning": 31.5138888888972
+    "warmth": 95.2750000000005,
+    "fun": 42.39583333333151,
+    "learning": 49.56944444445291
    },
    "task": null,
    "carry": null,
@@ -173,12 +173,12 @@
    "away": false,
    "asleep": true,
    "needs": {
-    "food": 50.000000000002345,
-    "water": 85.00000000002264,
-    "rest": 88.65138888888875,
+    "food": 60.000000000002586,
+    "water": 45.00000000002306,
+    "rest": 95.98055555555543,
     "warmth": 100,
-    "fun": 56.97916666667811,
-    "learning": 56.819444444453964
+    "fun": 46.77083333334501,
+    "learning": 50.01388888889856
    },
    "task": null,
    "carry": null,
@@ -188,21 +188,21 @@
   {
    "id": "juni",
    "home": "hut1",
-   "x": -2.7,
-   "z": -0.94,
+   "x": -6.59,
+   "z": -2.12,
    "away": false,
    "asleep": false,
    "needs": {
-    "food": 50.00000000000294,
-    "water": 85.0000000000225,
+    "food": 60.000000000003226,
+    "water": 45.000000000022915,
     "rest": 90.03472222222216,
-    "warmth": 77.90416666666778,
-    "fun": 49.458333333332625,
-    "learning": 98.95833333333336
+    "warmth": 54.520833333334465,
+    "fun": 39.249999999999524,
+    "learning": 98.88888888888891
    },
    "task": {
     "kind": "study",
-    "work": 24,
+    "work": 8,
     "spot": [
      -6.59,
      -2.12
@@ -222,12 +222,12 @@
    "asleep": true,
    "arrived": 32,
    "needs": {
-    "food": 52.50000000000122,
-    "water": 71.66666666667648,
+    "food": 62.50000000000152,
+    "water": 81.6666666666768,
     "rest": 95.98055555555543,
     "warmth": 97.29166666666715,
-    "fun": 49.416666666666536,
-    "learning": 98.75000000000003
+    "fun": 39.208333333333435,
+    "learning": 97.70833333333339
    },
    "task": null,
    "carry": null,
@@ -243,12 +243,12 @@
    "asleep": true,
    "arrived": 39,
    "needs": {
-    "food": 62.50000000000135,
-    "water": 51.666666666674125,
+    "food": 72.50000000000138,
+    "water": 61.666666666674665,
     "rest": 98.42361111111099,
     "warmth": 100,
-    "fun": 49.062499999997826,
-    "learning": 48.55555555555901
+    "fun": 38.95833333333139,
+    "learning": 41.81944444444805
    },
    "task": null,
    "carry": null,
@@ -264,12 +264,12 @@
    "asleep": true,
    "arrived": 46,
    "needs": {
-    "food": 72.50000000000092,
-    "water": 81.6666666666717,
+    "food": 42.50000000000087,
+    "water": 41.666666666672036,
     "rest": 91.0944444444443,
-    "warmth": 91.29583333333385,
-    "fun": 53.020833333331225,
-    "learning": 96.94444444444451
+    "warmth": 88.86250000000051,
+    "fun": 42.604166666664796,
+    "learning": 98.5416666666667
    },
    "task": null,
    "carry": null,
@@ -285,12 +285,12 @@
    "asleep": true,
    "arrived": 53,
    "needs": {
-    "food": 42.50000000000047,
-    "water": 61.666666666669435,
+    "food": 52.50000000000044,
+    "water": 71.6666666666699,
     "rest": 93.53749999999987,
     "warmth": 100,
-    "fun": 55.93749999999855,
-    "learning": 33.95833333333455
+    "fun": 45.624999999998785,
+    "learning": 52.08333333333471
    },
    "task": null,
    "carry": null,
@@ -306,19 +306,17 @@
   },
   {
    "planted": 60,
-   "ready": 65
+   "ready": 64,
+   "watered": true
   },
   {
    "planted": 60,
-   "ready": 65
+   "ready": 64,
+   "watered": true
   },
   {
    "planted": 60,
-   "ready": 65
-  },
-  {
-   "planted": 59,
-   "ready": 63,
+   "ready": 64,
    "watered": true
   },
   {
@@ -333,7 +331,13 @@
   },
   {
    "planted": 59,
-   "ready": 64
+   "ready": 63,
+   "watered": true
+  },
+  {
+   "planted": 59,
+   "ready": 63,
+   "watered": true
   }
  ],
  "stats": {
@@ -368,23 +372,17 @@
    "wood": 8,
    "stone": 0,
    "berries": 2,
-   "crops": 4,
+   "crops": 0,
    "water": 0,
-   "knowledge": 18
+   "knowledge": 20
   },
   "eaten": 7,
   "firewood": 8,
   "spoiled": 0,
   "researched": 0,
-  "dg": 1
+  "dg": 0
  },
  "log": [
-  {
-   "day": 19,
-   "tick": 144,
-   "text": "End of day 19. Gathered 9 wood, 0 stone, 2 berries; 6 knowledge. Burned 8 wood in the fires. Happiness 74.",
-   "summary": true
-  },
   {
    "day": 20,
    "tick": 144,
@@ -820,9 +818,15 @@
    "tick": 144,
    "text": "End of day 60. Gathered 8 wood, 0 stone, 2 berries, 4 crops; 18 knowledge. Burned 8 wood in the fires. Happiness 74.",
    "summary": true
+  },
+  {
+   "day": 61,
+   "tick": 144,
+   "text": "End of day 61. Gathered 8 wood, 0 stone, 2 berries; 20 knowledge. Burned 8 wood in the fires. Happiness 69.",
+   "summary": true
   }
  ],
- "advancedAt": "2026-12-14T21:31:39.714Z",
+ "advancedAt": "2026-12-15T00:21:07.686Z",
  "research": {
   "done": [
    "cellar",
@@ -843,48 +847,41 @@
   "count": 4
  },
  "wear": {
-  "campfire|hut1": 2.4,
-  "campfire|well": 8.7,
-  "grove|store": 14.5,
-  "library|store": 23.1,
-  "campfire|library": 7.9,
-  "hut1|store": 5.5,
-  "library|well": 27.4,
-  "hut2|store": 1.7,
+  "campfire|hut1": 2,
+  "campfire|well": 9.1,
+  "grove|store": 14.9,
+  "library|store": 23,
+  "campfire|library": 8.4,
+  "hut1|store": 6.4,
+  "library|well": 25.8,
+  "hut2|store": 2.3,
   "berries|hut1": 6,
-  "pond|well": 1.7,
-  "store|well": 17,
-  "berries|well": 5.8,
-  "farm|store": 5,
-  "campfire|store": 18.6,
-  "hut1|well": 4.6,
-  "hut3|store": 4.3,
-  "hut2|well": 5.9,
-  "hut3|well": 4.3,
-  "grove|hut1": 4.6,
-  "hut2|library": 6.9,
-  "hut3|library": 6.4,
-  "campfire|grove": 16.3,
-  "grove|hut3": 5.3,
-  "grove|well": 2.9,
-  "hut4|library": 7.5,
-  "hut4|store": 3.2,
-  "hut4|well": 3.8,
-  "rocks|store": 1.7,
-  "farm2|well": 3.9,
-  "berries|farm2": 2,
-  "farm2|store": 3.3,
-  "campfire|hut4": 3.6,
-  "berries|library": 1
+  "pond|well": 1.4,
+  "store|well": 14.5,
+  "berries|well": 4.9,
+  "farm|store": 4.3,
+  "campfire|store": 20.1,
+  "hut1|well": 3.9,
+  "hut3|store": 4.5,
+  "hut2|well": 6.7,
+  "hut3|well": 4.5,
+  "grove|hut1": 4.8,
+  "hut2|library": 5.9,
+  "hut3|library": 6.3,
+  "campfire|grove": 17.3,
+  "grove|hut3": 5.4,
+  "grove|well": 3.3,
+  "hut4|library": 8.1,
+  "hut4|store": 3.6,
+  "hut4|well": 3.2,
+  "rocks|store": 1.4,
+  "farm2|well": 3.3,
+  "berries|farm2": 1.7,
+  "farm2|store": 2.8,
+  "campfire|hut4": 3.9,
+  "berries|library": 2.6
  },
  "history": [
-  {
-   "day": 55,
-   "eaten": 8,
-   "grown": 2,
-   "happy": 74,
-   "food": 31
-  },
   {
    "day": 56,
    "eaten": 4,
@@ -919,6 +916,13 @@
    "grown": 6,
    "happy": 74,
    "food": 57
+  },
+  {
+   "day": 61,
+   "eaten": 7,
+   "grown": 2,
+   "happy": 69,
+   "food": 52
   }
  ]
 }
