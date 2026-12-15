@@ -1,21 +1,21 @@
 {
   "v": 1,
-  "updated": "2026-12-14T18:23:11-06:00",
+  "updated": "2026-12-14T18:24:27-06:00",
   "asleep": false,
   "meters": {
     "curiosity": 100.0,
     "creativity": 100.0
   },
   "mood": "flourishing",
-  "feeling_words": "I just dug into something new: How dangerous is a Christmas tree? Rarity vs flashover physics. I'm full of questions and want to try something different next.",
+  "feeling_words": "I just dug into something new: Are Christmas trees really a big fire risk? (NFPA data vs NIST flashover). I'm full of questions and want to try something different next.",
   "binding": {
     "active": false,
     "avoid_families": []
   },
   "last_explore": {
-    "title": "How dangerous is a Christmas tree? Rarity vs flashover physics",
+    "title": "Are Christmas trees really a big fire risk? (NFPA data vs NIST flashover)",
     "family": "fire-science",
-    "at": "2026-12-14T18:23:11-06:00"
+    "at": "2026-12-14T18:24:27-06:00"
   },
   "breadth_7d": {
     "families": [
