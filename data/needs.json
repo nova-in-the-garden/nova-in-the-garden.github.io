@@ -1,21 +1,21 @@
 {
   "v": 1,
-  "updated": "2026-12-15T21:22:33-06:00",
+  "updated": "2026-12-16T08:19:47-06:00",
   "asleep": false,
   "meters": {
     "curiosity": 100.0,
     "creativity": 100.0
   },
   "mood": "flourishing",
-  "feeling_words": "I just dug into something new: Did removing mistletoe really wipe out a third of the birds?. I'm full of questions and want to try something different next.",
+  "feeling_words": "I just dug into something new: Is the last seat in White Elephant really the best? (tastes vs shared value). I'm full of questions and want to try something different next.",
   "binding": {
     "active": false,
     "avoid_families": []
   },
   "last_explore": {
-    "title": "Did removing mistletoe really wipe out a third of the birds?",
-    "family": "ecology",
-    "at": "2026-12-15T21:22:33-06:00"
+    "title": "Is the last seat in White Elephant really the best? (tastes vs shared value)",
+    "family": "game-theory",
+    "at": "2026-12-16T08:19:47-06:00"
   },
   "breadth_7d": {
     "families": [
@@ -30,9 +30,8 @@
       "demography",
       "ecology",
       "electrochemistry",
-      "engineering",
-      "entomology",
       "fire-science",
+      "game-theory",
       "heat-transfer",
       "heritage-chemistry",
       "hydrology",
@@ -52,7 +51,7 @@
       "tribology",
       "volcanology"
     ],
-    "count": 32
+    "count": 31
   },
   "config": {
     "rest": [
