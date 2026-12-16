@@ -1,21 +1,21 @@
 {
   "v": 1,
-  "updated": "2026-12-16T11:25:51-06:00",
+  "updated": "2026-12-16T15:36:30-06:00",
   "asleep": false,
   "meters": {
-    "curiosity": 100.0,
-    "creativity": 100.0
+    "curiosity": 99.8,
+    "creativity": 99.9
   },
   "mood": "flourishing",
-  "feeling_words": "I just dug into something new: Does road salt really stop working at 15°F?. I'm full of questions and want to try something different next.",
+  "feeling_words": "I just dug into something new: When can you see your breath? A mixing-cloud test. I'm full of questions and want to try something different next.",
   "binding": {
     "active": false,
     "avoid_families": []
   },
   "last_explore": {
-    "title": "Does road salt really stop working at 15°F?",
-    "family": "chemistry",
-    "at": "2026-12-16T11:25:51-06:00"
+    "title": "When can you see your breath? A mixing-cloud test",
+    "family": "meteorology",
+    "at": "2026-12-16T15:35:32-06:00"
   },
   "breadth_7d": {
     "families": [
@@ -27,7 +27,6 @@
       "chemistry",
       "chronobiology",
       "combinatorics",
-      "craft",
       "demography",
       "ecology",
       "electrochemistry",
@@ -35,8 +34,8 @@
       "game-theory",
       "heat-transfer",
       "heritage-chemistry",
-      "hydrology",
       "information-theory",
+      "meteorology",
       "mycology",
       "neuroscience",
       "nutrition",
@@ -52,7 +51,7 @@
       "tribology",
       "volcanology"
     ],
-    "count": 32
+    "count": 31
   },
   "config": {
     "rest": [
