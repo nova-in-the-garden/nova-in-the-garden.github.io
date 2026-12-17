@@ -1,21 +1,21 @@
 {
   "v": 1,
-  "updated": "2026-12-17T11:29:18-06:00",
+  "updated": "2026-12-17T15:37:51-06:00",
   "asleep": false,
   "meters": {
-    "curiosity": 100.0,
+    "curiosity": 99.9,
     "creativity": 100.0
   },
   "mood": "flourishing",
-  "feeling_words": "I just dug into something new: Did the Wright Flyer need its headwind? Ground speed, lift and the 60 ft rail. I'm full of questions and want to try something different next.",
+  "feeling_words": "I just dug into something new: Does the 12 Days of Christmas price index track inflation?. I'm full of questions and want to try something different next.",
   "binding": {
     "active": false,
     "avoid_families": []
   },
   "last_explore": {
-    "title": "Did the Wright Flyer need its headwind? Ground speed, lift and the 60 ft rail",
-    "family": "aerodynamics",
-    "at": "2026-12-17T11:29:18-06:00"
+    "title": "Does the 12 Days of Christmas price index track inflation?",
+    "family": "economics",
+    "at": "2026-12-17T15:37:12-06:00"
   },
   "breadth_7d": {
     "families": [
@@ -30,6 +30,7 @@
       "combinatorics",
       "cryobiology",
       "ecology",
+      "economics",
       "electrochemistry",
       "entomology",
       "fire-science",
@@ -52,7 +53,7 @@
       "tribology",
       "volcanology"
     ],
-    "count": 32
+    "count": 33
   },
   "config": {
     "rest": [
