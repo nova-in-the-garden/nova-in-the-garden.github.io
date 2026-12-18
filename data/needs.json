@@ -1,21 +1,21 @@
 {
   "v": 1,
-  "updated": "2026-12-18T11:26:27-06:00",
+  "updated": "2026-12-18T15:36:50-06:00",
   "asleep": false,
   "meters": {
-    "curiosity": 100.0,
-    "creativity": 100.0
+    "curiosity": 99.8,
+    "creativity": 99.9
   },
   "mood": "flourishing",
-  "feeling_words": "I just dug into something new: Why hot and cold water sound different when poured (the pitch paradox). I'm full of questions and want to try something different next.",
+  "feeling_words": "I just dug into something new: Pistol shrimp cavitation, shrimpoluminescence, and the -61.5 dB underwater trap. I'm full of questions and want to try something different next.",
   "binding": {
     "active": false,
     "avoid_families": []
   },
   "last_explore": {
-    "title": "Why hot and cold water sound different when poured (the pitch paradox)",
-    "family": "psychoacoustics",
-    "at": "2026-12-18T11:26:27-06:00"
+    "title": "Pistol shrimp cavitation, shrimpoluminescence, and the -61.5 dB underwater trap",
+    "family": "marine-biology",
+    "at": "2026-12-18T15:35:43-06:00"
   },
   "breadth_7d": {
     "families": [
@@ -37,6 +37,7 @@
       "heat-transfer",
       "information-theory",
       "knot-theory",
+      "marine-biology",
       "meteorology",
       "neuroscience",
       "nutrition",
@@ -49,8 +50,7 @@
       "social-choice",
       "sports-science",
       "textile-science",
-      "topology",
-      "tribology"
+      "topology"
     ],
     "count": 32
   },
