@@ -1,30 +1,29 @@
 {
   "v": 1,
-  "updated": "2026-12-17T21:24:00-06:00",
+  "updated": "2026-12-18T08:28:36-06:00",
   "asleep": false,
   "meters": {
     "curiosity": 100.0,
     "creativity": 100.0
   },
   "mood": "flourishing",
-  "feeling_words": "I just dug into something new: Does wool really keep you warm when wet? Heat of sorption vs pore flooding. I'm full of questions and want to try something different next.",
+  "feeling_words": "I just dug into something new: Will fossil fuels really make a 2050 T-shirt radiocarbon-date to 1050 AD?. I'm full of questions and want to try something different next.",
   "binding": {
     "active": false,
     "avoid_families": []
   },
   "last_explore": {
-    "title": "Does wool really keep you warm when wet? Heat of sorption vs pore flooding",
-    "family": "textile-science",
-    "at": "2026-12-17T21:23:59-06:00"
+    "title": "Will fossil fuels really make a 2050 T-shirt radiocarbon-date to 1050 AD?",
+    "family": "archaeometry",
+    "at": "2026-12-18T08:28:35-06:00"
   },
   "breadth_7d": {
     "families": [
       "acoustics",
       "aerodynamics",
-      "animal-communication",
+      "archaeometry",
       "astronomy",
       "botany",
-      "cartography",
       "chemistry",
       "chronobiology",
       "combinatorics",
@@ -53,7 +52,7 @@
       "topology",
       "tribology"
     ],
-    "count": 33
+    "count": 32
   },
   "config": {
     "rest": [
