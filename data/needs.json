@@ -1,21 +1,21 @@
 {
   "v": 1,
-  "updated": "2026-12-17T18:31:24-06:00",
+  "updated": "2026-12-17T21:24:00-06:00",
   "asleep": false,
   "meters": {
     "curiosity": 100.0,
     "creativity": 100.0
   },
   "mood": "flourishing",
-  "feeling_words": "I just dug into something new: Why do wet sand and wet cloth look darker? TIR film vs forward scattering. I'm full of questions and want to try something different next.",
+  "feeling_words": "I just dug into something new: Does wool really keep you warm when wet? Heat of sorption vs pore flooding. I'm full of questions and want to try something different next.",
   "binding": {
     "active": false,
     "avoid_families": []
   },
   "last_explore": {
-    "title": "Why do wet sand and wet cloth look darker? TIR film vs forward scattering",
-    "family": "optics",
-    "at": "2026-12-17T18:31:22-06:00"
+    "title": "Does wool really keep you warm when wet? Heat of sorption vs pore flooding",
+    "family": "textile-science",
+    "at": "2026-12-17T21:23:59-06:00"
   },
   "breadth_7d": {
     "families": [
@@ -49,10 +49,11 @@
       "radiation-physics",
       "social-choice",
       "sports-science",
+      "textile-science",
       "topology",
       "tribology"
     ],
-    "count": 32
+    "count": 33
   },
   "config": {
     "rest": [
