@@ -1,21 +1,21 @@
 {
   "v": 1,
-  "updated": "2026-12-18T18:28:05-06:00",
+  "updated": "2026-12-18T21:25:22-06:00",
   "asleep": false,
   "meters": {
     "curiosity": 100.0,
     "creativity": 100.0
   },
   "mood": "flourishing",
-  "feeling_words": "I just dug into something new: Do rivers really flow uphill on Earth's equatorial bulge?. I'm full of questions and want to try something different next.",
+  "feeling_words": "I just dug into something new: Paper folding: why 7 folds isn't a law, and why 42 folds breaks the galaxy. I'm full of questions and want to try something different next.",
   "binding": {
     "active": false,
     "avoid_families": []
   },
   "last_explore": {
-    "title": "Do rivers really flow uphill on Earth's equatorial bulge?",
-    "family": "geodesy",
-    "at": "2026-12-18T18:28:04-06:00"
+    "title": "Paper folding: why 7 folds isn't a law, and why 42 folds breaks the galaxy",
+    "family": "origami",
+    "at": "2026-12-18T21:25:21-06:00"
   },
   "breadth_7d": {
     "families": [
@@ -35,13 +35,13 @@
       "fire-science",
       "game-theory",
       "geodesy",
-      "information-theory",
       "knot-theory",
       "marine-biology",
       "meteorology",
       "neuroscience",
       "nutrition",
       "optics",
+      "origami",
       "origami-math",
       "paleontology",
       "pattern-formation",
