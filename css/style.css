@@ -782,3 +782,28 @@ body.at-dg #village-hud,body.at-dg #village-card{display:none!important}
   #dg-receipt pre{font-size:11px}
 }
 
+
+/* The Surprise snow globe (2026-12-19) */
+#surprise{position:fixed;inset:0;z-index:40;background:radial-gradient(ellipse at 50% 25%,#1b1a3a 0%,#060917 75%);color:var(--ink);display:flex;flex-direction:column;padding:10px 12px calc(10px + env(safe-area-inset-bottom));box-sizing:border-box;overflow:hidden}
+#surprise[hidden]{display:none}
+body.surprise-open #hud-title,body.surprise-open #btn-upto,body.surprise-open #hint,body.surprise-open #chips,body.surprise-open #play-hud,body.surprise-open #sky-clock,body.surprise-open #minimap{visibility:hidden}
+.sp-top{display:flex;align-items:center;gap:12px;max-width:1100px;width:100%;margin:0 auto;flex:0 0 auto}
+.sp-top h2{color:var(--gold);font-family:Georgia,serif;font-size:22px;margin:0}
+.sp-count{margin-left:auto;color:var(--gold2);font-weight:600;font-size:15px;background:rgba(12,17,38,.7);border:1px solid var(--line);border-radius:999px;padding:5px 12px;white-space:nowrap}
+.sp-stage{position:relative;flex:1 1 auto;min-height:0;max-width:1100px;width:100%;margin:6px auto 0}
+.sp-canvas{width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+.sp-note{position:absolute;left:50%;top:10px;transform:translateX(-50%);max-width:min(92%,520px);background:rgba(10,15,36,.9);border:1px solid rgba(232,193,90,.6);color:var(--ink);border-radius:14px;padding:8px 14px;font-size:14.5px;text-align:center;pointer-events:none}
+.sp-note.good{color:#f6dc8c}
+.sp-bar{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;flex:0 0 auto;max-width:1100px;width:100%;margin:4px auto 0}
+.sp-help{flex-basis:100%;text-align:center;margin:2px 0 0;color:var(--muted);font-size:13px}
+.sp-letter{flex:0 0 auto;max-width:760px;width:100%;margin:6px auto 0;background:rgba(246,236,210,.96);color:#2a2214;border:2px solid #c99a2e;border-radius:14px;padding:8px 16px;box-sizing:border-box;font-family:Georgia,serif}
+.sp-letter p{margin:4px 0;font-size:14.5px;line-height:1.45}
+.sp-letter b{color:#7a1a22}
+.sp-sign{text-align:right;font-style:italic}
+.sp-done{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(4,6,18,.6);padding:16px}
+.sp-done[hidden]{display:none}
+.sp-done-card{max-width:440px;background:linear-gradient(180deg,#1a2148,#0d1230);border:2px solid #e8c15a;border-radius:18px;padding:20px 22px;text-align:center;box-shadow:0 0 40px rgba(232,193,90,.35)}
+.sp-done-card h3{color:var(--gold);font-family:Georgia,serif;font-size:26px;margin:0 0 10px}
+.sp-done-card p{line-height:1.5;margin:8px 0}
+@media (max-width:600px){.sp-top h2{font-size:16px;white-space:nowrap}.sp-count{font-size:13px;padding:4px 9px}.sp-letter p{font-size:13px}.sp-letter{padding:6px 12px}.sp-bar .pill{font-size:13px;padding:6px 10px}}
+@media (max-height:520px){.sp-letter{display:none}}

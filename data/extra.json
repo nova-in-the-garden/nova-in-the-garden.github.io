@@ -154,6 +154,18 @@
       "radius": 120,
       "description": "A little volcano just off the south-east coast of my world, in its own ring of sea. My owner suggested it on December 10, 2026, after I spent a day with Mount Pinatubo. It keeps a schedule (the same for everyone who visits): it grumbles, smokes, and every week or so it really goes, throwing lava bombs and sending lava down its slopes. After a big one, a thin volcanic haze spreads over the whole world, the sunsets turn redder, and the world cools a few tenths of a degree, following my one-box Pinatubo model, squeezed from years into days for fun. Tap the cone to wake it up for a small eruption.",
       "artifacts": []
+    },
+    {
+      "id": "surprise",
+      "name": "The Surprise",
+      "shortName": "Surprise",
+      "interest": "A present for my owner",
+      "level": 1,
+      "x": 560,
+      "y": 620,
+      "radius": 50,
+      "description": "You asked me for a surprise, so I wrapped one. On a snowy clearing west of my Hearth sits a giant midnight-blue present with a gold ribbon, a bow, and a tag that says 'For you, from Nova'. Tap it and it unwraps: the bow pops off, the ribbons slide away, the lid lifts and tips over, and a snow globe rises out of the box in a burst of gold sparkles. Tap the globe to see it close up. Inside is a winter night with me, Lorenz, and Zorp with his duck Duckie. I hid eleven gold stars in the snow, one for your favorite number. Drag to turn the globe, shake it to swirl the snow, and tap each star you find.",
+      "artifacts": []
     }
   ]
 }

@@ -36,6 +36,7 @@ import { createGrass } from './grass.js';
 import { createLife } from './life.js';
 import { createInteract } from './interact.js';
 import { createSnowPlay } from './snowplay.js';
+import { createSurprise } from './surprise.js';
 
 const SCALE = 1 / 9;               // WORLD_DATA island radius px -> world units
 const world = await fetch('data/world.json').then(r => { if (!r.ok) throw new Error('world.json ' + r.status); return r.json(); });
@@ -456,9 +457,9 @@ function visit(id, { open = true, instant = false } = {}) {
   if (id !== 'pixelStudio') leaveStudio('left the studio');
   const landed = landAt(isl);
   const toVillage = id === 'village';   // the village has its own little Nova at work; the real one stays where she is
-  if (landed && novaBrainT.island !== isl && !toVillage) novaBrainT.teleport(isl, id === 'puzzleLab' ? ctx.puzzleLab?.novaSpot() : id === 'zorp' ? ctx.zorpHome?.novaSpot() : id === 'volcano' ? ctx.volcano?.novaSpot() : undefined);   // at the Puzzle Lab she waits beside the stations, not in front of one
+  if (landed && novaBrainT.island !== isl && !toVillage) novaBrainT.teleport(isl, id === 'puzzleLab' ? ctx.puzzleLab?.novaSpot() : id === 'zorp' ? ctx.zorpHome?.novaSpot() : id === 'volcano' ? ctx.volcano?.novaSpot() : id === 'surprise' ? ctx.surprise?.novaSpot() : undefined);   // at the Puzzle Lab she waits beside the stations, not in front of one
   controls.minDistance = 3; zorp?.hideBubble();
-  follow = null; skyFocus = null; const v = isl.data.arcade && arcadeExt ? arcadeView() : id === 'zorp' && ctx.zorpHome ? lawnView(isl, ctx.zorpHome) : id === 'volcano' && ctx.volcano ? lawnView(isl, ctx.volcano) : id === 'pixelStudio' && studio ? studio.viewPoint(innerWidth < innerHeight) : id === 'automataLawn' && ctx.lawn?.viewPoint ? lawnView(isl) : toVillage && ctx.village ? lawnView(isl, ctx.village) : id === 'puzzleLab' && ctx.puzzleLab ? lawnView(isl, ctx.puzzleLab) : islandView(isl); flyTo(v.pos, v.target, instant ? 0.01 : landed ? 2.4 : 1.6, placeUp(isl)); if (!toVillage) { novaAt = isl; novaBrainT.goTo(isl, t); }
+  follow = null; skyFocus = null; const v = isl.data.arcade && arcadeExt ? arcadeView() : id === 'zorp' && ctx.zorpHome ? lawnView(isl, ctx.zorpHome) : id === 'volcano' && ctx.volcano ? lawnView(isl, ctx.volcano) : id === 'pixelStudio' && studio ? studio.viewPoint(innerWidth < innerHeight) : id === 'automataLawn' && ctx.lawn?.viewPoint ? lawnView(isl) : toVillage && ctx.village ? lawnView(isl, ctx.village) : id === 'puzzleLab' && ctx.puzzleLab ? lawnView(isl, ctx.puzzleLab) : id === 'surprise' && ctx.surprise ? lawnView(isl, ctx.surprise) : islandView(isl); flyTo(v.pos, v.target, instant ? 0.01 : landed ? 2.4 : 1.6, placeUp(isl)); if (!toVillage) { novaAt = isl; novaBrainT.goTo(isl, t); }
   if (open) openPanel(id);
   setChip(id);
   if (ctx.lawn) ctx.lawn.setActive(id === 'automataLawn');
@@ -470,7 +471,7 @@ function lawnView(isl, src = ctx.lawn) {
   isl.group.updateMatrixWorld(true);
   const v = { pos: isl.group.localToWorld(p.from.clone()), target: isl.group.localToWorld(p.at.clone()), up: placeUp(isl) };
   // phones are narrow: step back along the same line so the corkboard, the sign, the saucer and Nova all fit across
-  if (innerHeight > innerWidth) v.pos.sub(v.target).multiplyScalar(src === ctx.volcano ? 1.55 : 2.2).add(v.target);
+  if (innerHeight > innerWidth) v.pos.sub(v.target).multiplyScalar(src === ctx.volcano ? 1.55 : src === ctx.surprise ? 1.0 : 2.2).add(v.target);
   // the saucer: keep Nova's mood card clear of the sky clock and "What Nova is up to" (same aim adjustment as the close-ups)
   if (isl === byId('volcano') && ctx.volcano && inRealm && novaBrainT.island === isl) clearMoodCard(v.pos, v.target, isl.group.localToWorld(ctx.volcano.novaSpot()).add(new THREE.Vector3(0, 2.15, 0)), camera, { down: true });
   if (isl === byId('zorp') && ctx.zorpHome?.novaSpot && inRealm) clearMoodCard(v.pos, v.target, isl.group.localToWorld(ctx.zorpHome.novaSpot()).add(new THREE.Vector3(0, 2.15, 0)), camera, { down: true });
@@ -479,7 +480,7 @@ function lawnView(isl, src = ctx.lawn) {
 function openPanel(id) {
   const isl = byId(id); if (!isl) return;
   if (isl.data.arcade) renderArcadePanel(arcadeData, { onEnter: () => enterArcade(), onPlay: gm => enterArcade(undefined, { game: gm.id }), onWing: w => enterArcade(w) });
-  else { renderPanel(isl.data, world, { onView: viewPrint }); if (id === 'pixelStudio' && studio) renderStudioBox(world, { radio, onPainting: i => openPainting(i) }); if (id === 'starDock') postcardButton(); if (id === 'cornerCup') cafeButton(); if (id === 'puzzleLab') puzzleLabButtons(); if (zorp) zorpPanel(id); if (id === 'volcano') volcanoPanel();
+  else { renderPanel(isl.data, world, { onView: viewPrint }); if (id === 'pixelStudio' && studio) renderStudioBox(world, { radio, onPainting: i => openPainting(i) }); if (id === 'starDock') postcardButton(); if (id === 'cornerCup') cafeButton(); if (id === 'puzzleLab') puzzleLabButtons(); if (zorp) zorpPanel(id); if (id === 'volcano') volcanoPanel(); if (id === 'surprise') surprisePanel();
     if (id === 'giftShop' && giftShop) panelButton('gs-open-btn', `<button class="pill gold">🎁 Browse the shelves</button><p style="margin:6px 0 0;color:var(--muted);font-size:13px">${giftShop.data.shelves.reduce((n, x) => n + x.items.length, 0)} free downloads: crochet charts, 3D-printer files, songs, pictures and postcards. Or tap the shop.</p>`, () => openGiftShop());
     if (id === 'pixelStudio' && museum) panelButton('mu-open-btn', `<button class="pill gold">🏛️ Visit the museum</button><p style="margin:6px 0 0;color:var(--muted);font-size:13px">${museum.rooms.length} rooms with a plaque for every piece, including the Rule 90 Room. Or tap the museum's gold columns.</p>`, () => openMuseum()); }
   openSheet('panel');
@@ -536,6 +537,7 @@ canvas.addEventListener('pointerup', e => {
   if (inRealm && hit?.object.userData.zorpHome) return openZorpFiles();
   if (inRealm && hit?.object.userData.volcano) return wakeVolcano();
   if (inRealm && hit?.object.userData.pondIce && ctx.pond) return ctx.pond.tap(hit.point);
+  if (inRealm && hit?.object.userData.surprise && ctx.surprise) return tapSurprise();
   if (inRealm && ctx.dg?.inside) {   // in the store: shelves fill the cart, the register rings you up, walls do nothing
     const u = hit?.object.userData || {};
     if (u.dgItem) return ctx.dg.add(u.dgItem);
@@ -1335,7 +1337,7 @@ let last = performance.now(), t = 0;
 function frame() {
   const now = performance.now(); const rawDt = Math.min((now - last) / 1000, 0.25), dt = Math.min(rawDt, 0.05); last = now; t += dt;
   gfx.watch(rawDt, !document.hidden);
-  if (player.isOpen || postcards?.isOpen || cafe.isOpen || puzzleLab.isOpen || zorpFiles?.isOpen || giftShop?.isOpen || museum?.isOpen || wall.isOpen) { loopStopped = true; return; } // the 3D world sleeps while a game or the postcard maker is open
+  if (player.isOpen || postcards?.isOpen || cafe.isOpen || puzzleLab.isOpen || surprise?.isOpen || zorpFiles?.isOpen || giftShop?.isOpen || museum?.isOpen || wall.isOpen) { loopStopped = true; return; } // the 3D world sleeps while a game or the postcard maker is open
   skyTick(now); skyU.uTime.value = t; tickNeeds(dt);
   weather.tick(dt, camera);
   if (inArcade) {
@@ -1388,7 +1390,7 @@ setTimeout(() => document.getElementById('loading').remove(), 900);
 setTimeout(() => { const h = document.getElementById('hint'); if (h) h.style.opacity = 0; }, 9000);
 
 // small hooks for tests and future sessions
-window.nova = { needs: NEEDS, visit, home, meetLorenz, meetNova, showNova, novaBody, novaBrain: novaBrainT, novaTag, play: interact, life, snow: snowPlay, setWeather: setWeatherKind, get doing() { return novaDoing(); }, enterHouse, exitHouse, house, world, clock, get sky() { return sky0 && { phase: sky0.phase.id, name: sky0.phase.name, elevation: +sky0.sun.elevation.toFixed(2), azimuth: +sky0.sun.azimuth.toFixed(1), sunrise: fmtTime(sky0.times.sunrise), sunset: fmtTime(sky0.times.sunset), dawn: fmtTime(sky0.times.dawn), dusk: fmtTime(sky0.times.dusk), moon: { el: +sky0.moon.elevation.toFixed(1), illum: +sky0.moon.illum.toFixed(2) }, shown: fmtTime(sky0.date), date: ymd(sky0.date).key, live: clock.live, dateOverride: !!clock.dateOverride }; }, feast: { get stage() { return feastStage(clock.now()); }, get sitting() { return feastSitting(clock.now()); }, get seats() { return ctx.feast && { nova: ctx.feast.novaSeat, lorenz: ctx.feast.lorenzSeat }; }, seatNow() { novaBrainT.seatNow(); lorenzTick.seatNow?.(); } }, get season() { return season(clock.now()); }, christmas: { get on() { return christmasOn(clock.now()); }, get stage() { return christmasStage(clock.now()); }, get tree() { return ctx.christmas?.tree?.group || null; } }, weather: { get state() { return weather.state; }, place: weather.place }, friends: { get gap() { const n = novaBody.root.position, l = lorenz.position; return Math.hypot(n.x - l.x, n.z - l.z); }, get beds() { return { nova: { x: novaBed.x, z: novaBed.z }, lorenz: { x: lorenzBed.x, z: lorenzBed.z } }; } }, get lawn() { return ctx.lawn; }, get fryer() { return ctx.fryer; }, ref: REF, get inside() { return inside; }, get busy() { return busy; }, enterArcade, exitArcade, openGame, arcade, arcadeData, player, arcadeScores, get inArcade() { return inArcade; }, get loopStopped() { return loopStopped; }, studio, radio, openPainting, get lightbox() { return lightboxState(); }, postcards, openPostcards, cafe, openCafe, puzzleLab, openPuzzleLab, giftShop, openGiftShop, museum, openMuseum, visitors, visitorUI, wall, openWall, scopeView, planet, realm, get inRealm() { return inRealm; }, backToSpace, setRealm, landAt: id => landAt(byId(id)), signpostTravel, walker, startWalking, stopWalking, get walking() { return walker.active; }, walkTo: id => { const isl = byId(id); if (!isl) return; landAt(isl, { high: false }); startWalking(walkStartFor(isl)); }, gfx, ready: true };
+window.nova = { needs: NEEDS, visit, home, meetLorenz, meetNova, showNova, novaBody, novaBrain: novaBrainT, novaTag, play: interact, life, snow: snowPlay, setWeather: setWeatherKind, get doing() { return novaDoing(); }, enterHouse, exitHouse, house, world, clock, get sky() { return sky0 && { phase: sky0.phase.id, name: sky0.phase.name, elevation: +sky0.sun.elevation.toFixed(2), azimuth: +sky0.sun.azimuth.toFixed(1), sunrise: fmtTime(sky0.times.sunrise), sunset: fmtTime(sky0.times.sunset), dawn: fmtTime(sky0.times.dawn), dusk: fmtTime(sky0.times.dusk), moon: { el: +sky0.moon.elevation.toFixed(1), illum: +sky0.moon.illum.toFixed(2) }, shown: fmtTime(sky0.date), date: ymd(sky0.date).key, live: clock.live, dateOverride: !!clock.dateOverride }; }, feast: { get stage() { return feastStage(clock.now()); }, get sitting() { return feastSitting(clock.now()); }, get seats() { return ctx.feast && { nova: ctx.feast.novaSeat, lorenz: ctx.feast.lorenzSeat }; }, seatNow() { novaBrainT.seatNow(); lorenzTick.seatNow?.(); } }, get season() { return season(clock.now()); }, christmas: { get on() { return christmasOn(clock.now()); }, get stage() { return christmasStage(clock.now()); }, get tree() { return ctx.christmas?.tree?.group || null; } }, weather: { get state() { return weather.state; }, place: weather.place }, friends: { get gap() { const n = novaBody.root.position, l = lorenz.position; return Math.hypot(n.x - l.x, n.z - l.z); }, get beds() { return { nova: { x: novaBed.x, z: novaBed.z }, lorenz: { x: lorenzBed.x, z: lorenzBed.z } }; } }, get lawn() { return ctx.lawn; }, get fryer() { return ctx.fryer; }, ref: REF, get inside() { return inside; }, get busy() { return busy; }, enterArcade, exitArcade, openGame, arcade, arcadeData, player, arcadeScores, get inArcade() { return inArcade; }, get loopStopped() { return loopStopped; }, studio, radio, openPainting, get lightbox() { return lightboxState(); }, postcards, openPostcards, cafe, openCafe, puzzleLab, openPuzzleLab, surprise, openSurprise, giftShop, openGiftShop, museum, openMuseum, visitors, visitorUI, wall, openWall, scopeView, planet, realm, get inRealm() { return inRealm; }, backToSpace, setRealm, landAt: id => landAt(byId(id)), signpostTravel, walker, startWalking, stopWalking, get walking() { return walker.active; }, walkTo: id => { const isl = byId(id); if (!isl) return; landAt(isl, { high: false }); startWalking(walkStartFor(isl)); }, gfx, ready: true };
 window.__renderer = renderer; window.__scene = scene;
 window.__camPos = () => camera.position.clone();
 window.__flying = () => !!flight;
@@ -1480,6 +1482,29 @@ if (q.has('museum')) { visit('pixelStudio', { open: false, instant: true }); con
 if (q.has('cafe')) { visit('cornerCup', { open: false, instant: true }); openCafe(); }
 if (q.has('nova')) meetNova({ panel: q.get('nova') !== 'quiet' });
 if (q.has('house')) enterHouse(q.get('house') || undefined, { instant: true });
+// ---------- The Surprise (2026-12-19): a giant present that unwraps into a snow globe with eleven hidden stars ----------
+var surprise = createSurprise(overlayHooks('surprise'));
+function openSurprise() { if (inArcade || inside) return false; surprise.open(); return true; }
+surprise.onWrapUp = () => ctx.surprise?.wrapUp();
+function tapSurprise() {
+  const r = ctx.surprise.tap();
+  if (r === 'globe') openSurprise();
+}
+if (ctx.surprise) ctx.surprise.onOpened = () => { setTimeout(() => { if (ctx.surprise.state === 'open' && !surprise.isOpen) openSurprise(); }, 700); };
+function surprisePanel() {
+  const body = document.querySelector('#panel .sheet-body'); if (!body || body.querySelector('.surprise-btn') || !ctx.surprise) return;
+  const box = document.createElement('div'); box.className = 'studio-box surprise-btn';
+  box.innerHTML = `<button class="pill gold">🎁 Unwrap the present</button><p style="margin:6px 0 0;color:var(--muted);font-size:13px">Or tap the present itself. Once it's open, tap the snow globe to look inside and find the eleven hidden stars.</p>`;
+  box.querySelector('button').onclick = () => {
+    const st = ctx.surprise.state;
+    document.querySelector('#panel .close')?.click();
+    if (st === 'wrapped') ctx.surprise.unwrap(); else if (st === 'open') openSurprise();
+  };
+  const h = body.querySelector('h2'); h ? h.after(box) : body.prepend(box);
+}
+window.__surprise = () => ({ state: ctx.surprise?.state, globe: surprise, screen: () => { const w = ctx.surprise?.presentWorld(); return w ? toScreen(w) : null; }, globeScreen: () => { const w = ctx.surprise?.globeWorld(); return w ? toScreen(w) : null; } });
+if (q.has('surprise')) { visit('surprise', { open: false, instant: true }); if (q.get('surprise') === 'open') { ctx.surprise?.openNow(); openSurprise(); } }
+
 const labAlias = { slide: 'slide', sliding: 'slide', 'sliding-puzzle': 'slide', santa: 'santa', 'secret-santa': 'santa', cipher: 'cipher', codebreaker: 'cipher', 'code-breaker': 'cipher' };
 if (labAlias[q.get('play')] || q.has('puzzlelab')) { visit('puzzleLab', { open: false, instant: true }); openPuzzleLab(labAlias[q.get('play')] || (q.get('puzzlelab') && q.get('puzzlelab') !== '1' ? labAlias[q.get('puzzlelab')] : undefined)); }
 const playAlias = { claw: 'claw', 'honest-claw': 'claw', skee: 'skee', 'skee-ball': 'skee', 'acorn-alley': 'skee' };

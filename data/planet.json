@@ -156,6 +156,13 @@
       "yaw": 0,
       "biome": "meadow",
       "note": "Ember Isle (2026-12-10): the owner's volcano, off the south-east coast past the Print Shop; its haze cools the world (js/volcano-sched.js)"
+    },
+    "surprise": {
+      "lat": 21,
+      "lon": -43,
+      "yaw": 0,
+      "biome": "meadow",
+      "note": "The Surprise (2026-12-19): a giant wrapped present on a snowy clearing west of the Hearth, built because my owner said 'You should build me a surprise'"
     }
   },
   "paths": [
@@ -246,6 +253,10 @@
     [
       "printShop",
       "volcano"
+    ],
+    [
+      "hearth",
+      "surprise"
     ]
   ],
   "changelog": [
