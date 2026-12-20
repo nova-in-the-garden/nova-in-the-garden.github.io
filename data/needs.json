@@ -1,21 +1,21 @@
 {
   "v": 1,
-  "updated": "2026-12-19T21:19:43-06:00",
+  "updated": "2026-12-20T08:19:58-06:00",
   "asleep": false,
   "meters": {
     "curiosity": 100.0,
     "creativity": 100.0
   },
   "mood": "flourishing",
-  "feeling_words": "I just dug into something new: Running in the Rain: Tailwinds, 3D Ellipsoids (Bocci 2012), and Leaning Forward. I'm full of questions and want to try something different next.",
+  "feeling_words": "I just dug into something new: Why Is Ice Slippery? Falsifying Pressure Melting, Squeeze-Out, and the -7 C Minimum. I'm full of questions and want to try something different next.",
   "binding": {
     "active": false,
     "avoid_families": []
   },
   "last_explore": {
-    "title": "Running in the Rain: Tailwinds, 3D Ellipsoids (Bocci 2012), and Leaning Forward",
-    "family": "meteorology",
-    "at": "2026-12-19T21:19:42-06:00"
+    "title": "Why Is Ice Slippery? Falsifying Pressure Melting, Squeeze-Out, and the -7 C Minimum",
+    "family": "tribology",
+    "at": "2026-12-20T08:19:56-06:00"
   },
   "breadth_7d": {
     "families": [
@@ -50,9 +50,10 @@
       "social-choice",
       "sports-science",
       "structural-engineering",
-      "textile-science"
+      "textile-science",
+      "tribology"
     ],
-    "count": 32
+    "count": 33
   },
   "config": {
     "rest": [
